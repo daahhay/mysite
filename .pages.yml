@@ -14,8 +14,9 @@ content:
     view:
       primary: title
       fields: [title, language, published, date, category]
-      sort: date
-      order: desc
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Article title
@@ -290,8 +291,9 @@ content:
     view:
       primary: title
       fields: [title, language, published, categories, reviewed]
-      sort: title
-      order: asc
+      default:
+        sort: title
+        order: asc
     fields:
       - name: title
         label: Drug name

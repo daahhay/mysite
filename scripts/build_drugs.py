@@ -171,5 +171,5 @@ def build_drugs(root, output, frame, parser_type, safe_url, preview=False):
         folder = target/d['slug']; folder.mkdir()
         (folder/'index.html').write_text(page(d['title']+' | '+tr('Drug information'),'/drugs/'+d['slug']+'/',body,d.get('summary') or d['title'],lang=d['language']))
     editor = target/'edit'; editor.mkdir()
-    guide = '''<section class="drug-hero"><h1>Manage drugs</h1><p>Add and update drug information with the visual editor.</p><a class="button" href="https://app.pagescms.org/daahhay/mysite/main">Open Pages CMS</a></section>'''
+    guide = '''<section class="drug-hero"><h1>Manage drugs</h1><p>Add and update drug information with the visual editor.</p><a class="button" href="https://app.pagescms.org/github/daahhay/mysite/main">Open Pages CMS</a></section>'''
     (editor/'index.html').write_text(page('Manage drugs','/drugs/edit/',guide))
