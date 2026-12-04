@@ -1,4 +1,4 @@
-import {calculate, fieldApplies, validate} from './engine.mjs?v=20261204';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=lab-units-1';
 
 const normalize = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ');
 const search = document.querySelector('#calculator-search');

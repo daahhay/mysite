@@ -1354,13 +1354,10 @@
           {
             "value": 1,
             "label": "µmol/L"
-          },
-          {
-            "value": 2,
-            "label": "nmol/L"
           }
         ],
-        "type": "select"
+        "type": "select",
+        "inline_with": "scr"
       },
       {
         "id": "scr",
@@ -1368,7 +1365,7 @@
         "type": "number",
         "unit": "",
         "min": 0.05,
-        "max": 5000000,
+        "max": 5304,
         "step": "any",
         "help": "Enter the number as reported in the selected unit."
       },
@@ -2337,13 +2334,37 @@
         "step": 1
       },
       {
-        "id": "bili",
+        "id": "bili_points",
         "label": "Total bilirubin",
-        "type": "number",
-        "unit": "mg/dL",
-        "min": 0,
-        "max": 100,
-        "step": "any"
+        "display": "lab-ranges",
+        "help": "Choose the range in the units reported by the lab.",
+        "options": [
+          {
+            "value": 0,
+            "label": "<1.2 mg/dL",
+            "alternate": "<20 µmol/L"
+          },
+          {
+            "value": 1,
+            "label": "1.2 to <2.0 mg/dL",
+            "alternate": "20 to <33 µmol/L"
+          },
+          {
+            "value": 2,
+            "label": "2.0 to <6.0 mg/dL",
+            "alternate": "33 to <102 µmol/L"
+          },
+          {
+            "value": 3,
+            "label": "6.0 to <12.0 mg/dL",
+            "alternate": "102 to 204 µmol/L"
+          },
+          {
+            "value": 4,
+            "label": "≥12.0 mg/dL",
+            "alternate": ">204 µmol/L"
+          }
+        ]
       },
       {
         "id": "cv",
@@ -2373,13 +2394,37 @@
         "help": "Vasoactive doses in µg/kg/min. Select the most severe applicable category."
       },
       {
-        "id": "cr",
+        "id": "cr_points",
         "label": "Creatinine",
-        "type": "number",
-        "unit": "mg/dL",
-        "min": 0.05,
-        "max": 60,
-        "step": "any"
+        "display": "lab-ranges",
+        "help": "Choose the range in the units reported by the lab.",
+        "options": [
+          {
+            "value": 0,
+            "label": "<1.2 mg/dL",
+            "alternate": "<110 µmol/L"
+          },
+          {
+            "value": 1,
+            "label": "1.2 to <2.0 mg/dL",
+            "alternate": "110 to 170 µmol/L"
+          },
+          {
+            "value": 2,
+            "label": "2.0 to <3.5 mg/dL",
+            "alternate": ">170 to <300 µmol/L"
+          },
+          {
+            "value": 3,
+            "label": "3.5 to <5.0 mg/dL",
+            "alternate": "300 to 440 µmol/L"
+          },
+          {
+            "value": 4,
+            "label": "≥5.0 mg/dL",
+            "alternate": ">440 µmol/L"
+          }
+        ]
       },
       {
         "id": "urine",
@@ -2545,13 +2590,37 @@
         }
       },
       {
-        "id": "bili",
+        "id": "bili_points",
         "label": "Total bilirubin",
-        "type": "number",
-        "unit": "mg/dL",
-        "min": 0,
-        "max": 100,
-        "step": "any"
+        "display": "lab-ranges",
+        "help": "Choose the range in the units reported by the lab.",
+        "options": [
+          {
+            "value": 0,
+            "label": "≤1.20 mg/dL",
+            "alternate": "≤20.6 µmol/L"
+          },
+          {
+            "value": 1,
+            "label": ">1.20 to ≤3.0 mg/dL",
+            "alternate": ">20.6 to ≤51.3 µmol/L"
+          },
+          {
+            "value": 2,
+            "label": ">3.0 to ≤6.0 mg/dL",
+            "alternate": ">51.3 to ≤102.6 µmol/L"
+          },
+          {
+            "value": 3,
+            "label": ">6.0 to ≤12.0 mg/dL",
+            "alternate": ">102.6 to ≤205 µmol/L"
+          },
+          {
+            "value": 4,
+            "label": ">12.0 mg/dL",
+            "alternate": ">205 µmol/L"
+          }
+        ]
       },
       {
         "id": "platelets",
@@ -2578,13 +2647,32 @@
         "default": 0
       },
       {
-        "id": "cr",
+        "id": "cr_points",
         "label": "Creatinine",
-        "type": "number",
-        "unit": "mg/dL",
-        "min": 0.05,
-        "max": 60,
-        "step": "any",
+        "display": "lab-ranges",
+        "help": "Choose the range in the units reported by the lab.",
+        "options": [
+          {
+            "value": 0,
+            "label": "≤1.20 mg/dL",
+            "alternate": "≤110 µmol/L"
+          },
+          {
+            "value": 1,
+            "label": ">1.20 to ≤2.0 mg/dL",
+            "alternate": ">110 to ≤170 µmol/L"
+          },
+          {
+            "value": 2,
+            "label": ">2.0 to ≤3.50 mg/dL",
+            "alternate": ">170 to ≤300 µmol/L"
+          },
+          {
+            "value": 3,
+            "label": ">3.50 mg/dL",
+            "alternate": ">300 µmol/L"
+          }
+        ],
         "when": {
           "rrt": [
             0
@@ -3165,29 +3253,36 @@
       },
       {
         "id": "ldl",
-        "label": "Untreated LDL cholesterol",
+        "label": "Untreated LDL-C",
         "options": [
           {
             "value": 0,
-            "label": "Below 155 mg/dL"
+            "label": "Below 155 mg/dL",
+            "alternate": "<4.0 mmol/L"
           },
           {
             "value": 1,
-            "label": "155–190 mg/dL"
+            "label": "155–190 mg/dL",
+            "alternate": "4.0–4.9 mmol/L"
           },
           {
             "value": 3,
-            "label": "191–250 mg/dL"
+            "label": "191–250 mg/dL",
+            "alternate": "5.0–6.4 mmol/L"
           },
           {
             "value": 5,
-            "label": "251–325 mg/dL"
+            "label": "251–325 mg/dL",
+            "alternate": "6.5–8.4 mmol/L"
           },
           {
             "value": 8,
-            "label": "Above 325 mg/dL"
+            "label": "Above 325 mg/dL",
+            "alternate": "≥8.5 mmol/L"
           }
-        ]
+        ],
+        "display": "lab-ranges",
+        "help": "Choose the range in the units reported by the lab."
       },
       {
         "id": "gene",
@@ -3608,13 +3703,10 @@
           {
             "value": 1,
             "label": "µmol/L"
-          },
-          {
-            "value": 2,
-            "label": "nmol/L"
           }
         ],
-        "type": "select"
+        "type": "select",
+        "inline_with": "scr"
       },
       {
         "id": "scr",
@@ -3622,7 +3714,7 @@
         "type": "number",
         "unit": "",
         "min": 0.05,
-        "max": 5000000,
+        "max": 5304,
         "step": "any",
         "help": "Enter the number as reported in the selected unit."
       },
@@ -3650,7 +3742,7 @@
       }
     ],
     "note": "For adults with stable kidney function. Interpret indexed eGFR and creatinine clearance as different measurements.",
-    "method": "CKD-EPI 2021 reports indexed eGFR in mL/min/1.73 m². Cockcroft–Gault reports estimated creatinine clearance in mL/min. 1 mg/dL creatinine equals 88.4 µmol/L or 88,400 nmol/L.",
+    "method": "CKD-EPI 2021 reports indexed eGFR in mL/min/1.73 m². Cockcroft–Gault reports estimated creatinine clearance in mL/min. 1 mg/dL creatinine equals 88.4 µmol/L.",
     "references": [
       {
         "label": "NIDDK, adult eGFR equations",

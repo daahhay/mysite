@@ -6,7 +6,7 @@ const points = (rows, maximum, category, detail, metrics = []) =>
 const indicators = (values, fields) => fields.map(([id, label, weight = 1]) =>
   row(label, values[id] * weight));
 
-const creatinine = ({scr, scr_unit}) => scr / [1, 88.4, 88400][scr_unit];
+const creatinine = ({scr, scr_unit}) => scr / [1, 88.4][scr_unit];
 const measuredQt = v => v.qt_unit ? v.qt * 1000 / v.speed : v.qt;
 
 export function validateClinicalInput(slug, input) {
@@ -167,10 +167,8 @@ function sofa(v) {
     : v.pf < 300 ? 2 : v.pf < 400 ? 1 : 0;
   const coag = v.platelets < 20 ? 4 : v.platelets < 50 ? 3 : v.platelets < 100 ? 2 : v.platelets < 150 ? 1 : 0;
   const brain = v.gcs < 6 ? 4 : v.gcs < 10 ? 3 : v.gcs < 13 ? 2 : v.gcs < 15 ? 1 : 0;
-  const liver = v.bili >= 12 ? 4 : v.bili >= 6 ? 3 : v.bili >= 2 ? 2 : v.bili >= 1.2 ? 1 : 0;
-  const cr = v.cr >= 5 ? 4 : v.cr >= 3.5 ? 3 : v.cr >= 2 ? 2 : v.cr >= 1.2 ? 1 : 0;
   const urine = v.urine == null ? 0 : v.urine < 200 ? 4 : v.urine < 500 ? 3 : 0;
-  return organScore(resp, coag, brain, liver, v.cv, Math.max(cr,urine), 'SOFA',
+  return organScore(resp, coag, brain, v.bili_points, v.cv, Math.max(v.cr_points,urine), 'SOFA',
     v.urine == null ? 'The kidney score uses creatinine only because urine output was not entered.' : '');
 }
 
@@ -185,11 +183,9 @@ function sofa2(v) {
   const resp = v.oxygenation >= 2 ? 4 : v.support && v.ratio <= four ? 4
     : v.support && v.ratio <= three ? 3 : v.ratio <= two ? 2 : v.ratio <= 300 ? 1 : 0;
   const coag = v.platelets <= 50 ? 4 : v.platelets <= 80 ? 3 : v.platelets <= 100 ? 2 : v.platelets <= 150 ? 1 : 0;
-  const liver = v.bili > 12 ? 4 : v.bili > 6 ? 3 : v.bili > 3 ? 2 : v.bili > 1.2 ? 1 : 0;
-  const cr = v.cr > 3.5 ? 3 : v.cr > 2 ? 2 : v.cr > 1.2 ? 1 : 0;
-  const kidney = v.rrt ? 4 : Math.max(cr,v.urine);
+  const kidney = v.rrt ? 4 : Math.max(v.cr_points,v.urine);
   const cv = v.oxygenation === 3 ? 4 : v.cv;
-  return organScore(resp,coag,Math.max(v.brain,v.delirium),liver,cv,kidney,'SOFA-2');
+  return organScore(resp,coag,Math.max(v.brain,v.delirium),v.bili_points,cv,kidney,'SOFA-2');
 }
 
 function qsofa(v) {

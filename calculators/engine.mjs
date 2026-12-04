@@ -1,4 +1,4 @@
-import { clinicalScores, validateClinicalInput } from './clinical-scores.mjs';
+import { clinicalScores, validateClinicalInput } from './clinical-scores.mjs?v=lab-units-1';
 
 export function fieldApplies(field, values) {
   return Object.entries(field.when || {}).every(([id, allowed]) => allowed.includes(values[id]));

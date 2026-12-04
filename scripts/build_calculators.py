@@ -12,6 +12,12 @@ def build_calculators(root, output, frame):
         shutil.copy2(source / name, target / name)
     def esc(value):
         return html.escape(str(value),quote=True)
+    def select(field, attributes=''):
+        options = ''.join(
+            f'<option value="{option["value"]}">{esc(option["label"])}</option>'
+            for option in field['options']
+        )
+        return f'<select id="field-{field["id"]}" name="{field["id"]}" required{attributes}>{options}</select>'
     def page(title, slug, body):
         url = '/calculators/' + (slug + '/' if slug else '')
         rendered = frame(title, 'Clinical calculators and decision tools.',url,body)
@@ -27,7 +33,10 @@ def build_calculators(root, output, frame):
     (target/'index.html').write_text(page('Medical calculators','',body))
     for d in definitions:
         fields=[]
+        inline_selects = {f['inline_with']: f for f in d['fields'] if 'inline_with' in f}
         for f in d['fields']:
+            if 'inline_with' in f:
+                continue
             help_text=f.get('help','')
             if f.get('optional') and not help_text:
                 help_text='Optional · leave blank if not measured.'
@@ -35,14 +44,25 @@ def build_calculators(root, output, frame):
             described=f' aria-describedby="help-{f["id"]}"' if help_text else ''
             if f.get('type')=='number':
                 required='' if f.get('optional') else ' required'
-                control=f'<label for="field-{f["id"]}">{esc(f["label"])}</label>{hint}<div class="number-control"><input id="field-{f["id"]}" name="{f["id"]}" type="number" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}" inputmode="decimal"{required}{described}><span>{esc(f["unit"])}</span></div>'
+                unit = inline_selects.get(f['id'])
+                if unit:
+                    suffix = select(unit, f' aria-label="{esc(unit["label"])}"')
+                else:
+                    suffix = f'<span>{esc(f["unit"])}</span>'
+                control=f'<label for="field-{f["id"]}">{esc(f["label"])}</label>{hint}<div class="number-control"><input id="field-{f["id"]}" name="{f["id"]}" type="number" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}" inputmode="decimal"{required}{described}>{suffix}</div>'
                 fields.append(f'<div class="field" data-field="{f["id"]}">'+control+'</div>')
             elif f.get('type')=='select':
-                options=''.join(f'<option value="{o["value"]}">{esc(o["label"])}</option>' for o in f['options'])
-                fields.append(f'<div class="field" data-field="{f["id"]}"><label for="field-{f["id"]}">{esc(f["label"])}</label>{hint}<select id="field-{f["id"]}" name="{f["id"]}" required{described}>{options}</select></div>')
+                fields.append(f'<div class="field" data-field="{f["id"]}"><label for="field-{f["id"]}">{esc(f["label"])}</label>{hint}{select(f, described)}</div>')
             else:
-                options=''.join(f'<label class="choice"><input type="radio" name="{f["id"]}" value="{o["value"]}"{" checked" if o["value"]==f.get("default") else ""} required{described}><span>{esc(o["label"])}</span></label>' for o in f['options'])
-                fields.append(f'<fieldset class="field" data-field="{f["id"]}"><legend>{esc(f["label"])}</legend>{hint}<div class="choices">{options}</div></fieldset>')
+                options = []
+                for o in f['options']:
+                    label = esc(o['label'])
+                    if o.get('alternate'):
+                        label += f'<small>({esc(o["alternate"])})</small>'
+                    checked = ' checked' if o['value'] == f.get('default') else ''
+                    options.append(f'<label class="choice"><input type="radio" name="{f["id"]}" value="{o["value"]}"{checked} required{described}><span>{label}</span></label>')
+                group = 'choices lab-ranges' if f.get('display') == 'lab-ranges' else 'choices'
+                fields.append(f'<fieldset class="field" data-field="{f["id"]}"><legend>{esc(f["label"])}</legend>{hint}<div class="{group}">{"".join(options)}</div></fieldset>')
         refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])} ↗</a></li>' for r in d['references'])
         payload=json.dumps(d,ensure_ascii=False).replace('<','\\u003c')
         body=f'''<a class="back-link" href="/calculators/">← All calculators</a>
