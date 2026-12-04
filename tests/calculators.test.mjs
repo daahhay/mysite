@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {calculate, validate} from '../calculators/engine.mjs';
 const definitions=JSON.parse(readFileSync(new URL('../calculators/data.json',import.meta.url)));
-const zero=slug=>Object.fromEntries(definitions.find(d=>d.slug===slug).fields.map(f=>[f.id,f.optional?null:f.options?0:f.min]));
+const zero=slug=>Object.fromEntries(definitions.find(d=>d.slug===slug).fields.map(f=>[f.id,f.optional?null:f.options?(f.default ?? f.options[0].value):f.min]));
 const score=(slug,v)=>calculate(slug,v).score;
 let v={...zero('cha2ds2-vasc'),age:64};
 assert.equal(score('cha2ds2-vasc',v),0);
@@ -54,13 +54,14 @@ for(const definition of definitions) {
  assert.notEqual(validate(definition,{}),'');
  const values=zero(definition.slug);
  if(definition.slug==='hfa-peff') values.ee=8;
+ if(definition.slug==='qtc') values.qt=350;
  assert.equal(validate(definition,values),'');
  if (definition.slug==='coapt') {
   assert.notEqual(validate(definition,{...values,egfr:2}),'');
   assert.notEqual(validate(definition,{...values,tr:4}),'');
   continue;
  }
- if (definition.slug==='intertak') continue;
+ if (!definition.fields.some(field => field.id === 'age' && field.type === 'number')) continue;
  assert.notEqual(validate(definition,{...values,age:-1}),'');
  assert.notEqual(validate(definition,{...values,age:NaN}),'');
  assert.notEqual(validate(definition,{...values,age:60.5}),'');
@@ -129,3 +130,79 @@ for(const key of intertakKeys){
 }
 assert.equal(calculate('intertak',{...zero('intertak'),no_st_depression:1}).score,12);
 console.log('Passed all 128 InterTAK combinations, ECG direction and 70/71 boundary.');
+
+const definitionFor = slug => definitions.find(definition => definition.slug === slug);
+const result = (slug, inputs) => calculate(slug,{...zero(slug),...inputs});
+const component = (answer,label) => answer.rows.find(item=>item.label===label).points;
+assert.equal(new Set(definitions.map(d=>d.slug)).size, definitions.length);
+assert.equal(result('heart',{history:2,ecg:2,age:65,risk:2,troponin:2}).score,10);
+assert.equal(result('heart',{age:44}).score,0);
+assert.equal(result('heart',{age:45}).score,1);
+const gracePatient={age:70,hr:90,sbp:120,scr:1.2,scr_unit:0,killip:0,arrest:0,st:1,biomarker:1};
+assert.equal(result('grace',gracePatient).score,176);
+assert.equal(result('grace',gracePatient).metrics.length,2);
+assert.equal(result('grace',{...gracePatient,scr:106.08,scr_unit:1}).score,176);
+const qtPatient={hr:90,qt:400,qt_unit:0,speed:25,formula:0};
+const qtResult = result('qtc',qtPatient);
+assert.deepEqual(qtResult.metrics.map(m=>m.value),['489.9 ms','457.9 ms','451.3 ms','452.5 ms','466.7 ms']);
+assert.deepEqual(result('qtc',{...qtPatient,qt:10,qt_unit:1}),qtResult);
+assert.deepEqual(result('qtc',{...qtPatient,qt:20,qt_unit:1,speed:50}),qtResult);
+assert.notEqual(validate(definitionFor('qtc'),{...qtPatient,hr:200}),'');
+const dukePatient = {micro:1, fever:1, immune:1, vascular:1};
+assert.match(result('duke-iscvid-2023',dukePatient).category,/Definite/);
+assert.match(result('duke-iscvid-2023',{...dukePatient,immune:0}).category,/Possible/);
+assert.match(result('duke-iscvid-2023',{pathology:1}).category,/Definite/);
+assert.match(result('perc',{}).category,/does not apply/);
+assert.equal(result('perc',{low:1}).category,'PERC negative');
+assert.equal(result('perc',{low:1,age:1}).category,'PERC positive');
+for (const [items,cutoff] of [[{},1000],[{likely:1},500]]) {
+  assert.match(result('years',{...items,ddimer:cutoff-1}).category,/PE ruled out/);
+  assert.match(result('years',{...items,ddimer:cutoff}).category,/PE not ruled out/);
+}
+assert.match(result('years',{pregnant:1,dvt:1,ultrasound:0,ddimer:0}).category,/ultrasound first/);
+assert.match(result('years',{pregnant:1,dvt:1,ultrasound:2}).category,/DVT confirmed/);
+assert.match(result('hestia',{hit:1}).category,/not met/);
+assert.match(result('cpes',{troponin:1,bnp:1,rv:1,saddle:1,dvt:1,hr:1}).category,/Higher/);
+const sofaPatient={pf:100,vent:1,platelets:20,gcs:6,bili:11.9,cv:3,cr:3.5,urine:199};
+assert.equal(result('sofa',sofaPatient).score,19);
+assert.equal(component(result('sofa',{...sofaPatient,pf:99}),'Respiratory'),4);
+assert.equal(component(result('sofa',{...sofaPatient,pf:99,vent:0}),'Respiratory'),2);
+const sofa2Patient={oxygenation:0,ratio:75,support:1,platelets:50,brain:0,delirium:1,bili:12,cv:0,rrt:0,cr:1.2,urine:2};
+assert.equal(result('sofa-2',sofa2Patient).score,14);
+assert.equal(result('sofa-2',{...sofa2Patient,oxygenation:3,rrt:1}).score,20);
+assert.equal(component(result('sofa-2',{...sofa2Patient,oxygenation:1,ratio:200}),'Respiratory'),3);
+assert.match(result('qsofa',{rr:1,sbp:1}).category,/Higher/);
+const newsPatient={rr:14,sat:97,oxygen:0,temp:37.0,sbp:130,hr:75,mental:0};
+assert.equal(result('news',newsPatient).score,0);
+assert.equal(result('news2',{...newsPatient,scale:1}).score,0);
+assert.equal(result('news2',{...newsPatient,scale:1,oxygen:1}).score,5);
+assert.equal(result('news2',{...newsPatient,scale:1,oxygen:1,sat:92}).score,2);
+assert.equal(result('mews',{sbp:70,hr:40,rr:14,temp:37,avpu:0}).score,5);
+assert.equal(result('canadian-syncope',{vasovagal:1,diagnosis:1}).score,-3);
+assert.equal(result('canadian-syncope',{heart:1,bp:1,troponin:1,axis:1,qrs:1,qtc:1,diagnosis:2}).score,11);
+assert.equal(result('dutch-fh',{ldl:8}).category,'Probable FH');
+assert.equal(result('dutch-fh',{ldl:8,family:1}).category,'Definite FH');
+assert.equal(result('doac',{age:80,renal:2,platelet:3,bleed:1}).score,10);
+assert.match(result('doac',{age:80,renal:2,platelet:3,bleed:1}).metrics[0].value,/12.4/);
+assert.equal(result('hcm-risk-scd',{age:50,wall:20,la:40,lvot:0}).score,'1.70%');
+assert.equal(result('madrid-dcm',{family:1,voltage:1,myopathy:1}).metrics[0].value,'No participants scored 5');
+assert.equal(result('madrid-dcm',{family:1,voltage:1,myopathy:1,lbbb:1}).metrics[0].value,'74.1%');
+const renalPatient={age:65,female:0,scr:1.2,scr_unit:0,weight:75,cys:1.3};
+const renalResult=result('egfr',renalPatient);
+assert.equal(renalResult.score,'67.1');
+assert.equal(renalResult.metrics[1].value,'65.1 mL/min');
+assert.deepEqual(result('egfr',{...renalPatient,scr:106.08,scr_unit:1}),renalResult);
+assert.deepEqual(result('egfr',{...renalPatient,scr:106080,scr_unit:2}),renalResult);
+assert.notEqual(validate(definitionFor('egfr'),{...renalPatient,scr:106.08}),'');
+assert.match(result('stop-bang',{snore:1,tired:1,neck:1}).category,/High/);
+assert.match(result('stop-bang',{snore:1,tired:1,observed:1}).category,/Intermediate/);
+
+for (const definition of definitions.slice(-21)) {
+  const values = zero(definition.slug);
+  if (definition.slug === 'qtc') values.qt = 350;
+  assert.equal(validate(definition,values),'');
+  const output = calculate(definition.slug,values);
+  assert.ok(output.category && Array.isArray(output.rows), definition.slug);
+  assert.ok(!JSON.stringify(output).includes('NaN'), definition.slug);
+}
+console.log('Passed all 21 added calculator forms and reference cases.');

@@ -1210,5 +1210,2590 @@
         "url": "https://doi.org/10.1093/eurheartj/ehy077"
       }
     ]
+  },
+  {
+    "slug": "heart",
+    "title": "HEART Score",
+    "category": "Acute coronary syndrome",
+    "summary": "Six-week major adverse cardiac event risk after emergency evaluation for chest pain.",
+    "fields": [
+      {
+        "id": "history",
+        "label": "History suspicious for ACS",
+        "options": [
+          {
+            "value": 0,
+            "label": "Slightly"
+          },
+          {
+            "value": 1,
+            "label": "Moderately"
+          },
+          {
+            "value": 2,
+            "label": "Highly"
+          }
+        ]
+      },
+      {
+        "id": "ecg",
+        "label": "Initial ECG",
+        "options": [
+          {
+            "value": 0,
+            "label": "Normal"
+          },
+          {
+            "value": 1,
+            "label": "Nonspecific repolarization changes"
+          },
+          {
+            "value": 2,
+            "label": "Significant ST deviation"
+          }
+        ]
+      },
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 21,
+        "max": 120,
+        "step": 1
+      },
+      {
+        "id": "risk",
+        "label": "Cardiovascular risk factors",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 1,
+            "label": "One or two"
+          },
+          {
+            "value": 2,
+            "label": "Three or more, or known atherosclerotic disease"
+          }
+        ],
+        "help": "Count hypertension, dyslipidemia, diabetes, obesity, current/recent smoking and family history. Prior MI, revascularization, stroke or PAD qualifies as known disease."
+      },
+      {
+        "id": "troponin",
+        "label": "Initial troponin relative to assay upper limit",
+        "options": [
+          {
+            "value": 0,
+            "label": "At or below upper limit"
+          },
+          {
+            "value": 1,
+            "label": "Above upper limit through 3×"
+          },
+          {
+            "value": 2,
+            "label": "Above 3×"
+          }
+        ]
+      }
+    ],
+    "note": "For adults with chest pain and suspected ACS. Follow the local high-sensitivity troponin pathway and urgent ECG findings.",
+    "method": "Five components contribute 0–2 points each. Event rates are from the prospective validation cohort.",
+    "references": [
+      {
+        "label": "Backus et al., prospective HEART validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23465250/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "grace",
+    "title": "GRACE ACS Risk Score",
+    "category": "Acute coronary syndrome",
+    "summary": "Risk stratification after presentation with acute coronary syndrome.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 120,
+        "step": 1
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 15,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 25,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "id": "scr_unit",
+        "label": "Creatinine unit",
+        "options": [
+          {
+            "value": 0,
+            "label": "mg/dL"
+          },
+          {
+            "value": 1,
+            "label": "µmol/L"
+          },
+          {
+            "value": 2,
+            "label": "nmol/L"
+          }
+        ],
+        "type": "select"
+      },
+      {
+        "id": "scr",
+        "label": "Serum creatinine",
+        "type": "number",
+        "unit": "",
+        "min": 0.05,
+        "max": 5000000,
+        "step": "any",
+        "help": "Enter the number as reported in the selected unit."
+      },
+      {
+        "id": "arrest",
+        "label": "Cardiac arrest at presentation",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "st",
+        "label": "ST-segment deviation",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "biomarker",
+        "label": "Elevated cardiac biomarkers",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "killip",
+        "label": "Killip class",
+        "options": [
+          {
+            "value": 0,
+            "label": "I · No heart failure"
+          },
+          {
+            "value": 1,
+            "label": "II · Rales, S3 or elevated jugular venous pressure"
+          },
+          {
+            "value": 2,
+            "label": "III · Pulmonary edema"
+          },
+          {
+            "value": 3,
+            "label": "IV · Cardiogenic shock"
+          }
+        ]
+      }
+    ],
+    "note": "Apply to patients presenting with ACS. Immediate treatment of unstable patients and STEMI takes priority. The archived six-month lookup is less reliable for extreme heart rates; verify discordant estimates against the study and clinical findings.",
+    "method": "Reports original GRACE in-hospital points with mortality interpolated from the nomogram. Six-month mortality from admission uses the archived investigators’ lookup for the separate 2006 model.",
+    "references": [
+      {
+        "label": "Granger et al., original GRACE model",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14581255/"
+      },
+      {
+        "label": "AHA/ACC guideline, GRACE nomogram Figure 2",
+        "url": "https://doi.org/10.1016/j.jacc.2014.09.017"
+      },
+      {
+        "label": "Fox et al., GRACE admission-to-six-month outcomes",
+        "url": "https://doi.org/10.1136/bmj.38985.646481.55"
+      },
+      {
+        "label": "Archived GRACE investigators’ model tables",
+        "url": "https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/grace2/source/grace_lookups.js#L508"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "qtc",
+    "title": "Corrected QT Interval (QTc)",
+    "category": "Electrocardiography",
+    "summary": "Compare five QT corrections using QT in milliseconds or ECG small boxes.",
+    "fields": [
+      {
+        "id": "formula",
+        "label": "Formula",
+        "options": [
+          {
+            "value": 0,
+            "label": "Bazett"
+          },
+          {
+            "value": 1,
+            "label": "Fridericia"
+          },
+          {
+            "value": 2,
+            "label": "Framingham"
+          },
+          {
+            "value": 3,
+            "label": "Hodges"
+          },
+          {
+            "value": 4,
+            "label": "Rautaharju (QTcMod)"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 20,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "qt_unit",
+        "label": "QT measurement",
+        "options": [
+          {
+            "value": 0,
+            "label": "Milliseconds"
+          },
+          {
+            "value": 1,
+            "label": "Small boxes"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "speed",
+        "label": "Paper speed",
+        "options": [
+          {
+            "value": 25,
+            "label": "25 mm/s"
+          },
+          {
+            "value": 50,
+            "label": "50 mm/s"
+          }
+        ],
+        "default": 25
+      },
+      {
+        "id": "qt",
+        "label": "QT interval",
+        "type": "number",
+        "unit": "ms",
+        "min": 1,
+        "max": 1000,
+        "step": "any",
+        "help": "Measure from the start of the QRS to the end of the T wave. The unit follows the measurement selector."
+      }
+    ],
+    "note": "Use a reliable QT measurement. Wide QRS, irregular rhythms and extreme heart rates need separate clinical interpretation.",
+    "method": "RR = 60 ÷ heart rate, in seconds. At 25 mm/s a small box is 40 ms, and at 50 mm/s it is 20 ms. The result shows the selected correction and a comparison of all five.",
+    "references": [
+      {
+        "label": "Vandenberk et al., comparison of QT corrections",
+        "url": "https://doi.org/10.1161/JAHA.116.003264"
+      },
+      {
+        "label": "Hnatkova et al., evaluation of fixed QT corrections",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6591442/"
+      },
+      {
+        "label": "ACEP Toxicology Section, QTcMod and formula definitions",
+        "url": "https://www.acep.org/toxicology/newsroom/feb2021/qtc-so-many-formulae-but-which-one-to-use"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "duke-iscvid-2023",
+    "title": "2023 Duke–ISCVID Criteria",
+    "category": "Infective endocarditis",
+    "summary": "Apply the 2023 Duke–ISCVID clinical and pathologic criteria.",
+    "fields": [
+      {
+        "id": "pathology",
+        "label": "Pathologic criteria met",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Qualifying microorganisms or active endocarditis in an appropriate cardiac specimen or arterial embolus (see source Table 1)."
+      },
+      {
+        "id": "alternative",
+        "label": "A formal rejection criterion is met",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Firm alternative diagnosis under the 2023 definition, no recurrence after less than four days of antibiotics, or negative surgery/autopsy with less than four days of antibiotics."
+      },
+      {
+        "id": "micro",
+        "label": "Major microbiology criterion",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Typical pathogens in ≥2 blood culture sets, nontypical pathogens in ≥3, qualifying blood nucleic acid tests, or specified Coxiella/Bartonella culture or serology."
+      },
+      {
+        "id": "imaging",
+        "label": "Major imaging criterion",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Qualifying echo or cardiac CT findings, significant new regurgitation, new prosthetic dehiscence, or qualifying FDG PET/CT. Use the source timing and location rules."
+      },
+      {
+        "id": "surgery",
+        "label": "Major surgical criterion",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Direct evidence at surgery without a major imaging criterion or subsequent microbiologic or histologic confirmation."
+      },
+      {
+        "id": "predisposition",
+        "label": "Predisposition",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Prior endocarditis, prosthetic valve or valve repair, congenital heart disease, more than mild valve disease, intracardiac electronic device, hypertrophic obstructive cardiomyopathy or injection drug use."
+      },
+      {
+        "id": "fever",
+        "label": "Documented temperature above 38 °C",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "vascular",
+        "label": "Vascular phenomena",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Examples include arterial emboli, septic pulmonary infarcts, cerebral or splenic abscess, mycotic aneurysm, intracranial hemorrhage, conjunctival hemorrhages, Janeway lesions or purulent purpura."
+      },
+      {
+        "id": "immune",
+        "label": "Immunologic phenomena",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Rheumatoid factor, Osler nodes, Roth spots or immune complex–mediated glomerulonephritis."
+      },
+      {
+        "id": "minor_micro",
+        "label": "Minor microbiologic evidence",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Qualifying microbiology that falls short of a major criterion. Avoid counting the same finding twice."
+      },
+      {
+        "id": "minor_pet",
+        "label": "Minor imaging evidence from PET/CT",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Qualifying activity within 3 months of prosthetic material implantation, as defined in Table 2."
+      },
+      {
+        "id": "exam",
+        "label": "New regurgitation on auscultation when echocardiography is unavailable",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Use the source definitions for culture sets, organisms, specimen types, devices and imaging. A criteria classification does not settle the diagnosis in isolation.",
+    "method": "Pathologic evidence can establish definite endocarditis. Clinical classification counts each major and minor domain once.",
+    "references": [
+      {
+        "label": "Fowler et al., 2023 Duke–ISCVID criteria, Tables 1 and 2",
+        "url": "https://doi.org/10.1093/cid/ciad271"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "perc",
+    "title": "PERC Rule",
+    "category": "Pulmonary embolism",
+    "summary": "Check whether a patient with very low pretest probability meets all PE rule-out criteria.",
+    "fields": [
+      {
+        "id": "low",
+        "label": "Clinician estimates PE probability below 15%",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "age",
+        "label": "Age 50 years or older",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hr",
+        "label": "Pulse at least 100/min",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "sat",
+        "label": "Room-air oxygen saturation below 95%",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "swelling",
+        "label": "Unilateral leg swelling",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hemoptysis",
+        "label": "Hemoptysis",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "surgery",
+        "label": "Surgery or trauma requiring general anesthesia within four weeks",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "vte",
+        "label": "Previous DVT or PE",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "estrogen",
+        "label": "Exogenous estrogen use",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Apply only to stable, very-low-risk adults being evaluated for PE. The original rule is not validated for pregnancy.",
+    "method": "A negative result requires low clinical probability and zero positive items.",
+    "references": [
+      {
+        "label": "Kline et al., prospective multicenter PERC evaluation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18318689/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "years",
+    "title": "YEARS Criteria",
+    "category": "Pulmonary embolism",
+    "summary": "Assess suspected PE with the standard or pregnancy-adapted YEARS algorithm.",
+    "fields": [
+      {
+        "id": "pregnant",
+        "label": "Pregnant",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "dvt",
+        "label": "Clinical signs of DVT",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hemoptysis",
+        "label": "Hemoptysis",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "likely",
+        "label": "PE is the most likely diagnosis",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "ultrasound",
+        "label": "Compression ultrasound of the symptomatic leg",
+        "options": [
+          {
+            "value": 0,
+            "label": "Not performed or pending"
+          },
+          {
+            "value": 1,
+            "label": "Negative"
+          },
+          {
+            "value": 2,
+            "label": "DVT confirmed"
+          }
+        ],
+        "when": {
+          "pregnant": [
+            1
+          ],
+          "dvt": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "ddimer",
+        "label": "D-dimer",
+        "type": "number",
+        "unit": "ng/mL FEU",
+        "min": 0,
+        "max": 100000,
+        "step": "any",
+        "optional": true,
+        "help": "Use FEU, not DDU. The same numerical value applies to µg/L FEU. Leave blank to see the threshold alone."
+      }
+    ],
+    "note": "For hemodynamically stable adults with suspected PE. Use the pregnancy-adapted pathway when applicable.",
+    "method": "The D-dimer threshold is 1,000 ng/mL FEU with no YEARS items and 500 ng/mL FEU with one or more. Equality does not rule out PE.",
+    "references": [
+      {
+        "label": "van der Hulle et al., YEARS study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28549662/"
+      },
+      {
+        "label": "van der Pol et al., pregnancy-adapted YEARS",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30893534/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "hestia",
+    "title": "Hestia Criteria",
+    "category": "Pulmonary embolism",
+    "summary": "Screen for barriers to outpatient treatment of confirmed acute PE.",
+    "fields": [
+      {
+        "id": "unstable",
+        "label": "Hemodynamic instability",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "reperfusion",
+        "label": "Thrombolysis or embolectomy needed",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "bleeding",
+        "label": "Active bleeding or high bleeding risk",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "oxygen",
+        "label": "Supplemental oxygen needed beyond 24 hours to keep saturation above 90%",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "anticoag",
+        "label": "PE diagnosed during anticoagulant therapy",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "pain",
+        "label": "IV analgesia needed beyond 24 hours",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "admission",
+        "label": "Other medical or social reason to stay in hospital beyond 24 hours",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "renal",
+        "label": "Cockcroft–Gault creatinine clearance below 30 mL/min",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "liver",
+        "label": "Severe liver impairment",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "pregnant",
+        "label": "Pregnancy",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hit",
+        "label": "Documented heparin-induced thrombocytopenia",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Use after objectively confirmed PE. Assess anticoagulant access, home support and follow-up before outpatient care.",
+    "method": "Any positive exclusion criterion means the patient does not meet the Hestia outpatient screen.",
+    "references": [
+      {
+        "label": "Zondag et al., Hestia study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21645235/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "cpes",
+    "title": "Composite Pulmonary Embolism Shock (CPES) Score",
+    "category": "Pulmonary embolism",
+    "summary": "Six findings associated with normotensive shock in acute PE.",
+    "fields": [
+      {
+        "id": "troponin",
+        "label": "Elevated troponin",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "bnp",
+        "label": "Elevated BNP",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "rv",
+        "label": "Moderate or severe right ventricular dysfunction",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "saddle",
+        "label": "Saddle PE",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "dvt",
+        "label": "Concomitant DVT",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate at least 100/min",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Use in hemodynamically stable patients with intermediate-risk PE. Confirm biomarker cutoffs and RV findings.",
+    "method": "One point per item. The 2026 multisociety PE guideline lists 6 as the higher-risk category for normotensive shock.",
+    "references": [
+      {
+        "label": "2026 multisociety acute pulmonary embolism guideline",
+        "url": "https://doi.org/10.1161/CIR.0000000000001415"
+      },
+      {
+        "label": "CPES outcomes study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38994599/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "sofa",
+    "title": "Sequential Organ Failure Assessment (SOFA)",
+    "category": "Critical care",
+    "summary": "Original six-domain organ dysfunction score.",
+    "fields": [
+      {
+        "id": "pf",
+        "label": "PaO₂ / FiO₂ ratio",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 5,
+        "max": 900,
+        "step": "any"
+      },
+      {
+        "id": "vent",
+        "label": "Respiratory support for the oxygenation measurement",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "platelets",
+        "label": "Platelets",
+        "type": "number",
+        "unit": "×10⁹/L",
+        "min": 0,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "gcs",
+        "label": "Glasgow Coma Scale",
+        "type": "number",
+        "unit": "points",
+        "min": 3,
+        "max": 15,
+        "step": 1
+      },
+      {
+        "id": "bili",
+        "label": "Total bilirubin",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "cv",
+        "label": "Worst cardiovascular finding",
+        "options": [
+          {
+            "value": 0,
+            "label": "MAP ≥70 mmHg without qualifying drugs"
+          },
+          {
+            "value": 1,
+            "label": "MAP <70 mmHg without qualifying drugs"
+          },
+          {
+            "value": 2,
+            "label": "Dopamine ≤5 or dobutamine at any dose"
+          },
+          {
+            "value": 3,
+            "label": "Dopamine >5 through 15, epinephrine ≤0.1, or norepinephrine ≤0.1"
+          },
+          {
+            "value": 4,
+            "label": "Dopamine >15, epinephrine >0.1, or norepinephrine >0.1"
+          }
+        ],
+        "help": "Vasoactive doses in µg/kg/min. Select the most severe applicable category."
+      },
+      {
+        "id": "cr",
+        "label": "Creatinine",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0.05,
+        "max": 60,
+        "step": "any"
+      },
+      {
+        "id": "urine",
+        "label": "24-hour urine output",
+        "type": "number",
+        "unit": "mL",
+        "min": 0,
+        "max": 20000,
+        "step": "any",
+        "optional": true,
+        "help": "Enter if measured. The renal score uses the worse of creatinine and urine output."
+      }
+    ],
+    "note": "Use the worst finding for each organ domain during the same 24-hour window. See the source for respiratory support and sedation conventions.",
+    "method": "Scores six organ domains, 0–4 each. The total is an organ dysfunction measure, without an individual mortality percentage.",
+    "references": [
+      {
+        "label": "Vincent et al., original SOFA score",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/8844239/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "sofa-2",
+    "title": "Sequential Organ Failure Assessment (SOFA-2)",
+    "category": "Critical care",
+    "summary": "Updated 2025 six-domain ICU organ dysfunction score.",
+    "fields": [
+      {
+        "id": "oxygenation",
+        "label": "Oxygenation measure",
+        "options": [
+          {
+            "value": 0,
+            "label": "PaO₂ / FiO₂ ratio"
+          },
+          {
+            "value": 1,
+            "label": "SpO₂ / FiO₂ ratio"
+          },
+          {
+            "value": 2,
+            "label": "ECMO for respiratory support only"
+          },
+          {
+            "value": 3,
+            "label": "ECMO for cardiovascular support"
+          }
+        ],
+        "default": 0,
+        "help": "Use SpO₂ / FiO₂ only if PaO₂ / FiO₂ is unavailable and SpO₂ is below 98%. Include ECMO used for respiratory or cardiovascular support."
+      },
+      {
+        "id": "ratio",
+        "label": "Oxygenation ratio",
+        "type": "number",
+        "unit": "",
+        "min": 5,
+        "max": 900,
+        "step": "any",
+        "when": {
+          "oxygenation": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "id": "support",
+        "label": "Advanced ventilatory support, unavailable support, or treatment ceiling",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "when": {
+          "oxygenation": [
+            0,
+            1
+          ]
+        },
+        "help": "Includes high-flow nasal oxygen, CPAP/BiPAP, NIV, invasive or long-term home ventilation. Select Yes if otherwise indicated but unavailable or precluded by the treatment ceiling."
+      },
+      {
+        "id": "brain",
+        "label": "Neurologic finding",
+        "options": [
+          {
+            "value": 0,
+            "label": "GCS 15 or obeys commands"
+          },
+          {
+            "value": 1,
+            "label": "GCS 13–14 or localizes pain"
+          },
+          {
+            "value": 2,
+            "label": "GCS 9–12 or withdraws from pain"
+          },
+          {
+            "value": 3,
+            "label": "GCS 6–8 or abnormal flexion"
+          },
+          {
+            "value": 4,
+            "label": "GCS 3–5 or extension/no response"
+          }
+        ],
+        "help": "Use pre-sedation GCS when available. Use the motor response when a full GCS cannot be assessed."
+      },
+      {
+        "id": "delirium",
+        "label": "Receiving drug therapy for delirium",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "cv",
+        "label": "Cardiovascular finding",
+        "options": [
+          {
+            "value": 0,
+            "label": "MAP ≥70, no vasoactive agents"
+          },
+          {
+            "value": 1,
+            "label": "MAP <70, no vasoactive agents"
+          },
+          {
+            "value": 2,
+            "label": "Low-dose norepinephrine/epinephrine or another vasoactive agent alone"
+          },
+          {
+            "value": 3,
+            "label": "Medium dose alone or low dose with another vasoactive agent"
+          },
+          {
+            "value": 4,
+            "label": "High dose, medium dose with another agent, or circulatory mechanical support"
+          }
+        ],
+        "help": "Use the sum of norepinephrine and epinephrine in µg/kg/min. Low ≤0.2, medium >0.2–0.4, high >0.4. Use the published criteria for support and duration. For dopamine alone use ≤20, >20 to ≤40, and >40 for 2, 3 and 4 points. If drugs are unavailable or precluded by the treatment ceiling, use MAP 50–59, 40–49 or <40 for 2, 3 or 4 points, respectively.",
+        "when": {
+          "oxygenation": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": "bili",
+        "label": "Total bilirubin",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "platelets",
+        "label": "Platelets",
+        "type": "number",
+        "unit": "×10⁹/L",
+        "min": 0,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "rrt",
+        "label": "Receiving or meeting criteria for renal replacement therapy",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "cr",
+        "label": "Creatinine",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0.05,
+        "max": 60,
+        "step": "any",
+        "when": {
+          "rrt": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "urine",
+        "label": "Worst qualifying urine-output finding",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 1,
+            "label": "Below 0.5 mL/kg/h for 6 to <12 h"
+          },
+          {
+            "value": 2,
+            "label": "Below 0.5 mL/kg/h for ≥12 h"
+          },
+          {
+            "value": 3,
+            "label": "Below 0.3 mL/kg/h for ≥24 h or anuria for ≥12 h"
+          }
+        ],
+        "when": {
+          "rrt": [
+            0
+          ]
+        }
+      }
+    ],
+    "note": "Use the worst finding in each domain in a 24-hour ICU scoring window. See the paper for details on support, drug duration and missing measurements.",
+    "method": "Uses the 2025 SOFA-2 criteria, including support-dependent oxygenation cutoffs, drug-treated delirium and renal replacement therapy.",
+    "references": [
+      {
+        "label": "Ranzani et al., SOFA-2 development and validation, Table 2",
+        "url": "https://doi.org/10.1001/jama.2025.20516"
+      },
+      {
+        "label": "Singer et al., SOFA-2 consensus definitions",
+        "url": "https://doi.org/10.1001/jamanetworkopen.2025.45040"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "qsofa",
+    "title": "Quick SOFA (qSOFA)",
+    "category": "Critical care",
+    "summary": "Three bedside findings associated with poor outcomes in suspected infection.",
+    "fields": [
+      {
+        "id": "rr",
+        "label": "Respiratory rate at least 22/min",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic pressure 100 mmHg or lower",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "mental",
+        "label": "Altered mental status (GCS below 15)",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Use alongside clinical assessment of suspected infection. A low score cannot exclude sepsis.",
+    "method": "Assign one point for each finding. Two or more identify a higher-risk group.",
+    "references": [
+      {
+        "label": "Singer et al., Sepsis-3 consensus definitions",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26903338/"
+      },
+      {
+        "label": "Seymour et al., clinical criteria analysis",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26903335/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "news",
+    "title": "National Early Warning Score (NEWS)",
+    "category": "Early warning scores",
+    "summary": "Original 2012 RCP early warning score for historical comparison.",
+    "fields": [
+      {
+        "id": "rr",
+        "label": "Respiratory rate",
+        "type": "number",
+        "unit": "breaths/min",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "sat",
+        "label": "Oxygen saturation",
+        "type": "number",
+        "unit": "%",
+        "min": 30,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "oxygen",
+        "label": "Receiving supplemental oxygen",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "temp",
+        "label": "Temperature",
+        "type": "number",
+        "unit": "°C",
+        "min": 25,
+        "max": 45,
+        "step": 0.1
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 320,
+        "step": 1
+      },
+      {
+        "id": "hr",
+        "label": "Pulse",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 1,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "id": "mental",
+        "label": "Responds only to voice/pain or unresponsive",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "The RCP has archived the original NEWS for research. Use NEWS2 for clinical scoring.",
+    "method": "Sum six physiologic measurements and supplemental oxygen. A single parameter of 3 also triggers escalation under the RCP chart.",
+    "references": [
+      {
+        "label": "Royal College of Physicians, NEWS2 scoring chart and archived NEWS report",
+        "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "news2",
+    "title": "National Early Warning Score (NEWS2)",
+    "category": "Early warning scores",
+    "summary": "Updated RCP severity score with two oxygen saturation scales.",
+    "fields": [
+      {
+        "id": "rr",
+        "label": "Respiratory rate",
+        "type": "number",
+        "unit": "breaths/min",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "scale",
+        "label": "Oxygen saturation scale",
+        "options": [
+          {
+            "value": 0,
+            "label": "Scale 1 · Standard"
+          },
+          {
+            "value": 1,
+            "label": "Scale 2 · Documented hypercapnic respiratory failure"
+          }
+        ],
+        "default": 0,
+        "help": "Select Scale 2 only if directed by a qualified clinician for a target saturation of 88–92%."
+      },
+      {
+        "id": "sat",
+        "label": "Oxygen saturation",
+        "type": "number",
+        "unit": "%",
+        "min": 30,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "oxygen",
+        "label": "Receiving supplemental oxygen",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "temp",
+        "label": "Temperature",
+        "type": "number",
+        "unit": "°C",
+        "min": 25,
+        "max": 45,
+        "step": 0.1
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 320,
+        "step": 1
+      },
+      {
+        "id": "hr",
+        "label": "Pulse",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 1,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "id": "mental",
+        "label": "New confusion or response only to voice/pain or unresponsive",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Use institutional escalation protocols and consider clinical concern at any score.",
+    "method": "Sum six physiologic measurements and supplemental oxygen. A single parameter of 3 also triggers escalation under the RCP chart.",
+    "references": [
+      {
+        "label": "Royal College of Physicians, NEWS2 scoring chart and archived NEWS report",
+        "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "mews",
+    "title": "Modified Early Warning Score (MEWS)",
+    "category": "Early warning scores",
+    "summary": "Five vital-sign and consciousness measurements for deterioration risk.",
+    "fields": [
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 320,
+        "step": 1
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 1,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "id": "rr",
+        "label": "Respiratory rate",
+        "type": "number",
+        "unit": "breaths/min",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "temp",
+        "label": "Temperature",
+        "type": "number",
+        "unit": "°C",
+        "min": 25,
+        "max": 45,
+        "step": 0.1
+      },
+      {
+        "id": "avpu",
+        "label": "AVPU",
+        "options": [
+          {
+            "value": 0,
+            "label": "Alert"
+          },
+          {
+            "value": 1,
+            "label": "Responds to voice"
+          },
+          {
+            "value": 2,
+            "label": "Responds to pain"
+          },
+          {
+            "value": 3,
+            "label": "Unresponsive"
+          }
+        ]
+      }
+    ],
+    "note": "MEWS thresholds and escalation pathways vary across hospitals. Confirm the local version.",
+    "method": "Uses the five-variable Subbe MEWS and the published warning threshold of 5.",
+    "references": [
+      {
+        "label": "Subbe et al., original MEWS validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11588210/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "canadian-syncope",
+    "title": "Canadian Syncope Risk Score",
+    "category": "Syncope",
+    "summary": "Estimate 30-day serious outcome risk following emergency evaluation for syncope.",
+    "fields": [
+      {
+        "id": "vasovagal",
+        "label": "Predisposition to vasovagal syncope",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Triggers such as prolonged standing, heat or crowding, fear, emotion or pain."
+      },
+      {
+        "id": "heart",
+        "label": "Known heart disease",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "bp",
+        "label": "Any ED systolic BP below 90 or above 180 mmHg",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "troponin",
+        "label": "Troponin above the 99th percentile",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "axis",
+        "label": "QRS axis below −30° or above 100°",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "qrs",
+        "label": "QRS duration above 130 ms",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "qtc",
+        "label": "QTc above 480 ms",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "diagnosis",
+        "label": "Emergency department diagnosis",
+        "options": [
+          {
+            "value": 0,
+            "label": "Other or undetermined"
+          },
+          {
+            "value": 1,
+            "label": "Vasovagal syncope"
+          },
+          {
+            "value": 2,
+            "label": "Cardiac syncope"
+          }
+        ]
+      }
+    ],
+    "note": "Use after ED assessment for true syncope when a serious cause has not already been identified.",
+    "method": "The score ranges from −3 to 11. Observed event rates are from the multicenter validation cohorts grouped by risk.",
+    "references": [
+      {
+        "label": "Thiruganasambandamoorthy et al., validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32202605/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "dutch-fh",
+    "title": "Dutch Lipid Clinic Network Criteria (FH)",
+    "category": "Lipids",
+    "summary": "Classify the likelihood of familial hypercholesterolemia.",
+    "fields": [
+      {
+        "id": "family",
+        "label": "Family history (select highest applicable)",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 1,
+            "label": "First-degree relative with premature vascular disease or LDL-C above the 95th percentile"
+          },
+          {
+            "value": 2,
+            "label": "First-degree relative with tendon xanthomas or corneal arcus, or child under 18 with LDL-C above the 95th percentile"
+          }
+        ],
+        "help": "Premature coronary or vascular disease means before age 55 in men or 60 in women."
+      },
+      {
+        "id": "history",
+        "label": "Personal vascular history (select highest applicable)",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 1,
+            "label": "Premature cerebral or peripheral vascular disease"
+          },
+          {
+            "value": 2,
+            "label": "Premature coronary disease"
+          }
+        ],
+        "help": "Premature means age below 55 in men or below 60 in women."
+      },
+      {
+        "id": "exam",
+        "label": "Physical findings (select highest applicable)",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 4,
+            "label": "Corneal arcus before age 45"
+          },
+          {
+            "value": 6,
+            "label": "Tendon xanthomas"
+          }
+        ]
+      },
+      {
+        "id": "ldl",
+        "label": "Untreated LDL cholesterol",
+        "options": [
+          {
+            "value": 0,
+            "label": "Below 155 mg/dL"
+          },
+          {
+            "value": 1,
+            "label": "155–190 mg/dL"
+          },
+          {
+            "value": 3,
+            "label": "191–250 mg/dL"
+          },
+          {
+            "value": 5,
+            "label": "251–325 mg/dL"
+          },
+          {
+            "value": 8,
+            "label": "Above 325 mg/dL"
+          }
+        ]
+      },
+      {
+        "id": "gene",
+        "label": "Functionally relevant LDLR, APOB or PCSK9 variant",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Use untreated LDL-C and evaluate secondary causes of high LDL-C. Assess borderline or uncertain findings with a lipid specialist.",
+    "method": "Use the highest score in each group and sum the five groups. A score above 8 meets the definite category.",
+    "references": [
+      {
+        "label": "2021 ESC prevention guideline, Table 11",
+        "url": "https://doi.org/10.1093/eurheartj/ehab484"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "doac",
+    "title": "DOAC Bleeding Risk Score",
+    "category": "Atrial fibrillation",
+    "summary": "Estimate one-year major bleeding risk in adults with AF taking a DOAC.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 120,
+        "step": 1
+      },
+      {
+        "id": "renal",
+        "label": "Creatinine clearance or eGFR",
+        "options": [
+          {
+            "value": 0,
+            "label": ">60 mL/min"
+          },
+          {
+            "value": 1,
+            "label": "30–60 mL/min"
+          },
+          {
+            "value": 2,
+            "label": "<30 mL/min"
+          }
+        ]
+      },
+      {
+        "id": "low_bmi",
+        "label": "BMI below 18.5 kg/m²",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "stroke",
+        "label": "Prior stroke, TIA or embolism",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "dm",
+        "label": "Diabetes",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "htn",
+        "label": "Hypertension",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "platelet",
+        "label": "Antiplatelet use",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 2,
+            "label": "Aspirin"
+          },
+          {
+            "value": 3,
+            "label": "Aspirin plus a P2Y₁₂ inhibitor"
+          }
+        ]
+      },
+      {
+        "id": "nsaid",
+        "label": "NSAID use",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "bleed",
+        "label": "History of bleeding",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "liver",
+        "label": "Liver disease",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Cirrhosis or AST/ALT ≥3 times, or ALP ≥2 times, the upper limit of normal."
+      }
+    ],
+    "note": "Use in AF patients taking a DOAC. Interpret bleeding risk with the reasons for anticoagulation and modifiable risk factors.",
+    "method": "Sums the published weighted variables and caps the score at 10 for risk estimation.",
+    "references": [
+      {
+        "label": "Aggarwal et al., DOAC Score development and validation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10529708/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "hcm-risk-scd",
+    "title": "HCM Risk-SCD",
+    "category": "Cardiomyopathy",
+    "summary": "Five-year sudden cardiac death risk estimate for hypertrophic cardiomyopathy.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age at assessment",
+        "type": "number",
+        "unit": "years",
+        "min": 16,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "wall",
+        "label": "Maximum LV wall thickness",
+        "type": "number",
+        "unit": "mm",
+        "min": 10,
+        "max": 35,
+        "step": "any"
+      },
+      {
+        "id": "la",
+        "label": "Left atrial diameter",
+        "type": "number",
+        "unit": "mm",
+        "min": 15,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "lvot",
+        "label": "Maximum LV outflow gradient at rest or with Valsalva",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "family",
+        "label": "Family history of sudden cardiac death",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Sudden death in a first-degree relative before 40, or at any age in a first-degree relative with confirmed HCM."
+      },
+      {
+        "id": "nsvt",
+        "label": "Nonsustained ventricular tachycardia",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "At least three ventricular beats at ≥120/min, lasting under 30 seconds."
+      },
+      {
+        "id": "syncope",
+        "label": "Unexplained syncope",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "For primary prevention risk estimation in patients aged 16 or older with HCM. Avoid extrapolating to extreme hypertrophy or populations outside the model.",
+    "method": "Applies the published HCM Risk-SCD equation to seven variables. The 4% and 6% bands provide context for ESC shared decision-making.",
+    "references": [
+      {
+        "label": "O’Mahony et al., original HCM Risk-SCD model",
+        "url": "https://doi.org/10.1093/eurheartj/eht439"
+      },
+      {
+        "label": "2023 ESC cardiomyopathy guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehad194"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "madrid-dcm",
+    "title": "Madrid DCM Genotype Score",
+    "category": "Cardiomyopathy",
+    "summary": "Estimate the yield of genetic testing in nonischemic DCM or isolated LV systolic dysfunction.",
+    "fields": [
+      {
+        "id": "family",
+        "label": "Family history of dilated cardiomyopathy",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "voltage",
+        "label": "Low QRS voltage in all limb leads",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "QRS amplitude at most 5 mm (0.5 mV) in every limb lead."
+      },
+      {
+        "id": "myopathy",
+        "label": "Skeletal myopathy",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "htn",
+        "label": "History of hypertension",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "lbbb",
+        "label": "Left bundle branch block",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "Use in the population studied by the authors. A low score does not rule out a pathogenic variant.",
+    "method": "One point each for family history, low voltage, skeletal myopathy, absence of hypertension and absence of LBBB. Estimates show observed genetic yield from Table 5.",
+    "references": [
+      {
+        "label": "Escobar-Lopez et al., Madrid Genotype Score",
+        "url": "https://doi.org/10.1016/j.jacc.2022.06.040"
+      },
+      {
+        "label": "Author calculator",
+        "url": "https://madriddcmscore.com/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "egfr",
+    "title": "Kidney Function: CKD-EPI eGFR & Cockcroft–Gault",
+    "category": "Kidney function",
+    "summary": "Calculate race-free eGFR and estimated creatinine clearance in the same form.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 120,
+        "step": 1
+      },
+      {
+        "id": "female",
+        "label": "Sex used by the equation",
+        "options": [
+          {
+            "value": 0,
+            "label": "Male"
+          },
+          {
+            "value": 1,
+            "label": "Female"
+          }
+        ]
+      },
+      {
+        "id": "scr_unit",
+        "label": "Creatinine unit",
+        "options": [
+          {
+            "value": 0,
+            "label": "mg/dL"
+          },
+          {
+            "value": 1,
+            "label": "µmol/L"
+          },
+          {
+            "value": 2,
+            "label": "nmol/L"
+          }
+        ],
+        "type": "select"
+      },
+      {
+        "id": "scr",
+        "label": "Serum creatinine",
+        "type": "number",
+        "unit": "",
+        "min": 0.05,
+        "max": 5000000,
+        "step": "any",
+        "help": "Enter the number as reported in the selected unit."
+      },
+      {
+        "id": "weight",
+        "label": "Weight used for Cockcroft–Gault",
+        "type": "number",
+        "unit": "kg",
+        "min": 10,
+        "max": 400,
+        "step": "any",
+        "optional": true,
+        "help": "Leave blank for eGFR alone. Select the appropriate weight for the clinical context and medication protocol."
+      },
+      {
+        "id": "cys",
+        "label": "Cystatin C",
+        "type": "number",
+        "unit": "mg/L",
+        "min": 0.1,
+        "max": 20,
+        "step": "any",
+        "optional": true,
+        "help": "Add to calculate the 2021 combined creatinine–cystatin C estimate."
+      }
+    ],
+    "note": "For adults with stable kidney function. Interpret indexed eGFR and creatinine clearance as different measurements.",
+    "method": "CKD-EPI 2021 reports indexed eGFR in mL/min/1.73 m². Cockcroft–Gault reports estimated creatinine clearance in mL/min. 1 mg/dL creatinine equals 88.4 µmol/L or 88,400 nmol/L.",
+    "references": [
+      {
+        "label": "NIDDK, adult eGFR equations",
+        "url": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations/adults"
+      },
+      {
+        "label": "Cockcroft and Gault, original creatinine clearance equation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/1244564/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "stop-bang",
+    "title": "STOP-BANG Score",
+    "category": "Sleep medicine",
+    "summary": "Screen for obstructive sleep apnea using eight risk factors.",
+    "fields": [
+      {
+        "id": "snore",
+        "label": "Loud habitual snoring",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "tired",
+        "label": "Frequent daytime fatigue or sleepiness",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "observed",
+        "label": "Witnessed pauses in breathing during sleep",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "pressure",
+        "label": "Hypertension or treatment for high blood pressure",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "bmi",
+        "label": "BMI above 35 kg/m²",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "age",
+        "label": "Age above 50 years",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "neck",
+        "label": "Neck circumference above 40 cm",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "male",
+        "label": "Sex used by the score",
+        "options": [
+          {
+            "value": 0,
+            "label": "Female"
+          },
+          {
+            "value": 1,
+            "label": "Male"
+          }
+        ]
+      }
+    ],
+    "note": "STOP-BANG screens for obstructive sleep apnea. Confirmation requires an appropriate sleep evaluation.",
+    "method": "One point per positive item. The high-risk classification also considers whether at least two of the four STOP items coexist with male sex, BMI above 35, or a neck circumference above 40 cm.",
+    "references": [
+      {
+        "label": "Chung et al., original STOP validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18431116/"
+      },
+      {
+        "label": "Official STOP-Bang questionnaire and interpretation",
+        "url": "https://www.stopbang.ca/osa/screening.php"
+      }
+    ],
+    "reviewed": "4 December 2026"
   }
 ]

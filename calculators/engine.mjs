@@ -1,5 +1,12 @@
+import { clinicalScores, validateClinicalInput } from './clinical-scores.mjs';
+
+export function fieldApplies(field, values) {
+  return Object.entries(field.when || {}).every(([id, allowed]) => allowed.includes(values[id]));
+}
+
 export function validate(definition, input) {
   for (const field of definition.fields) {
+    if (!fieldApplies(field, input)) continue;
     const value = input[field.id];
     if (value == null || value === '') {
       if (field.optional) continue;
@@ -14,7 +21,7 @@ export function validate(definition, input) {
   if (definition.slug === 'hfa-peff' && !definition.fields.some(field => field.optional && input[field.id] != null)) {
     return 'Enter at least one echocardiographic or biomarker measurement.';
   }
-  return '';
+  return validateClinicalInput(definition.slug, input);
 }
 
 function total(rows, category, detail, maximum) {
@@ -23,6 +30,7 @@ function total(rows, category, detail, maximum) {
 const row = (label, points) => ({label, points});
 
 export function calculate(slug, v) {
+  if (Object.hasOwn(clinicalScores, slug)) return clinicalScores[slug](v);
   let rows, score;
   switch (slug) {
     case 'intertak': {

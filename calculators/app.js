@@ -1,4 +1,4 @@
-import {calculate, validate} from './engine.mjs?v=20261110';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=20261204';
 
 const normalize = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ');
 const search = document.querySelector('#calculator-search');
@@ -34,15 +34,33 @@ if (form) {
     return element;
   };
   function clear() {result.innerHTML = initial; error.textContent = '';}
-  form.addEventListener('input', clear);
-  form.addEventListener('reset', clear);
+  function readValues() {
+    const data = new FormData(form);
+    return Object.fromEntries(definition.fields.map(({id}) => {
+      const value = data.get(id);
+      return [id, value === null || value.trim() === '' ? null : Number(value)];
+    }));
+  }
+  function syncFields() {
+    const values = readValues();
+    for (const field of definition.fields) {
+      if (!field.when) continue;
+      const wrapper = form.querySelector('[data-field="' + field.id + '"]');
+      const visible = fieldApplies(field, values);
+      wrapper.hidden = !visible;
+      wrapper.querySelectorAll('input, select').forEach(control => { control.disabled = !visible; });
+    }
+    if (definition.slug === 'qtc') {
+      form.querySelector('[data-field="qt"] .number-control span').textContent =
+        values.qt_unit ? 'small boxes' : 'ms';
+    }
+  }
+  syncFields();
+  form.addEventListener('input', () => {syncFields(); clear();});
+  form.addEventListener('reset', () => {clear(); requestAnimationFrame(syncFields);});
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const data = new FormData(form);
-    const values = Object.fromEntries(definition.fields.map(field => {
-      const value = data.get(field.id);
-      return [field.id, value === null || value.trim() === '' ? null : Number(value)];
-    }));
+    const values = readValues();
     const message = validate(definition, values);
     if (message || !form.checkValidity()) {
       result.innerHTML = initial;
@@ -55,7 +73,10 @@ if (form) {
     error.textContent = '';
     result.replaceChildren();
     add(result,'span', answer.incomplete ? 'DOCUMENTED RESULT' : 'RESULT','eyebrow');
-    add(result,'div',answer.probability ? answer.score.toFixed(1)+'%' : String(answer.score),'score');
+    if (answer.score != null) {
+      add(result,'div',answer.probability ? answer.score.toFixed(1)+'%' : String(answer.score),'score');
+    }
+    if (answer.unit) add(result,'p',answer.unit,'score-unit');
     if (answer.maximum) add(result,'p','of '+answer.maximum+' points','score-unit');
     if (answer.estimatedProbability) {
       add(result,'div',answer.estimatedProbability,'probability-estimate');
@@ -66,6 +87,11 @@ if (form) {
     }
     add(result,'h2',answer.category);
     add(result,'p',answer.detail);
+    for (const metric of answer.metrics || []) {
+      const line = add(result, 'div', '', 'breakdown-row result-metric');
+      add(line, 'span', metric.label);
+      add(line, 'strong', metric.value);
+    }
     if (answer.outcomes) {
       add(result,'p','Baseline score group: '+answer.scoreGroup,'field-help');
       const comparison = add(result,'div','','outcome-comparison');
@@ -84,15 +110,17 @@ if (form) {
       }
       add(result,'p','Trial averages do not guarantee an individual treatment benefit.','field-help');
     }
-    const details = add(result,'details','');
-    add(details,'summary',answer.probability ? 'Model contributions' : 'Score breakdown');
-    for (const row of answer.rows) {
-      const line = add(details,'div','','breakdown-row');
-      add(line,'span',row.label);
-      add(line,'strong',answer.probability ? row.points.toFixed(4) : String(row.points));
-      if (row.explanation) add(details,'p',row.explanation,'field-help');
+    if (answer.rows.length) {
+      const details = add(result,'details','');
+      add(details,'summary',answer.probability ? 'Model contributions' : 'Score breakdown');
+      for (const row of answer.rows) {
+        const line = add(details,'div','','breakdown-row');
+        add(line,'span',row.label);
+        add(line,'strong',answer.probability ? row.points.toFixed(4) : String(row.points));
+        if (row.explanation) add(details,'p',row.explanation,'field-help');
+      }
+      if (answer.probability) add(details,'p','Log odds = '+answer.logOdds.toFixed(6),'field-help');
     }
-    if (answer.probability) add(details,'p','Log odds = '+answer.logOdds.toFixed(6),'field-help');
     result.tabIndex = -1;
     result.focus({preventScroll:true});
     if (matchMedia('(max-width: 850px)').matches) result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
