@@ -228,6 +228,10 @@ assert.match(validate(pressureDefinition('mean-arterial-pressure'), {sbp: 70, db
 assert.match(validate(pressureDefinition('papi'), {pasp: 20, padp: 25, rap: 10}), /systolic pressure/);
 assert.ok(validate(pressureDefinition('papi'), {pasp: 40, padp: 15, rap: 0}));
 assert.ok(validate(pressureDefinition('diastolic-shock-index'), {hr: 100, dbp: 0}));
+const belowDsiCutoff = calculate('diastolic-shock-index', {hr: 99.9, dbp: 50});
+assert.equal(belowDsiCutoff.score, '<2.00');
+assert.match(belowDsiCutoff.category, /below the study cutoff/);
+assert.match(calculate('diastolic-shock-index', {hr: 100, dbp: 50}).category, /Elevated DSI/);
 assert.equal(calculate('papi', {pasp: 21, padp: 12, rap: 10}).metrics[0].value, 'At or below');
 assert.equal(calculate('papi', {pasp: 30.5, padp: 12, rap: 10}).metrics[1].value, 'At or above');
 console.log('Passed MAP, PAPi and DSI calculation and input checks.');

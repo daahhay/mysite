@@ -28,10 +28,17 @@ export const pressureHemodynamics = {
       rows: []
     };
   },
-  'diastolic-shock-index': ({hr, dbp}) => ({
-    score: (hr / dbp).toFixed(2),
-    category: 'Diastolic shock index',
-    detail: 'Higher values were associated with higher mortality in septic shock cohorts. Interpretation depends on the patient, timing, and perfusion findings.',
-    rows: []
-  })
+  'diastolic-shock-index': ({hr, dbp}) => {
+    const index = hr / dbp;
+    const elevated = index >= 2;
+    const rounded = index.toFixed(2);
+    return {
+      score: !elevated && rounded === '2.00' ? '<2.00' : rounded,
+      category: elevated ? 'Elevated DSI (≥2.0)' : 'DSI below the study cutoff (<2.0)',
+      detail: elevated
+        ? 'This meets the high-DSI criterion in a study of vasopressor use in adults with hypotension and suspected infection. Interpret alongside lactate and clinical signs of hypoperfusion.'
+        : 'This is below the study’s high-DSI cutoff. Septic shock is still possible. Interpret alongside lactate, blood pressure and the clinical course.',
+      rows: []
+    };
+  }
 };

@@ -11,6 +11,7 @@ for (const definition of definitions) {
   const inputs = Object.fromEntries(definition.fields.map(field => [
     field.id, field.optional ? null : field.options ? field.options[0].value : field.min
   ]));
+  if (definition.slug === 'iabp-shock-ii') inputs.glucose = 1;
   assert.equal(validateRiskModel(definition.slug, inputs), '');
   const result = riskModels[definition.slug](inputs);
   assert(result.category && result.detail);
@@ -78,6 +79,15 @@ assert.equal(metric(iabp(shock), 'Observed 30-day mortality'), '23.8%');
 assert.equal(metric(iabp({...shock, age: 74, stroke: 1}), 'Observed 30-day mortality'), '49.2%');
 assert.equal(metric(iabp({...shock, age: 74, stroke: 1, timi: 2}), 'Observed 30-day mortality'), '76.6%');
 assert.equal(iabp({age: 74, stroke: 1, glucose: 191.1, scr: 1.51, lactate: 5.1, timi: 2}).score, 9);
+const shockSi = {...shock, glucose: 10.6, glucose_unit: 1, scr: 132.6, scr_unit: 1};
+assert.deepEqual(iabp(shockSi), iabp(shock));
+assert.equal(iabp({...shockSi, glucose: 10.61}).score, 1);
+assert.equal(iabp({...shockSi, scr: 132.7}).score, 1);
+assert.equal(iabp({...shockSi, glucose: 10.61, scr: 132.7}).score, 2);
+assert.equal(iabp({...shockSi, glucose: 191, glucose_unit: 0, scr: 132.7}).score, 1);
+assert.equal(validateRiskModel('iabp-shock-ii', shockSi), '');
+assert.match(validateRiskModel('iabp-shock-ii', {...shockSi, glucose: 191}), /glucose value and unit/);
+assert.match(validateRiskModel('iabp-shock-ii', {...shockSi, scr_unit: 0}), /creatinine value and unit/);
 
 const cardShock = riskModels.cardshock;
 const card = {age: 75, confusion: 0, prior_mi_cabg: 0, acs: 0, lvef: 40, lactate: 1.99, egfr: 60.1};

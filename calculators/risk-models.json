@@ -695,19 +695,39 @@
         "id": "glucose",
         "label": "Admission glucose",
         "type": "number",
-        "min": 1,
+        "min": 0.05,
         "max": 3000,
-        "unit": "mg/dL",
+        "unit": "",
         "step": "any"
+      },
+      {
+        "id": "glucose_unit",
+        "label": "Glucose unit",
+        "type": "select",
+        "inline_with": "glucose",
+        "options": [
+          {"value": 0, "label": "mg/dL"},
+          {"value": 1, "label": "mmol/L"}
+        ]
       },
       {
         "id": "scr",
         "label": "Admission serum creatinine",
         "type": "number",
         "min": 0.05,
-        "max": 60,
-        "unit": "mg/dL",
+        "max": 5304,
+        "unit": "",
         "step": "any"
+      },
+      {
+        "id": "scr_unit",
+        "label": "Creatinine unit",
+        "type": "select",
+        "inline_with": "scr",
+        "options": [
+          {"value": 0, "label": "mg/dL"},
+          {"value": 1, "label": "µmol/L"}
+        ]
       },
       {
         "id": "lactate",
@@ -742,7 +762,7 @@
       }
     ],
     "note": "Use in myocardial infarction with cardiogenic shock when the final post-PCI TIMI flow grade is available.",
-    "method": "Age above 73, glucose above 191 mg/dL and creatinine above 1.5 mg/dL each contribute one point. Prior stroke, lactate above 5 mmol/L and final TIMI flow below grade 3 each contribute two points.",
+    "method": "Age above 73 years, glucose above 191 mg/dL (10.6 mmol/L) and creatinine above 1.5 mg/dL (132.6 µmol/L) each contribute one point. Prior stroke, lactate above 5 mmol/L and final TIMI flow below grade 3 each contribute two points.",
     "references": [
       {
         "label": "Pöss et al. IABP-SHOCK II risk score (2017)",

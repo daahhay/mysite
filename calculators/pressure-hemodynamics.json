@@ -44,10 +44,11 @@
       {"id": "hr", "label": "Heart rate", "type": "number", "unit": "bpm", "min": 1, "max": 350, "step": "any"},
       {"id": "dbp", "label": "Diastolic arterial pressure", "type": "number", "unit": "mmHg", "min": 0.1, "max": 250, "step": "any"}
     ],
-    "note": "Studied in adults with septic shock. The index has no universal treatment threshold.",
-    "method": "DSI = heart rate in beats per minute ÷ diastolic arterial pressure in mmHg. The original study examined measurements just before and at the start of vasopressor support.",
+    "note": "Use the index alongside lactate and clinical findings in adults with suspected infection and hypotension. The index has no universal treatment threshold.",
+    "method": "DSI = heart rate in beats per minute ÷ diastolic arterial pressure in mmHg. Higher values were associated with higher mortality in cohorts with established septic shock. Kim et al. used DSI ≥2.0 and lactate ≥2.5 mmol/L as separate criteria in a model of vasopressor use. The interpretation compares the unrounded index with 2.0.",
     "references": [
       {"label": "Ospina-Tascón et al., Diastolic shock index and clinical outcomes in patients with septic shock", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160223/"},
+      {"label": "Kim et al., Diastolic shock index and lactate in hypotensive adults with suspected infection", "url": "https://pubmed.ncbi.nlm.nih.gov/36164800/"},
       {"label": "MDCalc reference calculator", "url": "https://www.mdcalc.com/calc/10673/diastolic-shock-index-dsi"}
     ],
     "reviewed": "4 December 2026"

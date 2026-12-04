@@ -65,7 +65,7 @@ def build_calculators(root, output, frame):
 <span class="folder-icon" aria-hidden="true"><span class="folder-back"></span><span class="folder-paper"></span><span class="folder-front"></span></span>
 <span class="folder-label">{label}</span><span class="folder-count">{count_label}</span></button></li>''')
         color_controls.append(f'<label><span>{label}</span><input type="color" value="{color}" data-area-color="{label}"></label>')
-    body=f'''<section class="calc-hero"><div class="eyebrow"><span class="dot"></span> CLINICAL TOOLS</div><h1>Medical calculators.</h1><p>Search by name, condition or clinical area.</p></section>
+    body=f'''<section class="calc-hero"><h1>Medical calculators</h1></section>
 <div class="library-controls"><label>Find a calculator<input id="calculator-search" type="search" placeholder="Search name, condition or specialty…" autocomplete="off"></label><label>Clinical area<select id="calculator-category"><option value="">All areas</option>{"".join(categories)}</select></label></div>
 <div class="library-toolbar">
 <p id="library-count" class="muted" role="status">{len(definitions)} calculators</p>

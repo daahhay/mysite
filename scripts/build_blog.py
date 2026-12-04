@@ -354,7 +354,7 @@ def display_date(post):
 def card(post, translation=None, group=None, hidden=False):
     url, title = post_url(post), esc(post['title'])
     category = esc(post.get('category') or 'Notes')
-    image = (f'<img src="{esc(safe_url(post["cover"], media=True))}" alt="{esc(post.get("cover_alt"))}" loading="lazy" width="800" height="450">' if post.get('cover') else f'<div class="cover-type" aria-hidden="true"><span>{category.upper()}</span><strong>te.</strong><span>FROM THE NOTEBOOK</span></div>')
+    image = (f'<img src="{esc(safe_url(post["cover"], media=True))}" alt="{esc(post.get("cover_alt"))}" loading="lazy" width="800" height="450">' if post.get('cover') else f'<div class="cover-type" aria-hidden="true"><span>{category.upper()}</span><strong>te.</strong></div>')
     return f'''<article class="post-card" data-language="{post['language']}" data-group="{esc(group or post['slug'])}" {"hidden" if hidden else ""} data-topics="{esc(json.dumps(post['topics'], ensure_ascii=False))}" data-tags="{esc(json.dumps(post['tags'], ensure_ascii=False))}"><a class="post-cover" href="{url}" aria-label="{title}">{image}</a>
 <div class="post-meta"><span class="topic">{category}</span><span>·</span><time datetime="{post['date']}">{display_date(post)}</time><span>· {post['minutes']} min read</span></div>
 <h2 lang="{post['language']}"><a href="{url}">{title}</a></h2><div class="introduction" lang="{post['language']}">{post['excerpt_html']}</div>{taxonomy_links(post)}{language_switcher(post, translation)}<a class="read-link" href="{url}" aria-label="Read {title}">Read article</a></article>'''
@@ -375,9 +375,9 @@ def index_page(posts):
         cards.append(card(primary, secondary, group))
         if secondary:
             cards.append(card(secondary, primary, group, hidden=True))
-    hero = '''<section class="blog-hero"><div><div class="eyebrow"><span class="dot"></span> THE NOTEBOOK</div><h1>Blog.</h1><p>Notes, perspectives, and a closer look at cardiology and clinical research.</p></div><div class="blog-note">A place to explore<br>ideas in more depth.<span>THE BLOG OF TAMERLAN ERDNIEV</span></div></section>'''
+    hero = '<section class="blog-hero"><h1>Blog</h1></section>'
     if not posts:
-        body = '''<section class="blog-empty"><div class="empty-mark" aria-hidden="true">01</div><div><div class="eyebrow">A NEW CHAPTER</div><h2>The notebook is open.</h2><p>New articles will appear here.</p></div></section>'''
+        body = '<section class="blog-empty"><h2>No articles yet</h2></section>'
     else:
         topics = sorted(labels([t for p in posts for t in p['topics']]), key=str.lower)
         tags = sorted(labels([t for p in posts for t in p['tags']]), key=str.lower)
@@ -457,16 +457,20 @@ def editor_page():
     return frame('Manage your blog', 'Write, illustrate and publish your articles.', '/blog/edit/', '''<section class="editor-intro"><a class="eyebrow" href="/blog/">← BACK TO THE BLOG</a><h1>Your writing desk.</h1><p>Write an article, add pictures and videos, then publish when you’re ready.</p><a class="button" href="https://app.pagescms.org/">Open visual editor</a>''' + palette_panel() + '''<ol class="editor-steps"><li><h2>Connect once</h2><p>Sign in to Pages CMS with GitHub. Install its GitHub app for <strong>daahhay/mysite</strong>, then open that repository and choose <strong>main</strong>. The article editor is already configured.</p></li><li><h2>Write & illustrate</h2><p>Open <strong>Blog articles</strong>, then add an article or edit the draft template. Enter a title, page address and short introduction. Use the formatting toolbar for headings, links and pictures. Add video links or upload short MP4/WebM clips under <strong>Additional sections & videos</strong>. Add sources under <strong>References & useful links</strong>.</p></li><li><h2>Add a translation</h2><p>Open the same article and fill in <strong>Translation (other language)</strong> below the main content. Add the translated title, introduction and body, plus any translated attachments or videos. The other language is selected automatically. Turn on <strong>Publish translated version</strong> when ready and save. The blog shows one article with English / Русский links, and both versions have a language switcher. No second article entry is needed.</p></li><li><h2>Save a draft or publish</h2><p>Keep <strong>Publish on website</strong> off while writing. Turn it on and save when ready. Your article appears at <strong>/blog/your-page-address/</strong> after deployment finishes, usually within a few minutes. Turn it off and save to remove the article from the website.</p></li></ol><div class="editor-note"><strong>Drafts & media</strong><p>Drafts stay off the website, but this GitHub repository is public: draft files and uploaded media can be read there. Use YouTube or Vimeo links for large videos. Article dates are display dates, not a publishing schedule.</p></div><p><a href="https://github.com/daahhay/mysite/actions">Check publishing status</a> · <a href="https://pagescms.org/docs/quick-start/">Editor setup help</a></p></section>''', noindex=True)
 
 
+IMAGE_LOADER_PAGES = {'index.html', 'blog/index.html', 'calculators/index.html', 'drugs/index.html'}
+
 IMAGE_LOADER = """<style>
-#image-loader {position:fixed;inset:0;margin:auto;padding:0;border:0;outline:0;box-shadow:none;overflow:visible;background:transparent;color:#111}
-#image-loader::backdrop {background:var(--paper,#f7f6f0)}
+#image-loader {position:fixed;inset:0;margin:auto;padding:0;border:0;outline:0;box-shadow:none;overflow:visible;background:transparent;color:#111;transition:opacity .2s ease-out}
+#image-loader::backdrop {background:var(--paper,#f7f6f0);transition:opacity .2s ease-out}
+#image-loader.fading,#image-loader.fading::backdrop {opacity:0}
 #image-loader svg {display:block;width:65px;height:72px;animation:heart-beat 1s ease-in-out infinite}
-#image-loader .fill {clip-path:inset(6% 0 0);transition:clip-path .2s linear}
-#image-loader[open]:not(.ready) .fill {animation:heart-loading 1.8s linear both}
-#image-loader.ready .fill {clip-path:inset(0)}
+#image-loader[open] .fill {animation:heart-loading 1.8s linear both}
 @keyframes heart-beat {0%,40%,100% {transform:scale(1)} 10% {transform:scale(1.09)} 20% {transform:scale(1.015)} 29% {transform:scale(1.055)}}
-@keyframes heart-loading {from {clip-path:inset(100% 0 0)} to {clip-path:inset(6% 0 0)}}
-@media (prefers-reduced-motion:reduce) {#image-loader svg,#image-loader[open] .fill {animation:none!important;transition:none}}
+@keyframes heart-loading {from {clip-path:inset(100% 0 0)} to {clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce) {
+  #image-loader svg,#image-loader[open] .fill {animation:none}
+  #image-loader,#image-loader::backdrop {transition:none}
+}
 </style>
 <dialog id="image-loader" aria-label="Loading images">
 <svg viewBox="184 113 1234 1375" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -485,8 +489,10 @@ IMAGE_LOADER = """<style>
 <script>
 (() => {
   const loader = document.getElementById('image-loader');
-  if (!loader.showModal) return;
-  const reveal = () => loader.remove();
+  if (!loader.showModal) {
+    loader.remove();
+    return;
+  }
   loader.showModal();
   loader.addEventListener('cancel', event => event.preventDefault());
   const minimumFill = new Promise(resolve => setTimeout(resolve, 1800));
@@ -503,8 +509,12 @@ IMAGE_LOADER = """<style>
       } catch { /* A missing picture should not block the page. */ }
     }));
     await minimumFill;
-    loader.classList.add('ready');
-    setTimeout(reveal, 200);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      loader.remove();
+    } else {
+      loader.classList.add('fading');
+      setTimeout(() => loader.remove(), 200);
+    }
   }, {once:true});
 })();
 </script>"""
@@ -569,7 +579,7 @@ def build(root, output, include_drafts=False):
         html = re.sub(r'src="([^"?#]+\.js(?:\?[^"#]*)?)"', lambda m: version_stylesheet(m).replace('href=', 'src=', 1), html)
         if '</head>' in html and 'rel="icon"' not in html:
             html = html.replace('</head>', '<link rel="shortcut icon" href="/favicon.ico?v=20261104-2"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96" href="/favicon.ico?v=20261104-2"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261104-2"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261104-2"></head>', 1)
-        if '<body>' in html and 'http-equiv="refresh"' not in html.lower():
+        if page.relative_to(output).as_posix() in IMAGE_LOADER_PAGES:
             html = html.replace('<body>', '<body>' + IMAGE_LOADER, 1)
         page.write_text(html, encoding='utf-8')
     urls = ['/', '/main_ru.html']

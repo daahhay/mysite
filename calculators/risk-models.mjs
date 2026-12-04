@@ -122,11 +122,14 @@ function sodiumCorrection(values) {
 }
 
 function iabpShockII(values) {
+  // Use the thresholds published for each unit in Pöss et al., Table 2.
+  const glucoseThreshold = values.glucose_unit === 1 ? 10.6 : 191;
+  const creatinineThreshold = values.scr_unit === 1 ? 132.6 : 1.5;
   const rows = [
     row('Age >73 years', Number(values.age > 73)),
     row('Prior stroke', 2 * values.stroke),
-    row('Admission glucose >191 mg/dL', Number(values.glucose > 191)),
-    row('Admission creatinine >1.5 mg/dL', Number(values.scr > 1.5)),
+    row('Admission glucose >191 mg/dL (10.6 mmol/L)', Number(values.glucose > glucoseThreshold)),
+    row('Admission creatinine >1.5 mg/dL (132.6 µmol/L)', Number(values.scr > creatinineThreshold)),
     row('Arterial lactate >5 mmol/L', 2 * Number(values.lactate > 5)),
     row('Final post-PCI TIMI flow <3', 2 * Number(values.timi < 3))
   ];
@@ -170,6 +173,17 @@ export const riskModels = {
 };
 
 export function validateRiskModel(slug, values) {
+  if (slug === 'iabp-shock-ii') {
+    const [minGlucose, maxGlucose] = values.glucose_unit === 1 ? [0.05, 166.7] : [1, 3000];
+    if (values.glucose < minGlucose || values.glucose > maxGlucose) {
+      return 'Check the glucose value and unit. The supported range is 1–3,000 mg/dL or 0.05–166.7 mmol/L.';
+    }
+    const [minCreatinine, maxCreatinine] = values.scr_unit === 1 ? [4.42, 5304] : [0.05, 60];
+    if (values.scr < minCreatinine || values.scr > maxCreatinine) {
+      return 'Check the creatinine value and unit. The supported range is 0.05–60 mg/dL or 4.42–5,304 µmol/L.';
+    }
+    return '';
+  }
   if (slug !== 'sodium-correction-rate') return '';
   if (hourlyCorrectionRate(values) > 2) {
     return 'Check the correction rate and unit. This calculator accepts up to 2 mmol/L/hour (48 mmol/L/day).';

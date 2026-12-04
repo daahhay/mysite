@@ -1,4 +1,4 @@
-import {calculate, fieldApplies, validate} from './engine.mjs?v=hemodynamics-risk-1';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=hemodynamics-risk-2';
 
 const normalize = text => text.normalize('NFKD').toLowerCase()
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
