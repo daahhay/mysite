@@ -1,0 +1,55 @@
+[
+  {
+    "slug": "mean-arterial-pressure",
+    "title": "Mean Arterial Pressure (MAP)",
+    "category": "Hemodynamics",
+    "summary": "Estimate mean arterial pressure from systolic and diastolic blood pressure.",
+    "fields": [
+      {"id": "sbp", "label": "Systolic blood pressure", "type": "number", "unit": "mmHg", "min": 1, "max": 400, "step": "any"},
+      {"id": "dbp", "label": "Diastolic blood pressure", "type": "number", "unit": "mmHg", "min": 0, "max": 300, "step": "any"}
+    ],
+    "note": "The standard estimate can be less accurate with a markedly abnormal heart rate or arterial waveform.",
+    "method": "MAP = diastolic pressure + (systolic pressure − diastolic pressure) ÷ 3.",
+    "references": [
+      {"label": "Tien et al., comparison of mean pressure formulas", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10200551/"},
+      {"label": "MDCalc reference calculator", "url": "https://www.mdcalc.com/calc/74/mean-arterial-pressure-map"}
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "papi",
+    "title": "Pulmonary Artery Pulsatility Index (PAPi)",
+    "category": "Hemodynamics",
+    "summary": "Calculate PAPi from pulmonary artery pulse pressure and mean right atrial pressure.",
+    "fields": [
+      {"id": "pasp", "label": "Pulmonary artery systolic pressure", "type": "number", "unit": "mmHg", "min": 1, "max": 250, "step": "any"},
+      {"id": "padp", "label": "Pulmonary artery diastolic pressure", "type": "number", "unit": "mmHg", "min": 0, "max": 200, "step": "any"},
+      {"id": "rap", "label": "Mean right atrial pressure", "type": "number", "unit": "mmHg", "min": 0.1, "max": 100, "step": "any"}
+    ],
+    "note": "Use pressures obtained together by right heart catheterization. Interpret against the specific population and measurement conditions.",
+    "method": "PAPi = (pulmonary artery systolic pressure − pulmonary artery diastolic pressure) ÷ mean right atrial pressure. Published cutoffs shown with the result come from distinct cohorts and are not interchangeable.",
+    "references": [
+      {"label": "Korabathina et al., acute inferior myocardial infarction cohort", "url": "https://pubmed.ncbi.nlm.nih.gov/21954053/"},
+      {"label": "Morine et al., left ventricular assist device cohort", "url": "https://pubmed.ncbi.nlm.nih.gov/26564619/"},
+      {"label": "MDCalc reference calculator", "url": "https://www.mdcalc.com/calc/10674/pulmonary-artery-pulsatility-index-papi"}
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "diastolic-shock-index",
+    "title": "Diastolic Shock Index (DSI)",
+    "category": "Critical care",
+    "summary": "Calculate the heart rate to diastolic arterial pressure ratio.",
+    "fields": [
+      {"id": "hr", "label": "Heart rate", "type": "number", "unit": "bpm", "min": 1, "max": 350, "step": "any"},
+      {"id": "dbp", "label": "Diastolic arterial pressure", "type": "number", "unit": "mmHg", "min": 0.1, "max": 250, "step": "any"}
+    ],
+    "note": "Studied in adults with septic shock. The index has no universal treatment threshold.",
+    "method": "DSI = heart rate in beats per minute ÷ diastolic arterial pressure in mmHg. The original study examined measurements just before and at the start of vasopressor support.",
+    "references": [
+      {"label": "Ospina-Tascón et al., Diastolic shock index and clinical outcomes in patients with septic shock", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7160223/"},
+      {"label": "MDCalc reference calculator", "url": "https://www.mdcalc.com/calc/10673/diastolic-shock-index-dsi"}
+    ],
+    "reviewed": "4 December 2026"
+  }
+]

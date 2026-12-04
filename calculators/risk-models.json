@@ -1,0 +1,857 @@
+[
+  {
+    "slug": "euroscore-ii",
+    "title": "EuroSCORE II",
+    "category": "Cardiac surgery",
+    "summary": "Estimate in-hospital mortality after major cardiac surgery using the European System for Cardiac Operative Risk Evaluation II.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "min": 18,
+        "max": 120,
+        "unit": "years",
+        "step": 1
+      },
+      {
+        "id": "female",
+        "label": "Sex",
+        "options": [
+          {
+            "value": 0,
+            "label": "Male"
+          },
+          {
+            "value": 1,
+            "label": "Female"
+          }
+        ]
+      },
+      {
+        "id": "diabetes",
+        "label": "Diabetes treated with insulin",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "lung",
+        "label": "Chronic pulmonary dysfunction",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Long-term bronchodilators or steroids for lung disease."
+      },
+      {
+        "id": "mobility",
+        "label": "Severely impaired mobility",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Due to neurological or musculoskeletal disease."
+      },
+      {
+        "id": "renal",
+        "label": "Creatinine clearance or dialysis",
+        "options": [
+          {
+            "value": 0,
+            "label": ">85 mL/min"
+          },
+          {
+            "value": 1,
+            "label": ">50–85 mL/min"
+          },
+          {
+            "value": 2,
+            "label": "≤50 mL/min"
+          },
+          {
+            "value": 3,
+            "label": "Dialysis"
+          }
+        ],
+        "help": "Use Cockcroft–Gault creatinine clearance. Choose dialysis regardless of serum creatinine.",
+        "type": "select"
+      },
+      {
+        "id": "critical",
+        "label": "Critical preoperative state",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "During this admission: ventricular tachycardia, ventricular fibrillation, aborted sudden death, CPR, ventilation or mechanical support before theatre, inotropes, or acute renal failure with urine output below 10 mL/hour."
+      },
+      {
+        "id": "nyha",
+        "label": "NYHA functional class",
+        "options": [
+          {
+            "value": 0,
+            "label": "I"
+          },
+          {
+            "value": 1,
+            "label": "II"
+          },
+          {
+            "value": 2,
+            "label": "III"
+          },
+          {
+            "value": 3,
+            "label": "IV"
+          }
+        ]
+      },
+      {
+        "id": "angina",
+        "label": "CCS class IV angina",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Angina at rest or with any physical activity."
+      },
+      {
+        "id": "arteriopathy",
+        "label": "Extracardiac arteriopathy",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Claudication, carotid occlusion or >50% stenosis, amputation for arterial disease, or prior or planned intervention on the abdominal aorta, limb arteries or carotids."
+      },
+      {
+        "id": "redo",
+        "label": "Previous major cardiac surgery",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "An earlier cardiac operation with opening of the pericardium."
+      },
+      {
+        "id": "endocarditis",
+        "label": "Active endocarditis",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Antibiotic treatment for endocarditis at the time of surgery."
+      },
+      {
+        "id": "lvef",
+        "label": "Left ventricular systolic function",
+        "options": [
+          {
+            "value": 0,
+            "label": "Good · LVEF >50%"
+          },
+          {
+            "value": 1,
+            "label": "Moderate · LVEF >30–50%"
+          },
+          {
+            "value": 2,
+            "label": "Poor · LVEF >20–30%"
+          },
+          {
+            "value": 3,
+            "label": "Very poor · LVEF ≤20%"
+          }
+        ],
+        "type": "select"
+      },
+      {
+        "id": "mi",
+        "label": "Myocardial infarction within 90 days before surgery",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "pasp",
+        "label": "Pulmonary artery systolic pressure",
+        "options": [
+          {
+            "value": 0,
+            "label": "<31 mmHg"
+          },
+          {
+            "value": 1,
+            "label": "31 to <55 mmHg"
+          },
+          {
+            "value": 2,
+            "label": "≥55 mmHg"
+          }
+        ]
+      },
+      {
+        "id": "urgency",
+        "label": "Operative urgency",
+        "options": [
+          {
+            "value": 0,
+            "label": "Elective"
+          },
+          {
+            "value": 1,
+            "label": "Urgent"
+          },
+          {
+            "value": 2,
+            "label": "Emergency"
+          },
+          {
+            "value": 3,
+            "label": "Salvage"
+          }
+        ],
+        "help": "Urgent means required before discharge this admission. Emergency means before the next working day. Salvage means CPR en route to theatre or before induction.",
+        "type": "select"
+      },
+      {
+        "id": "procedure",
+        "label": "Weight of procedure",
+        "options": [
+          {
+            "value": 0,
+            "label": "Isolated CABG"
+          },
+          {
+            "value": 1,
+            "label": "One major non-CABG procedure"
+          },
+          {
+            "value": 2,
+            "label": "Two major procedures"
+          },
+          {
+            "value": 3,
+            "label": "Three or more major procedures"
+          }
+        ],
+        "type": "select"
+      },
+      {
+        "id": "aorta",
+        "label": "Thoracic aorta surgery",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "note": "For preoperative risk assessment in adults undergoing major cardiac surgery. The endpoint is death before discharge from the operating hospital.",
+    "method": "The probability is calculated from the coefficients in the original EuroSCORE II logistic model. Age contributes one unit through age 60 and one additional unit each year thereafter.",
+    "references": [
+      {
+        "label": "Nashef et al. EuroSCORE II, published model (2012)",
+        "url": "https://doi.org/10.1093/ejcts/ezs043"
+      },
+      {
+        "label": "EuroSCORE project calculator",
+        "url": "https://euroscore.org/index.php?id=17"
+      },
+      {
+        "label": "MDCalc reference calculator",
+        "url": "https://www.mdcalc.com/calc/10179/european-system-cardiac-operative-risk-evaluation-euroscore-ii"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "euromacs-rhf",
+    "title": "EUROMACS-RHF Score",
+    "category": "Heart failure",
+    "summary": "Estimate early severe right heart failure risk before continuous-flow LVAD implantation.",
+    "fields": [
+      {
+        "id": "ra_pcwp",
+        "label": "Right atrial pressure / pulmonary capillary wedge pressure >0.54",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hgb",
+        "label": "Hemoglobin ≤10 g/dL",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "inotropes",
+        "label": "At least three intravenous inotropes",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "intermacs",
+        "label": "INTERMACS profile 1–3",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "rv",
+        "label": "Severe right ventricular systolic dysfunction",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Use the preoperative semiquantitative echocardiography assessment."
+      }
+    ],
+    "note": "Apply before continuous-flow LVAD implantation. Risk rates are cohort observations for early severe right heart failure.",
+    "method": "The five preoperative findings contribute 2, 1, 2.5, 2 and 2 points respectively. Risk bands are 0–2, above 2 through 4, and above 4.",
+    "references": [
+      {
+        "label": "Soliman et al. EUROMACS-RHF derivation and validation (2018)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28847897/"
+      },
+      {
+        "label": "EUROMACS investigators’ presentation, risk by score group",
+        "url": "https://www.acc.org/-/media/Clinical/PDF-Files/Approved-PDFs/2017/08/17/ESC17_Presentation_Slides/28Mon/MON-830amCEST-230amET-EUROMACS-RHF-ESC-2017.pdf#page=14"
+      },
+      {
+        "label": "MDCalc reference calculator",
+        "url": "https://www.mdcalc.com/calc/10477/euromacs-rhf-score"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "nrpe",
+    "title": "Natriuretic Response Prediction Equation (NRPE)",
+    "category": "Heart failure",
+    "summary": "Estimate six-hour sodium excretion and urine volume after an intravenous loop diuretic dose.",
+    "fields": [
+      {
+        "id": "egfr",
+        "label": "Estimated glomerular filtration rate",
+        "type": "number",
+        "min": 1,
+        "max": 250,
+        "unit": "mL/min/1.73 m²",
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": "Height",
+        "type": "number",
+        "min": 90,
+        "max": 245,
+        "unit": "cm",
+        "step": "any"
+      },
+      {
+        "id": "weight",
+        "label": "Body weight",
+        "type": "number",
+        "min": 20,
+        "max": 400,
+        "unit": "kg",
+        "step": "any"
+      },
+      {
+        "id": "scr",
+        "label": "Serum creatinine",
+        "type": "number",
+        "min": 0.05,
+        "max": 10000,
+        "unit": "mg/dL",
+        "step": "any"
+      },
+      {
+        "id": "scr_unit",
+        "label": "Serum creatinine unit",
+        "options": [
+          {
+            "value": 0,
+            "label": "mg/dL"
+          },
+          {
+            "value": 1,
+            "label": "µmol/L"
+          }
+        ],
+        "type": "select",
+        "inline_with": "scr",
+        "default": 0
+      },
+      {
+        "id": "ucr",
+        "label": "Urine creatinine",
+        "type": "number",
+        "min": 0.01,
+        "max": 100000,
+        "unit": "mg/dL",
+        "step": "any"
+      },
+      {
+        "id": "ucr_unit",
+        "label": "Urine creatinine unit",
+        "options": [
+          {
+            "value": 0,
+            "label": "mg/dL"
+          },
+          {
+            "value": 1,
+            "label": "µmol/L"
+          }
+        ],
+        "type": "select",
+        "inline_with": "ucr",
+        "default": 0
+      },
+      {
+        "id": "unat",
+        "label": "Urine sodium concentration",
+        "type": "number",
+        "min": 0,
+        "max": 1000,
+        "unit": "mmol/L",
+        "step": "any"
+      }
+    ],
+    "note": "For acute decompensated heart failure. Use a spot urine specimen collected one to two hours after an IV loop diuretic dose.",
+    "method": "Adjust eGFR for Du Bois body surface area, multiply by the serum-to-urine creatinine ratio, then scale by 195 minutes. Multiply that urine volume estimate in liters by the urine sodium concentration to obtain predicted cumulative sodium excretion.",
+    "references": [
+      {
+        "label": "Testani et al. NRPE derivation (2016)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26721915/"
+      },
+      {
+        "label": "Testani laboratory reference equation and calculator",
+        "url": "https://www.cardiorenalresearch.net/"
+      },
+      {
+        "label": "External NRPE validation and response thresholds",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11769668/"
+      },
+      {
+        "label": "MDCalc reference calculator",
+        "url": "https://www.mdcalc.com/calc/10618/natriuretic-response-prediction-equation-nrpe"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "sodium-correction-rate",
+    "title": "Sodium Correction Rate in Hyponatremia and Hypernatremia",
+    "category": "Kidney function",
+    "summary": "Compare theoretical IV fluid rates and volumes for a chosen serum sodium correction.",
+    "fields": [
+      {
+        "id": "female",
+        "label": "Sex",
+        "options": [
+          {
+            "value": 0,
+            "label": "Male"
+          },
+          {
+            "value": 1,
+            "label": "Female"
+          }
+        ]
+      },
+      {
+        "id": "age_group",
+        "label": "Age group",
+        "options": [
+          {
+            "value": 0,
+            "label": "Child"
+          },
+          {
+            "value": 1,
+            "label": "Adult"
+          },
+          {
+            "value": 2,
+            "label": "Older adult"
+          }
+        ]
+      },
+      {
+        "id": "weight",
+        "label": "Body weight",
+        "type": "number",
+        "min": 1,
+        "max": 400,
+        "unit": "kg",
+        "step": "any"
+      },
+      {
+        "id": "sodium",
+        "label": "Measured serum sodium",
+        "type": "number",
+        "min": 70,
+        "max": 250,
+        "unit": "mmol/L",
+        "step": "any"
+      },
+      {
+        "id": "rate",
+        "label": "Desired sodium correction rate",
+        "type": "number",
+        "min": 0.001,
+        "max": 48,
+        "unit": "mmol/L/hour",
+        "step": "any",
+        "help": "Enter a positive magnitude. The direction is inferred from the measured sodium."
+      },
+      {
+        "id": "rate_unit",
+        "label": "Correction rate unit",
+        "options": [
+          {
+            "value": 0,
+            "label": "mmol/L/hour"
+          },
+          {
+            "value": 1,
+            "label": "mmol/L/day"
+          }
+        ],
+        "type": "select",
+        "inline_with": "rate",
+        "default": 0
+      },
+      {
+        "id": "target",
+        "label": "Target serum sodium",
+        "type": "number",
+        "min": 70,
+        "max": 250,
+        "unit": "mmol/L",
+        "step": "any",
+        "help": "Optional calculation endpoint. Blank uses 135 mmol/L for hyponatremia or 145 mmol/L for hypernatremia.",
+        "optional": true
+      }
+    ],
+    "note": "Model estimates support planning with frequent sodium checks and expert guidance. Target and rate depend on symptoms, duration, volume status and risk of osmotic demyelination.",
+    "method": "Estimate body water from weight, age group and sex. The starting infusion rate uses the Adrogué–Madias sodium change per liter, including sodium and potassium in the infusate. Volume to target uses sodium and water mass balance and assumes no additional fluids or losses. The displayed time is based on the entered correction rate.",
+    "references": [
+      {
+        "label": "Adrogué and Madias. Hyponatremia (2000)",
+        "url": "https://doi.org/10.1056/NEJM200005253422107"
+      },
+      {
+        "label": "Adrogué and Madias. Hypernatremia (2000)",
+        "url": "https://doi.org/10.1056/NEJM200005183422006"
+      },
+      {
+        "label": "Chen et al. Generalization of the Adrogué–Madias equation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8740981/"
+      },
+      {
+        "label": "Lactated Ringer’s US labeling, electrolyte concentrations",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aad6e18f-04f8-4799-b366-873ec5a50317"
+      },
+      {
+        "label": "MDCalc reference calculator",
+        "url": "https://www.mdcalc.com/calc/480/sodium-correction-rate-hyponatremia-hypernatremia"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "iabp-shock-ii",
+    "title": "IABP-SHOCK II Risk Score",
+    "category": "Critical care",
+    "summary": "Estimate 30-day mortality risk after myocardial infarction complicated by cardiogenic shock.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "min": 18,
+        "max": 120,
+        "unit": "years",
+        "step": 1
+      },
+      {
+        "id": "stroke",
+        "label": "History of stroke",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "glucose",
+        "label": "Admission glucose",
+        "type": "number",
+        "min": 1,
+        "max": 3000,
+        "unit": "mg/dL",
+        "step": "any"
+      },
+      {
+        "id": "scr",
+        "label": "Admission serum creatinine",
+        "type": "number",
+        "min": 0.05,
+        "max": 60,
+        "unit": "mg/dL",
+        "step": "any"
+      },
+      {
+        "id": "lactate",
+        "label": "Admission arterial lactate",
+        "type": "number",
+        "min": 0,
+        "max": 50,
+        "unit": "mmol/L",
+        "step": "any"
+      },
+      {
+        "id": "timi",
+        "label": "Final TIMI flow grade after PCI",
+        "options": [
+          {
+            "value": 0,
+            "label": "0"
+          },
+          {
+            "value": 1,
+            "label": "1"
+          },
+          {
+            "value": 2,
+            "label": "2"
+          },
+          {
+            "value": 3,
+            "label": "3"
+          }
+        ]
+      }
+    ],
+    "note": "Use in myocardial infarction with cardiogenic shock when the final post-PCI TIMI flow grade is available.",
+    "method": "Age above 73, glucose above 191 mg/dL and creatinine above 1.5 mg/dL each contribute one point. Prior stroke, lactate above 5 mmol/L and final TIMI flow below grade 3 each contribute two points.",
+    "references": [
+      {
+        "label": "Pöss et al. IABP-SHOCK II risk score (2017)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28408020/"
+      },
+      {
+        "label": "Appcardio reference calculator",
+        "url": "https://appcardio.com/iabp-shock-ii-risk-score-calculator/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "cardshock",
+    "title": "CardShock Risk Score",
+    "category": "Critical care",
+    "summary": "Estimate in-hospital mortality risk in adults presenting with cardiogenic shock.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "min": 18,
+        "max": 120,
+        "unit": "years",
+        "step": 1
+      },
+      {
+        "id": "confusion",
+        "label": "Confusion at presentation",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "prior_mi_cabg",
+        "label": "Previous myocardial infarction or coronary bypass surgery",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "acs",
+        "label": "Acute coronary syndrome as the cause of shock",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "lvef",
+        "label": "Left ventricular ejection fraction",
+        "type": "number",
+        "min": 1,
+        "max": 100,
+        "unit": "%",
+        "step": "any"
+      },
+      {
+        "id": "lactate",
+        "label": "Admission blood lactate",
+        "type": "number",
+        "min": 0,
+        "max": 50,
+        "unit": "mmol/L",
+        "step": "any"
+      },
+      {
+        "id": "egfr",
+        "label": "Admission CKD-EPI eGFR",
+        "type": "number",
+        "min": 0,
+        "max": 250,
+        "unit": "mL/min/1.73 m²",
+        "step": "any"
+      }
+    ],
+    "note": "For cardiogenic shock due to acute coronary or other cardiac causes. Rates reflect mortality in the original study population.",
+    "method": "Five binary factors contribute one point each. Lactate 2–4 mmol/L contributes one point and above 4 contributes two. CKD-EPI eGFR 30–60 mL/min/1.73 m² contributes one point and below 30 contributes two.",
+    "references": [
+      {
+        "label": "Harjola et al. CardShock derivation study, Table 4 (2015)",
+        "url": "https://doi.org/10.1002/ejhf.260"
+      },
+      {
+        "label": "Appcardio reference calculator",
+        "url": "https://appcardio.com/cardshock-risk-score-calculator/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  }
+]

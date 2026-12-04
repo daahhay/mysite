@@ -1,0 +1,872 @@
+[
+  {
+    "slug": "add-rs",
+    "title": "Aortic Dissection Detection Risk Score (ADD-RS)",
+    "category": "Aortic disease",
+    "summary": "Stratify pretest risk in suspected acute aortic syndrome.",
+    "note": "Apply to suspected acute aortic syndrome. If using the optional D-dimer result, confirm that it is reported in FEU and interpret it within your diagnostic pathway.",
+    "method": "Assign one point to each domain with at least one finding. The ADvISED study also evaluated ADD-RS of 0 or 1 together with D-dimer below 500 ng/mL FEU.",
+    "fields": [
+      {
+        "id": "condition",
+        "label": "Any predisposing condition?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Marfan syndrome or a related connective tissue disorder, aortic disease in the family, pre-existing aortic valve disease, recent aortic instrumentation, or a known thoracic aortic aneurysm."
+      },
+      {
+        "id": "pain",
+        "label": "Any concerning pain characteristic?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Chest, back or abdominal pain that starts abruptly, is severe, or is described as ripping or tearing."
+      },
+      {
+        "id": "exam",
+        "label": "Any concerning examination finding?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Pulse deficit or a systolic blood pressure difference, focal neurologic deficit accompanying pain, a new aortic regurgitation murmur accompanying pain, or hypotension or shock."
+      },
+      {
+        "id": "ddimer",
+        "label": "D-dimer",
+        "type": "number",
+        "min": 0,
+        "max": 200000,
+        "unit": "ng/mL FEU",
+        "step": "any",
+        "optional": true,
+        "help": "Optional. Report in fibrinogen-equivalent units. 0.50 mg/L FEU equals 500 ng/mL FEU."
+      }
+    ],
+    "references": [
+      {
+        "label": "2022 ACC/AHA aortic disease guideline, Table 24",
+        "url": "https://www.jacc.org/doi/10.1016/j.jacc.2022.08.004"
+      },
+      {
+        "label": "Rogers et al. ADD-RS study, Circulation 2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21555704/"
+      },
+      {
+        "label": "Nazerian et al. ADvISED prospective study, Circulation 2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29030346/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "modified-sgarbossa",
+    "title": "Modified Sgarbossa Criteria for MI in LBBB",
+    "category": "Acute coronary syndrome",
+    "summary": "Assess ECG criteria for acute coronary occlusion in left bundle branch block.",
+    "note": "For a patient with left bundle branch block and suspected acute coronary syndrome. Review the ECG in the full clinical context.",
+    "method": "A single positive criterion makes the rule positive. Measure ST deviation at the J point relative to the QRS onset. The proportional criterion uses ST elevation divided by the absolute depth of the preceding S wave in the same lead.",
+    "fields": [
+      {
+        "id": "elevation",
+        "label": "Concordant ST elevation ≥1 mm?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "At least one lead with a predominantly positive QRS and ST elevation of 1 mm or more."
+      },
+      {
+        "id": "depression",
+        "label": "ST depression ≥1 mm in V1, V2 or V3?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "discordance",
+        "label": "Excessive discordant ST elevation?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "In the same lead with a predominantly negative QRS, ST elevation is at least 1 mm and at least 25% of the depth of the preceding S wave."
+      }
+    ],
+    "references": [
+      {
+        "label": "Smith et al. Modified Sgarbossa derivation, Annals of Emergency Medicine 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22939607/"
+      },
+      {
+        "label": "Meyers et al. Retrospective validation, American Heart Journal 2015",
+        "url": "https://doi.org/10.1016/j.ahj.2015.09.005"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "shanghai-brugada",
+    "title": "Shanghai Score for Brugada Syndrome",
+    "category": "Electrocardiography",
+    "summary": "Apply the Shanghai diagnostic criteria in suspected Brugada syndrome.",
+    "note": "Use the highest-scoring finding in each group. A qualifying ECG pattern is required for a classification.",
+    "method": "The 2016 consensus awards up to 3.5 points for ECG, 3 for clinical history, 2 for family history and 0.5 for genetics. A valid total of 2–3 points indicates possible Brugada syndrome and 3.5 or more indicates probable or definite Brugada syndrome.",
+    "fields": [
+      {
+        "id": "ecg",
+        "label": "ECG pattern",
+        "options": [
+          {
+            "value": 0,
+            "label": "No qualifying pattern"
+          },
+          {
+            "value": 2,
+            "label": "Type 2 or 3 pattern converting to type 1 with a drug challenge"
+          },
+          {
+            "value": 3,
+            "label": "Type 1 pattern during fever in standard or high leads"
+          },
+          {
+            "value": 3.5,
+            "label": "Spontaneous type 1 pattern in standard or high leads"
+          }
+        ]
+      },
+      {
+        "id": "history",
+        "label": "Clinical history",
+        "options": [
+          {
+            "value": 0,
+            "label": "None of these findings"
+          },
+          {
+            "value": 1,
+            "label": "Unexplained atrial fibrillation or flutter before age 30"
+          },
+          {
+            "value": 2,
+            "label": "Syncope of uncertain cause"
+          },
+          {
+            "value": 3,
+            "label": "Suspected arrhythmic syncope"
+          },
+          {
+            "value": 4,
+            "label": "Agonal breathing during sleep"
+          },
+          {
+            "value": 5,
+            "label": "Unexplained cardiac arrest, documented VF or polymorphic VT"
+          }
+        ]
+      },
+      {
+        "id": "family",
+        "label": "Family history",
+        "options": [
+          {
+            "value": 0,
+            "label": "None of these findings"
+          },
+          {
+            "value": 0.5,
+            "label": "Unexplained sudden cardiac death before age 45 with negative autopsy"
+          },
+          {
+            "value": 1,
+            "label": "Sudden cardiac death associated with fever, sleep or a Brugada-aggravating drug"
+          },
+          {
+            "value": 2,
+            "label": "Definite Brugada syndrome"
+          }
+        ],
+        "help": "Consider first- and second-degree relatives."
+      },
+      {
+        "id": "genetics",
+        "label": "Probable pathogenic variant in a Brugada susceptibility gene?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Antzelevitch et al. J-wave syndromes expert consensus, Table 2",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1016/j.joa.2016.07.002"
+      },
+      {
+        "label": "Kawada et al. Shanghai Score validation, JACC: Clinical Electrophysiology 2018",
+        "url": "https://www.jacc.org/doi/full/10.1016/j.jacep.2018.02.009"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "tisdale",
+    "title": "Tisdale Risk Score for QT Prolongation",
+    "category": "Electrocardiography",
+    "summary": "Estimate the risk of QTc prolongation in hospitalized adults.",
+    "note": "The score was developed and validated in cardiac care units. Enter admission findings and QT-prolonging medications given.",
+    "method": "Sum the weighted risk factors. One QTc-prolonging medication earns 3 points and two or more earn 6 points in total. Risk categories are 0–6, 7–10 and 11–21.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age ≥68 years?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "female",
+        "label": "Sex",
+        "options": [
+          {
+            "value": 0,
+            "label": "Male"
+          },
+          {
+            "value": 1,
+            "label": "Female"
+          }
+        ]
+      },
+      {
+        "id": "loop",
+        "label": "Receiving a loop diuretic?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "potassium",
+        "label": "Potassium ≤3.5 mEq/L?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Use the level closest to the ECG."
+      },
+      {
+        "id": "qtc",
+        "label": "Admission QTc ≥450 ms?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "mi",
+        "label": "Admitted with acute myocardial infarction?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "sepsis",
+        "label": "Admitted with sepsis?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hf",
+        "label": "Admitted with heart failure?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "medications",
+        "label": "Number of QTc-prolonging medications given",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 1,
+            "label": "One"
+          },
+          {
+            "value": 2,
+            "label": "Two or more"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Tisdale et al. Derivation and validation, Circulation: Cardiovascular Quality and Outcomes 2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23716032/"
+      },
+      {
+        "label": "Tisdale et al. Use in clinical decision support, Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4696749/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "egsys",
+    "title": "EGSYS Score for Syncope",
+    "category": "Syncope",
+    "summary": "Assess the likelihood of a cardiac cause in an adult presenting with syncope.",
+    "note": "EGSYS stands for Evaluation of Guidelines in Syncope Study. Use at the initial assessment of syncope.",
+    "method": "Sum six clinical predictors. The original study used a threshold of 3 points to screen for a cardiac cause. Its validation cohort reported rates by groups below 3, 3, 4 and above 4.",
+    "fields": [
+      {
+        "id": "ecg_disease",
+        "label": "Heart disease or an abnormal ECG?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Examples include ischemic or structural heart disease, heart failure, bundle branch block, sinus bradycardia or an ECG suggesting ventricular hypertrophy."
+      },
+      {
+        "id": "palpitations",
+        "label": "Palpitations immediately before syncope?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "effort",
+        "label": "Syncope during exertion?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "supine",
+        "label": "Syncope while lying down?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "prodrome",
+        "label": "Autonomic prodrome?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "For example, nausea or vomiting before the event."
+      },
+      {
+        "id": "trigger",
+        "label": "Predisposing circumstance or trigger?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Examples include a hot or crowded space, prolonged standing, pain, fear or strong emotion."
+      }
+    ],
+    "references": [
+      {
+        "label": "Del Rosso et al. EGSYS derivation and validation, Heart 2008",
+        "url": "https://doi.org/10.1136/hrt.2008.143123"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "boston-syncope",
+    "title": "Boston Syncope Criteria",
+    "category": "Syncope",
+    "summary": "Screen adults presenting to the emergency department with syncope for serious 30-day outcomes.",
+    "note": "Answer Yes for a domain if any of its listed findings are present. Apply after evaluating for causes of transient loss of consciousness that mimic syncope.",
+    "method": "An affirmative finding in any of the eight domains makes the rule positive. The original study assessed critical interventions or adverse outcomes within 30 days.",
+    "fields": [
+      {
+        "id": "acs",
+        "label": "Any finding concerning for acute coronary syndrome?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Possibly cardiac chest pain, dyspnea, ischemic ST elevation or ST depression >0.1 mV, VT, VF, SVT, rapid AF, or new or possibly new ST or T-wave changes."
+      },
+      {
+        "id": "conduction",
+        "label": "Any sign of conduction disease?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Recurrent syncope over the past six months, reported rapid heartbeat, syncope during exercise, QT interval >500 ms, second- or third-degree heart block, or intraventricular block."
+      },
+      {
+        "id": "cardiac_history",
+        "label": "Any concerning cardiac history?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Coronary disease (including deep Q waves), hypertrophic or dilated cardiomyopathy, heart failure or LV dysfunction, prior VT or VF, pacemaker, ICD, or prehospital use of an antiarrhythmic other than a beta blocker or calcium channel blocker."
+      },
+      {
+        "id": "valvular",
+        "label": "Valvular disease by history or ED examination?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "family",
+        "label": "Relevant family history?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "A first-degree relative with sudden death, hypertrophic obstructive cardiomyopathy, Brugada syndrome or long QT syndrome."
+      },
+      {
+        "id": "volume",
+        "label": "Any finding of significant volume depletion?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "GI bleeding by history or occult blood testing, hematocrit below 30%, or dehydration unresolved in the emergency department."
+      },
+      {
+        "id": "vitals",
+        "label": "Persistent abnormal vital signs?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "For over 15 minutes without concurrent support: respiratory rate above 24/min, oxygen saturation below 90%, sinus rate below 50 or above 100 bpm, or systolic BP below 90 mmHg."
+      },
+      {
+        "id": "cns",
+        "label": "Primary central nervous system event?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "For example, stroke or subarachnoid hemorrhage."
+      }
+    ],
+    "references": [
+      {
+        "label": "Grossman et al. Prospective Boston Syncope Criteria study, Journal of Emergency Medicine 2007",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/17976548/"
+      },
+      {
+        "label": "Grossman et al. Implementation study, Journal of Emergency Medicine 2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21421292/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "four-ts",
+    "title": "4Ts Score for Heparin-Induced Thrombocytopenia",
+    "category": "Hematology",
+    "summary": "Estimate pretest probability of heparin-induced thrombocytopenia (HIT).",
+    "note": "Calculate the percentage fall from the platelet peak immediately before the suspected HIT-associated decline. Count the first day of heparin as day 0 and use the start of the fall.",
+    "method": "Add the four domain scores. Totals of 0–3, 4–5 and 6–8 indicate low, intermediate and high pretest probability, respectively.",
+    "fields": [
+      {
+        "id": "platelets",
+        "label": "Thrombocytopenia",
+        "options": [
+          {
+            "value": 0,
+            "label": "Fall <30% or nadir <10 × 10⁹/L"
+          },
+          {
+            "value": 1,
+            "label": "Fall 30–50% or nadir 10–19 × 10⁹/L, if neither low criterion applies"
+          },
+          {
+            "value": 2,
+            "label": "Fall >50% and nadir ≥20 × 10⁹/L"
+          }
+        ]
+      },
+      {
+        "id": "timing",
+        "label": "Timing of platelet decline",
+        "options": [
+          {
+            "value": 0,
+            "label": "By day 4 without recent exposure"
+          },
+          {
+            "value": 1,
+            "label": "Compatible but uncertain fall on days 5–10, later onset, or fall within one day after exposure 31–100 days ago"
+          },
+          {
+            "value": 2,
+            "label": "Clear onset on days 5–10, or fall within one day after exposure in the past 30 days"
+          }
+        ]
+      },
+      {
+        "id": "thrombosis",
+        "label": "Thrombosis or associated findings",
+        "options": [
+          {
+            "value": 0,
+            "label": "None"
+          },
+          {
+            "value": 1,
+            "label": "Progressive, recurrent or suspected thrombosis, or non-necrotic injection-site lesions"
+          },
+          {
+            "value": 2,
+            "label": "Confirmed new thrombosis, skin necrosis, or an acute systemic reaction after an IV heparin bolus"
+          }
+        ]
+      },
+      {
+        "id": "other",
+        "label": "Other explanations for the platelet decline",
+        "options": [
+          {
+            "value": 0,
+            "label": "Definite"
+          },
+          {
+            "value": 1,
+            "label": "Possible"
+          },
+          {
+            "value": 2,
+            "label": "None evident"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Lo et al. 4Ts scoring system, Table 1",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1538-7836.2006.01787.x"
+      },
+      {
+        "label": "ASH guideline on heparin-induced thrombocytopenia",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6258919/"
+      },
+      {
+        "label": "British Society for Haematology HIT guideline, Table 1",
+        "url": "https://onlinelibrary.wiley.com/doi/10.1111/bjh.19180"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "plasmic",
+    "title": "PLASMIC Score for TTP",
+    "category": "Hematology",
+    "summary": "Estimate the likelihood of severe ADAMTS13 deficiency in suspected thrombotic thrombocytopenic purpura.",
+    "note": "Use in adults with thrombotic microangiopathy and suspected TTP. Assess before plasma exchange.",
+    "method": "Seven findings earn one point each. Score 0–4 is low risk, 5 is intermediate and 6–7 is high. The original study defined severe ADAMTS13 deficiency as ≤10% activity.",
+    "fields": [
+      {
+        "id": "platelets",
+        "label": "Platelet count <30 × 10⁹/L?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "hemolysis",
+        "label": "Evidence of hemolysis?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Reticulocytes above 2.5%, undetectable haptoglobin, or indirect bilirubin above 2.0 mg/dL (34.2 μmol/L)."
+      },
+      {
+        "id": "cancer",
+        "label": "Active cancer?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Include cancer treated within the preceding year."
+      },
+      {
+        "id": "transplant",
+        "label": "History of solid-organ or stem-cell transplantation?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "mcv",
+        "label": "MCV <90 fL?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "inr",
+        "label": "INR <1.5?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "creatinine",
+        "label": "Serum creatinine <2.0 mg/dL (176.8 μmol/L)?",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Bendapudi et al. PLASMIC derivation and external validation, Lancet Haematology 2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28259520/"
+      },
+      {
+        "label": "Li et al. Independent external validation, Journal of Thrombosis and Haemostasis 2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29064619/"
+      }
+    ],
+    "reviewed": "4 December 2026"
+  }
+]

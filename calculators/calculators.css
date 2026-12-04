@@ -15,6 +15,16 @@
 .calculator-layout .field select{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}
 .result-panel .result-metric{font-size:14px;align-items:baseline}
 .result-metric strong{text-align:right}
+.result-metric-group h3 {
+  margin: 20px 0 2px;
+  font: 600 14px/1.35 Arial, sans-serif;
+}
+@media (min-width: 851px) {
+  .result-panel:has(.result-metric-group) {
+    max-height: calc(100dvh - 50px);
+    overflow-y: auto;
+  }
+}
 
 .calculator-layout .number-control > select {
   flex: 0 0 auto;

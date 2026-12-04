@@ -1,0 +1,562 @@
+[
+  {
+    "slug": "aortic-valve-area",
+    "title": "Aortic valve area",
+    "category": "Valvular heart disease",
+    "summary": "Calculate effective aortic valve area from Doppler measurements using the continuity equation.",
+    "fields": [
+      {
+        "id": "lvot_d",
+        "label": "LVOT diameter",
+        "type": "number",
+        "unit": "mm",
+        "min": 5,
+        "max": 60,
+        "step": "any"
+      },
+      {
+        "id": "lvot_vti",
+        "label": "LVOT velocity-time integral",
+        "type": "number",
+        "unit": "cm",
+        "min": 2,
+        "max": 60,
+        "step": "any"
+      },
+      {
+        "id": "av_vti",
+        "label": "Aortic valve velocity-time integral",
+        "type": "number",
+        "unit": "cm",
+        "min": 5,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "bsa",
+        "label": "Body surface area",
+        "type": "number",
+        "unit": "m²",
+        "min": 0.2,
+        "max": 3.5,
+        "step": "any",
+        "optional": true,
+        "help": "Enter body surface area to show indexed measurements."
+      }
+    ],
+    "references": [
+      {
+        "label": "2017 EACVI/ASE aortic stenosis guideline",
+        "url": "https://academic.oup.com/ehjcimaging/article/18/3/254/3039326"
+      }
+    ],
+    "note": "Use comparable Doppler beats and check acoustic alignment and LVOT measurements. Assess stenosis severity using the full echocardiogram.",
+    "method": "Convert LVOT diameter to centimeters. Aortic valve area is LVOT area × LVOT VTI ÷ aortic VTI. The dimensionless velocity index is LVOT VTI ÷ aortic VTI. Valve area and stroke volume are indexed when body surface area is supplied.",
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "lv-mass-geometry",
+    "title": "Left ventricular mass and geometry",
+    "category": "Echocardiography",
+    "summary": "Calculate Devereux LV mass, LV mass index and relative wall thickness to classify LV geometry.",
+    "fields": [
+      {
+        "id": "lvidd",
+        "label": "LV internal diameter at end diastole",
+        "type": "number",
+        "unit": "mm",
+        "min": 10,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "pwd",
+        "label": "Posterior wall thickness at end diastole",
+        "type": "number",
+        "unit": "mm",
+        "min": 2,
+        "max": 40,
+        "step": "any"
+      },
+      {
+        "id": "ivsd",
+        "label": "Septal thickness at end diastole",
+        "type": "number",
+        "unit": "mm",
+        "min": 2,
+        "max": 40,
+        "step": "any"
+      },
+      {
+        "id": "bsa",
+        "label": "Body surface area",
+        "type": "number",
+        "unit": "m²",
+        "min": 0.2,
+        "max": 3.5,
+        "step": "any"
+      },
+      {
+        "id": "female",
+        "label": "Sex used by the reference ranges",
+        "options": [
+          {
+            "value": 0,
+            "label": "Male"
+          },
+          {
+            "value": 1,
+            "label": "Female"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "2015 ASE/EACVI chamber quantification guideline",
+        "url": "https://www.asecho.org/wp-content/uploads/2016/02/2015_ChamberQuantificationREV.pdf"
+      },
+      {
+        "label": "Devereux et al. Echocardiographic assessment of LV hypertrophy",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2936235/"
+      }
+    ],
+    "note": "The linear formula assumes fairly symmetric geometry. Asymmetric hypertrophy or distorted LV shape can make the estimate unreliable.",
+    "method": "With dimensions in centimeters, LV mass is 0.8 × 1.04 × [(LVIDd + PWTd + IVSd)³ − LVIDd³] + 0.6. Relative wall thickness is 2 × PWTd ÷ LVIDd. LV mass index above 95 g/m² in women or 115 g/m² in men indicates elevated mass. Relative wall thickness above 0.42 indicates concentric geometry.",
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "lvot-stroke-volume-cardiac-output",
+    "title": "Stroke volume and cardiac output (LVOT VTI)",
+    "category": "Echocardiography",
+    "summary": "Estimate forward stroke volume, cardiac output and their indexed values from LVOT Doppler.",
+    "fields": [
+      {
+        "id": "lvot_d",
+        "label": "LVOT diameter",
+        "type": "number",
+        "unit": "mm",
+        "min": 5,
+        "max": 60,
+        "step": "any"
+      },
+      {
+        "id": "lvot_vti",
+        "label": "LVOT velocity-time integral",
+        "type": "number",
+        "unit": "cm",
+        "min": 2,
+        "max": 60,
+        "step": "any"
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 20,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "bsa",
+        "label": "Body surface area",
+        "type": "number",
+        "unit": "m²",
+        "min": 0.2,
+        "max": 3.5,
+        "step": "any",
+        "optional": true,
+        "help": "Enter body surface area to show indexed measurements."
+      }
+    ],
+    "references": [
+      {
+        "label": "ASE guideline on echocardiography for monitoring therapeutic interventions",
+        "url": "https://asecho.org/wp-content/uploads/2015/01/EchoMonitor2015.pdf"
+      },
+      {
+        "label": "2017 EACVI/ASE aortic stenosis guideline",
+        "url": "https://academic.oup.com/ehjcimaging/article/18/3/254/3039326"
+      }
+    ],
+    "note": "LVOT diameter is squared, so a small measurement error has a large effect. Significant aortic regurgitation or shunt may make LVOT forward flow differ from effective systemic flow.",
+    "method": "LVOT cross-sectional area is π × (diameter in cm ÷ 2)². Multiply by LVOT VTI for stroke volume. Multiply stroke volume by heart rate and divide by 1,000 for cardiac output in L/min. Indexed values divide by body surface area.",
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "fick-cardiac-output",
+    "title": "Cardiac Output (Fick’s Formula)",
+    "category": "Hemodynamics",
+    "summary": "Estimate cardiac output, cardiac index and stroke volume from arterial and mixed venous oxygen saturation.",
+    "fields": [
+      {
+        "id": "weight",
+        "label": "Weight",
+        "type": "number",
+        "unit": "kg",
+        "min": 20,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": "Height",
+        "type": "number",
+        "unit": "cm",
+        "min": 90,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "sao2",
+        "label": "Arterial oxygen saturation (SaO₂)",
+        "type": "number",
+        "unit": "%",
+        "min": 20,
+        "max": 100,
+        "step": "any",
+        "help": "Enter the saturation measured on an arterial blood gas."
+      },
+      {
+        "id": "svo2",
+        "label": "Mixed venous oxygen saturation (SvO₂)",
+        "type": "number",
+        "unit": "%",
+        "min": 5,
+        "max": 100,
+        "step": "any",
+        "help": "Use a mixed venous sample from a pulmonary artery catheter."
+      },
+      {
+        "id": "hgb",
+        "label": "Hemoglobin",
+        "type": "number",
+        "unit": "g/dL",
+        "min": 1,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "hgb_unit",
+        "label": "Hemoglobin unit",
+        "options": [
+          {
+            "value": 0,
+            "label": "g/dL"
+          },
+          {
+            "value": 1,
+            "label": "g/L"
+          }
+        ],
+        "type": "select",
+        "inline_with": "hgb"
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 20,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "older",
+        "label": "Age",
+        "options": [
+          {
+            "value": 0,
+            "label": "Under 70 years"
+          },
+          {
+            "value": 1,
+            "label": "70 years or older"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Dehmer et al. Oxygen consumption during adult cardiac catheterization",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7127921/"
+      },
+      {
+        "label": "Narang et al. Inaccuracy of estimated resting oxygen uptake",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24077170/"
+      },
+      {
+        "label": "MDCalc reference for the age-based oxygen consumption convention",
+        "url": "https://www.mdcalc.com/calc/10095/cardiac-output-ficks-formula"
+      }
+    ],
+    "note": "For adults at rest. Assumed oxygen consumption can introduce substantial error, especially in critical illness or advanced heart failure. Saturations belong in percent.",
+    "method": "Mosteller body surface area is √(height in cm × weight in kg ÷ 3,600). Assumed oxygen consumption is 125 mL/min/m² below age 70 and 110 mL/min/m² from age 70 onward. Output is oxygen consumption divided by 13.4 × hemoglobin in g/dL × (SaO₂ − SvO₂) as a fraction. The formula omits dissolved oxygen.",
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "cardiac-power-output",
+    "title": "Cardiac Power Output (CPO)",
+    "category": "Hemodynamics",
+    "summary": "Calculate the rate of hydraulic power generated by the heart from pressure and flow.",
+    "fields": [
+      {
+        "id": "map",
+        "label": "Mean arterial pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 10,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "co",
+        "label": "Cardiac output",
+        "type": "number",
+        "unit": "L/min",
+        "min": 0.1,
+        "max": 30,
+        "step": "any"
+      }
+    ],
+    "references": [
+      {
+        "label": "Fincke et al. Cardiac power in the SHOCK trial registry",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15261929/"
+      }
+    ],
+    "note": "In cardiogenic shock, lower cardiac power is associated with higher mortality. Use it with the rest of the hemodynamic assessment.",
+    "method": "Cardiac power in watts equals mean arterial pressure × cardiac output ÷ 451. This is the original SHOCK registry formulation without right atrial pressure correction.",
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "rv-lv-ratio-echo",
+    "title": "RV/LV Ratio on Echo",
+    "category": "Echocardiography",
+    "summary": "Compare the basal right and left ventricular diameters at end diastole.",
+    "fields": [
+      {
+        "id": "rv",
+        "label": "RV basal diameter at end diastole",
+        "type": "number",
+        "unit": "mm",
+        "min": 5,
+        "max": 120,
+        "step": "any"
+      },
+      {
+        "id": "lv",
+        "label": "LV basal diameter at end diastole",
+        "type": "number",
+        "unit": "mm",
+        "min": 5,
+        "max": 140,
+        "step": "any"
+      }
+    ],
+    "references": [
+      {
+        "label": "2025 ASE guideline for right heart assessment",
+        "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"
+      },
+      {
+        "label": "2026 AHA/ACC multisociety acute pulmonary embolism guideline",
+        "url": "https://doi.org/10.1016/j.jacc.2025.11.005"
+      },
+      {
+        "label": "2019 ESC pulmonary embolism guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehz405"
+      }
+    ],
+    "note": "Measure both diameters at end diastole in an appropriate apical four-chamber view. RV enlargement has several possible causes.",
+    "method": "Divide end-diastolic RV basal diameter by end-diastolic LV basal diameter, using the same units for both.",
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "tapse-pasp-ratio",
+    "title": "TAPSE/PASP Ratio",
+    "category": "Echocardiography",
+    "summary": "Calculate the echocardiographic index of right ventricular to pulmonary arterial coupling.",
+    "fields": [
+      {
+        "id": "tapse",
+        "label": "Tricuspid annular plane systolic excursion (TAPSE)",
+        "type": "number",
+        "unit": "mm",
+        "min": 0,
+        "max": 60,
+        "step": "any"
+      },
+      {
+        "id": "pasp",
+        "label": "Pulmonary artery systolic pressure (PASP)",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 200,
+        "step": "any"
+      }
+    ],
+    "references": [
+      {
+        "label": "2025 ASE guideline for right heart assessment",
+        "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"
+      },
+      {
+        "label": "Tello et al. TAPSE/PASP in pulmonary arterial hypertension",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29887454/"
+      },
+      {
+        "label": "2022 ESC/ERS pulmonary hypertension guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehac237"
+      }
+    ],
+    "note": "The ratio depends on reliable TAPSE and PASP measurements. Interpret in context of the disease population and loading conditions.",
+    "method": "Divide TAPSE in millimeters by PASP in mmHg. PASP estimates based on tricuspid regurgitant velocity and right atrial pressure depend on the quality of both inputs.",
+    "reviewed": "4 December 2026"
+  },
+  {
+    "slug": "echocardiography-hemodynamics",
+    "title": "Echocardiography Hemodynamics",
+    "category": "Echocardiography",
+    "summary": "Calculate arterial pressure, forward flow, cardiac power, vascular resistance, IVC indices and filling pressure estimates from one form.",
+    "fields": [
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 40,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "dbp",
+        "label": "Diastolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 20,
+        "max": 200,
+        "step": "any"
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 20,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "bsa",
+        "label": "Body surface area",
+        "type": "number",
+        "unit": "m²",
+        "min": 0.3,
+        "max": 3.5,
+        "step": "any"
+      },
+      {
+        "id": "ivc_exp",
+        "label": "IVC diameter at end expiration",
+        "type": "number",
+        "unit": "mm",
+        "min": 0.1,
+        "max": 50,
+        "step": "any"
+      },
+      {
+        "id": "ivc_insp",
+        "label": "IVC diameter during inspiration or sniff",
+        "type": "number",
+        "unit": "mm",
+        "min": 0,
+        "max": 50,
+        "step": "any",
+        "help": "Use the minimum diameter during a sniff in a spontaneously breathing patient."
+      },
+      {
+        "id": "lvot_d",
+        "label": "LVOT diameter",
+        "type": "number",
+        "unit": "mm",
+        "min": 5,
+        "max": 50,
+        "step": "any"
+      },
+      {
+        "id": "lvot_vti",
+        "label": "LVOT velocity-time integral",
+        "type": "number",
+        "unit": "cm",
+        "min": 1,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "e_lat",
+        "label": "Lateral e′ velocity",
+        "type": "number",
+        "unit": "cm/s",
+        "min": 0.1,
+        "max": 40,
+        "step": "any"
+      },
+      {
+        "id": "e_sep",
+        "label": "Septal e′ velocity",
+        "type": "number",
+        "unit": "cm/s",
+        "min": 0.1,
+        "max": 40,
+        "step": "any"
+      },
+      {
+        "id": "e_vel",
+        "label": "Mitral E velocity",
+        "type": "number",
+        "unit": "cm/s",
+        "min": 1,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "a_vel",
+        "label": "Mitral A velocity",
+        "type": "number",
+        "unit": "cm/s",
+        "min": 0,
+        "max": 300,
+        "step": "any",
+        "help": "Enter 0 when there is no measurable A wave. E/A will be unavailable."
+      }
+    ],
+    "references": [
+      {
+        "label": "ASE guideline on echocardiography for monitoring therapeutic interventions",
+        "url": "https://asecho.org/wp-content/uploads/2015/01/EchoMonitor2015.pdf"
+      },
+      {
+        "label": "2025 ASE guideline for right heart assessment",
+        "url": "https://www.asecho.org/wp-content/uploads/2026/08/ASE-Right-Heart-Guidelines-May-2025.pdf"
+      },
+      {
+        "label": "2025 ASE guideline for LV diastolic function",
+        "url": "https://www.asecho.org/wp-content/uploads/2025/07/Left-Ventricular-Diastolic-Function.pdf"
+      },
+      {
+        "label": "Fincke et al. Cardiac power in the SHOCK trial registry",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15261929/"
+      },
+      {
+        "label": "Jentzer et al. Noninvasive hemodynamic assessment of shock severity",
+        "url": "https://doi.org/10.1016/j.jcmg.2020.05.038"
+      }
+    ],
+    "note": "The IVC-based pressure estimate is intended for spontaneously breathing adults. Invasive measurements may be needed when echo estimates or clinical findings are discordant.",
+    "method": "Flow is LVOT area × VTI and heart rate. MAP is (SBP + 2 × DBP) ÷ 3. CPO and CPI use MAP × CO or CI ÷ 451. SVR and SVRi use the difference between MAP and estimated RAP × 80 ÷ CO or CI. The 2025 ASE IVC thresholds give 3 mmHg for diameter ≤21 mm with ≥50% collapse, 15 mmHg for diameter >21 mm with <50% collapse, and 8 mmHg otherwise. Estimated wedge pressure is 1.24 × E/e′ (average) + 1.9. The illustrative cardiac output at CI 2.2 equals 2.2 × BSA.",
+    "reviewed": "4 December 2026"
+  }
+]

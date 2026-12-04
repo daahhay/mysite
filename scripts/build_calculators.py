@@ -4,14 +4,28 @@ import json
 import runpy
 import shutil
 
+CALCULATOR_DEFINITIONS = (
+    'data.json', 'echo-hemodynamics.json', 'pressure-hemodynamics.json',
+    'ecg-syncope.json', 'risk-models.json',
+)
+CALCULATOR_ASSETS = (
+    'app.js', 'engine.mjs', 'clinical-scores.mjs', 'calculators.css',
+    'echo-hemodynamics.mjs', 'pressure-hemodynamics.mjs', 'ecg-syncope.mjs',
+    'risk-models.mjs',
+)
+
 def build_calculators(root, output, frame):
     source = root / 'calculators'
-    definitions = json.loads((source / 'data.json').read_text())
+    definitions = [
+        definition
+        for name in CALCULATOR_DEFINITIONS
+        for definition in json.loads((source / name).read_text(encoding='utf-8'))
+    ]
     load_areas = runpy.run_path(str(root / 'scripts/calculator_areas.py'))['load_calculator_areas']
     areas_by_slug, folder_colors = load_areas(root, definitions)
     target = output / 'calculators'
     target.mkdir()
-    for name in ('app.js','engine.mjs','clinical-scores.mjs','calculators.css'):
+    for name in CALCULATOR_ASSETS:
         shutil.copy2(source / name, target / name)
     def esc(value):
         return html.escape(str(value),quote=True)

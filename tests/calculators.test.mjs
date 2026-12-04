@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {calculate, validate} from '../calculators/engine.mjs';
+import './echo-hemodynamics.test.mjs';
+import './ecg-syncope.test.mjs';
+import './risk-models.test.mjs';
 const definitions=JSON.parse(readFileSync(new URL('../calculators/data.json',import.meta.url)));
 const zero=slug=>Object.fromEntries(definitions.find(d=>d.slug===slug).fields.map(f=>[f.id,f.optional?null:f.options?(f.default ?? f.options[0].value):f.min]));
 const score=(slug,v)=>calculate(slug,v).score;
@@ -210,3 +213,21 @@ for (const definition of definitions.slice(-21)) {
   assert.ok(!JSON.stringify(output).includes('NaN'), definition.slug);
 }
 console.log('Passed all 21 added calculator forms and reference cases.');
+
+const pressureDefinitions = JSON.parse(readFileSync(new URL('../calculators/pressure-hemodynamics.json', import.meta.url)));
+const pressureDefinition = slug => pressureDefinitions.find(definition => definition.slug === slug);
+for (const [slug, inputs, expected] of [
+  ['mean-arterial-pressure', {sbp: 120, dbp: 80}, '93.3'],
+  ['papi', {pasp: 40, padp: 15, rap: 10}, '2.50'],
+  ['diastolic-shock-index', {hr: 120, dbp: 50}, '2.40']
+]) {
+  assert.equal(validate(pressureDefinition(slug), inputs), '');
+  assert.equal(calculate(slug, inputs).score, expected);
+}
+assert.match(validate(pressureDefinition('mean-arterial-pressure'), {sbp: 70, dbp: 80}), /Systolic blood pressure/);
+assert.match(validate(pressureDefinition('papi'), {pasp: 20, padp: 25, rap: 10}), /systolic pressure/);
+assert.ok(validate(pressureDefinition('papi'), {pasp: 40, padp: 15, rap: 0}));
+assert.ok(validate(pressureDefinition('diastolic-shock-index'), {hr: 100, dbp: 0}));
+assert.equal(calculate('papi', {pasp: 21, padp: 12, rap: 10}).metrics[0].value, 'At or below');
+assert.equal(calculate('papi', {pasp: 30.5, padp: 12, rap: 10}).metrics[1].value, 'At or above');
+console.log('Passed MAP, PAPi and DSI calculation and input checks.');

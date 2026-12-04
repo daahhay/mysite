@@ -1,4 +1,16 @@
 import { clinicalScores, validateClinicalInput } from './clinical-scores.mjs?v=lab-units-1';
+import { echoHemodynamics, validateEchoHemodynamics } from './echo-hemodynamics.mjs';
+import { pressureHemodynamics, validatePressureHemodynamics } from './pressure-hemodynamics.mjs';
+import { ecgSyncope } from './ecg-syncope.mjs';
+import { riskModels, validateRiskModel } from './risk-models.mjs';
+
+const calculators = {
+  ...clinicalScores,
+  ...echoHemodynamics,
+  ...pressureHemodynamics,
+  ...ecgSyncope,
+  ...riskModels
+};
 
 export function fieldApplies(field, values) {
   return Object.entries(field.when || {}).every(([id, allowed]) => allowed.includes(values[id]));
@@ -21,7 +33,11 @@ export function validate(definition, input) {
   if (definition.slug === 'hfa-peff' && !definition.fields.some(field => field.optional && input[field.id] != null)) {
     return 'Enter at least one echocardiographic or biomarker measurement.';
   }
-  return validateClinicalInput(definition.slug, input);
+  const {slug} = definition;
+  return validateClinicalInput(slug, input) ||
+    validateEchoHemodynamics(slug, input) ||
+    validatePressureHemodynamics(slug, input) ||
+    validateRiskModel(slug, input) || '';
 }
 
 function total(rows, category, detail, maximum) {
@@ -30,7 +46,7 @@ function total(rows, category, detail, maximum) {
 const row = (label, points) => ({label, points});
 
 export function calculate(slug, v) {
-  if (Object.hasOwn(clinicalScores, slug)) return clinicalScores[slug](v);
+  if (Object.hasOwn(calculators, slug)) return calculators[slug](v);
   let rows, score;
   switch (slug) {
     case 'intertak': {

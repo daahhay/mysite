@@ -1,4 +1,4 @@
-import {calculate, fieldApplies, validate} from './engine.mjs?v=lab-units-1';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=hemodynamics-risk-1';
 
 const normalize = text => text.normalize('NFKD').toLowerCase()
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
@@ -189,8 +189,15 @@ if (form) {
     }
     add(result,'h2',answer.category);
     add(result,'p',answer.detail);
+    let metricParent = result;
+    let metricGroup;
     for (const metric of answer.metrics || []) {
-      const line = add(result, 'div', '', 'breakdown-row result-metric');
+      if (metric.group !== metricGroup) {
+        metricGroup = metric.group;
+        metricParent = metricGroup ? add(result, 'section', '', 'result-metric-group') : result;
+        if (metricGroup) add(metricParent, 'h3', metricGroup);
+      }
+      const line = add(metricParent, 'div', '', 'breakdown-row result-metric');
       add(line, 'span', metric.label);
       add(line, 'strong', metric.value);
     }
