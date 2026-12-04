@@ -81,7 +81,7 @@ def build_drugs(root, output, frame, parser_type, safe_url, preview=False):
     def page(title, path, body, description='Drug information library.', lang='en'):
         result = frame(title, description, path, '<div class="drug-site">'+body+'</div>', lang=lang)
         result = result.replace('</head>', '<link rel="stylesheet" href="/drugs/drugs.css"></head>')
-        result = result.replace('<a href="/blog/edit/">Manage blog ↗</a>', '<a href="/drugs/edit/">Manage drugs</a>')
+        result = result.replace('<a href="/blog/edit/">Manage blog</a>', '<a href="/drugs/edit/">Manage drugs</a>')
         return result.replace('</body>', '<script src="/drugs/drug-dose.js" defer></script><script src="/drugs/drugs.js" defer></script></body>')
     entries = load_drugs(root, preview)
     versions = [v for d in entries for v in drug_versions(d, preview)]

@@ -1,24 +1,126 @@
 import {calculate, fieldApplies, validate} from './engine.mjs?v=lab-units-1';
 
-const normalize = text => text.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ');
+const normalize = text => text.normalize('NFKD').toLowerCase()
+  .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
 const search = document.querySelector('#calculator-search');
 if (search) {
   const category = document.querySelector('#calculator-category');
-  const rows = [...document.querySelectorAll('.calculator-row')];
-  function filter() {
-    const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
-    let count = 0;
-    for (const row of rows) {
-      const matches = terms.every(term => normalize(row.dataset.search).includes(term)) &&
-        (!category.value || row.dataset.category === category.value);
-      row.hidden = !matches;
-      if (matches) count++;
+  const list = document.querySelector('#calculator-list');
+  const folderSection = document.querySelector('#calculator-folders');
+  const viewControl = document.querySelector('#library-view');
+  const viewButtons = [...viewControl.querySelectorAll('button')];
+  const opened = document.querySelector('#open-calculator-folder');
+  const openedTitle = document.querySelector('#calculator-folder-title');
+  const closeButton = document.querySelector('#close-calculator-folder');
+  const count = document.querySelector('#library-count');
+  const empty = document.querySelector('#library-empty');
+  const rows = [...list.querySelectorAll('.calculator-row')].map(element => ({
+    element,
+    areas: JSON.parse(element.dataset.areas),
+    searchText: normalize(element.dataset.search)
+  }));
+  const folders = new Map([...folderSection.querySelectorAll('.calculator-folder')].map(button => [
+    button.dataset.area, {button, item: button.parentElement, count: button.querySelector('.folder-count')}
+  ]));
+  const colors = [...folderSection.querySelectorAll('[data-area-color]')];
+  function preference(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch { // The view still works when browser storage is disabled.
+      return null;
     }
-    document.querySelector('#library-count').textContent = count + (count === 1 ? ' calculator' : ' calculators');
-    document.querySelector('#library-empty').hidden = count !== 0;
   }
-  search.addEventListener('input', filter);
-  category.addEventListener('change', filter);
+  const viewKey = 'calculator-library-view';
+  const colorKey = name => 'calculator-folder-color:' + name;
+  const countLabel = n => n + (n === 1 ? ' calculator' : ' calculators');
+  let view = preference(viewKey) === 'list' ? 'list' : 'folders';
+  let openArea = null;
+
+  function render() {
+    const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    const activeArea = openArea || category.value;
+    const showingFolders = view === 'folders' && !openArea;
+    let matches = 0;
+    const totals = new Map();
+    for (const {element, areas, searchText} of rows) {
+      const matchesFilter = terms.every(term => searchText.includes(term)) &&
+        (!activeArea || areas.includes(activeArea));
+      element.hidden = !matchesFilter;
+      if (matchesFilter) {
+        matches++;
+        for (const area of areas) totals.set(area, (totals.get(area) || 0) + 1);
+      }
+    }
+    let visibleFolders = 0;
+    for (const [area, folder] of folders) {
+      const total = totals.get(area) || 0;
+      folder.item.hidden = !total || Boolean(category.value && category.value !== area);
+      folder.count.textContent = countLabel(total);
+      if (!folder.item.hidden) visibleFolders++;
+    }
+    count.textContent = countLabel(matches) + (showingFolders
+      ? ' in ' + visibleFolders + (visibleFolders === 1 ? ' folder' : ' folders') : '');
+    list.hidden = showingFolders;
+    folderSection.hidden = !showingFolders || !visibleFolders;
+    opened.hidden = !openArea;
+    openedTitle.textContent = openArea || '';
+    empty.hidden = matches !== 0;
+    for (const button of viewButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.libraryView === view));
+    }
+  }
+  function changeView(next) {
+    if (view === next) return;
+    view = next;
+    openArea = null;
+    preference(viewKey, view);
+    render();
+  }
+  for (const button of viewButtons) {
+    button.addEventListener('click', () => changeView(button.dataset.libraryView));
+  }
+  for (const [area, folder] of folders) {
+    folder.button.addEventListener('click', () => {
+      openArea = area;
+      render();
+      openedTitle.focus();
+    });
+  }
+  closeButton.addEventListener('click', () => {
+    const previous = folders.get(openArea);
+    openArea = null;
+    render();
+    if (previous && !previous.item.hidden) previous.button.focus();
+    else search.focus();
+  });
+  function applyColor(input) {
+    folders.get(input.dataset.areaColor).button.style.setProperty('--folder-color', input.value);
+  }
+  for (const input of colors) {
+    const stored = preference(colorKey(input.dataset.areaColor));
+    if (stored && /^#[0-9a-f]{6}$/i.test(stored)) input.value = stored;
+    applyColor(input);
+    input.addEventListener('input', () => {
+      applyColor(input);
+      preference(colorKey(input.dataset.areaColor), input.value);
+    });
+  }
+  document.querySelector('#reset-folder-colors').addEventListener('click', () => {
+    for (const input of colors) {
+      preference(colorKey(input.dataset.areaColor), null);
+      input.value = input.defaultValue;
+      applyColor(input);
+    }
+  });
+  search.addEventListener('input', render);
+  category.addEventListener('change', () => {
+    openArea = null;
+    render();
+  });
+  viewControl.hidden = false;
+  render();
 }
 const form = document.querySelector('#calculator-form');
 if (form) {

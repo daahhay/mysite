@@ -811,3 +811,60 @@ content:
               - name: url
                 label: Source link
                 type: string
+
+  - name: calculator_settings
+    label: Calculators
+    type: group
+    items:
+      - name: calculator_areas
+        label: Clinical areas
+        type: collection
+        path: content/calculators
+        format: json
+        subfolders: false
+        operations:
+          create: false
+          rename: false
+          delete: false
+        view:
+          primary: title
+          fields: [title]
+          default:
+            sort: title
+            order: asc
+        fields:
+          - name: title
+            label: Calculator
+            type: string
+            readonly: true
+          - name: areas
+            label: Clinical areas
+            type: string
+            list: true
+            description: Type one area per item. A calculator can appear in more than one folder. Leaving this blank restores its original area.
+      - name: calculator_folder_colors
+        label: Folder colors
+        type: file
+        path: content/calculator-folders.json
+        format: json
+        fields:
+          - name: folders
+            label: Folder colors
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.area}"
+            fields:
+              - name: area
+                label: Clinical area name
+                type: string
+                required: true
+                description: Enter the same name used under Clinical areas.
+              - name: color
+                label: Folder color
+                type: string
+                required: true
+                pattern:
+                  regex: "^#[a-fA-F0-9]{6}$"
+                  message: Enter a six-digit hex color, such as #70a996.
