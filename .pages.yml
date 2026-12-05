@@ -20,7 +20,7 @@ components:
           label: Published
         - name: archived
           label: Archived
-    description: Save as Draft while editing. Draft and archived records remain visible in the repository.
+    description: To go live, choose Published, turn off the demonstration switch, and save on main. Save as Draft while editing.
   evidence_date:
     type: date
     options:
@@ -955,7 +955,7 @@ content:
         subfolders: false
         view:
           primary: title
-          fields: [title, acronym, type, status, date, verification]
+          fields: [title, acronym, type, status, demo, date, verification]
           search: [title, acronym, authors, journal, doi, pmid, keywords]
           default:
             sort: date
@@ -1188,6 +1188,11 @@ content:
                 type: text
           - name: status
             component: evidence_status
+          - name: demo
+            label: Demonstration record (preview only)
+            type: boolean
+            default: false
+            description: Turn this off to publish on the live site. When enabled, the record stays in preview even if its status is Published.
           - name: verification
             label: Editorial verification
             type: select
@@ -1215,11 +1220,6 @@ content:
             description: Editorial notes stay out of the website and are visible in the repository.
           - name: order
             component: evidence_order
-          - name: demo
-            label: Demonstration record
-            type: boolean
-            default: false
-            description: Demonstration records are only included in local previews.
       - name: evidence_topics
         label: Clinical topics
         type: collection
@@ -1378,7 +1378,7 @@ content:
           - name: status
             component: evidence_status
           - name: demo
-            label: Demonstration issue
+            label: Demonstration issue (preview only)
             type: boolean
             default: false
-            description: Demonstration issues are only included in local previews.
+            description: Turn this off to publish the issue. When enabled, the issue stays in preview even if its status is Published.

@@ -19,10 +19,10 @@ The library has four-column desktop tables and stacked mobile rows. Topic and pu
 
 1. Sign in to Pages CMS with the GitHub account that edits the website. Open **Clinical Evidence → Publications** on the branch you are editing. The review work uses **clinical-evidence-review**.
 2. Set a permanent ID, such as `dapa-hf`. Fill the original title, author list, journal, publication date, and HTTPS source. Add the DOI or PMID when available.
-3. Assign clinical topics, specialties, and collections. To list a trial in two specialties, select both collections on the same publication.
+3. Use **Collection membership** to choose where the publication appears. Select both trial collections to list the same record in cardiology and critical care. Specialties and clinical topics support filtering and grouping.
 4. Enter a short overview and one item per finding. The optional emphasis field must match the text of that finding. Enter the clinical relevance separately and use the details fields for population, endpoints, follow-up, and applicability.
 5. Add related publications and blog posts using the searchable references. Editors can also select publications from a blog entry. The website renders reciprocal links for visible records.
-6. Save as a draft. Build the preview from an up-to-date branch checkout to review the table and record page. Verify the sources and figures, set **Verification** to verified, and set **Editorial status** to published when approved. Keep **Demonstration content** enabled for records intended only for the preview.
+6. Save as a draft while reviewing. Build the preview from an up-to-date branch checkout to review the table and record page. When approved, set **Editorial verification** to **Verified against original sources**, turn off **Demonstration record (preview only)**, set **Editorial status** to **Published**, and save on **main**. The public page appears after the GitHub Pages build finishes.
 
 The build checks DOI and PMID duplicates among the records it renders. The local preview checks drafts too, and the import tool checks both existing records and records in an import batch. If a publication already exists, add it to the relevant collections and issues using its existing record.
 
