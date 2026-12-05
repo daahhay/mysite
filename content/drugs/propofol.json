@@ -10,6 +10,16 @@
     "Anesthetics / Sedatives"
   ],
   "reviewed": "2026-11-12",
+  "calculator_regimens": [
+    {
+      "label": "Procedural sedation",
+      "dose_min": 0.5,
+      "dose_unit": "mg",
+      "per_kg": true,
+      "time": "dose",
+      "concentration_unit": "mg"
+    }
+  ],
   "overview": "<p></p>",
   "dosing_guidance": "<p></p>",
   "doses": [
