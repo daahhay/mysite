@@ -1,6 +1,6 @@
 # Clinical Evidence
 
-The review build adds a bilingual clinical reference library to the site's main navigation. Explore cardiology and critical care landmark trials, clinical guidelines, and the weekly literature digest from `/evidence/`. The matching Russian routes begin with `/evidence/ru/`.
+Clinical Evidence adds a bilingual clinical reference library to the medical section navigation. Explore cardiology and critical care landmark trials, clinical guidelines, and the weekly literature digest from `/evidence/`. The matching Russian routes begin with `/evidence/ru/`.
 
 ## Review the feature
 
