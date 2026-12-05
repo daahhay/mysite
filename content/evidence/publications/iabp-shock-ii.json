@@ -2,7 +2,12 @@
   "id": "iabp-shock-ii",
   "title": "Intraaortic Balloon Support for Myocardial Infarction with Cardiogenic Shock",
   "acronym": "IABP-SHOCK II",
-  "authors": ["Thiele H", "Zeymer U", "Neumann FJ", "et al."],
+  "authors": [
+    "Thiele H",
+    "Zeymer U",
+    "Neumann FJ",
+    "et al."
+  ],
   "journal": "New England Journal of Medicine",
   "date": "2012-10-04",
   "doi": "10.1056/NEJMoa1208410",
@@ -10,42 +15,69 @@
   "url": "https://doi.org/10.1056/NEJMoa1208410",
   "type": "trial",
   "design": "Open-label randomized trial",
+  "overview": "Compared routine intraaortic balloon counterpulsation with usual care without the device in 600 patients with infarct-related cardiogenic shock planned for early revascularization.",
+  "findings": [
+    {
+      "text": "30-day mortality was 39.7% with counterpulsation and 41.3% without it (RR 0.96, 95% CI 0.79–1.17).",
+      "highlight": "RR 0.96"
+    },
+    {
+      "text": "There was no statistically significant difference in the primary endpoint."
+    }
+  ],
+  "relevance": "Provided evidence against routine balloon pump use for survival benefit in this setting. Patients with mechanical complications were excluded.",
   "sample_size": 600,
   "population": "Patients with acute myocardial infarction complicated by cardiogenic shock and a plan for early revascularization.",
   "intervention": "Intraaortic balloon counterpulsation.",
   "comparator": "No intraaortic balloon counterpulsation.",
   "follow_up": "30 days for the primary endpoint",
   "primary_endpoint": "All-cause mortality at 30 days.",
-  "overview": "Compared routine intraaortic balloon counterpulsation with usual care without the device in 600 patients with infarct-related cardiogenic shock planned for early revascularization.",
-  "findings": [
-    {"text": "30-day mortality was 39.7% with counterpulsation and 41.3% without it (RR 0.96, 95% CI 0.79–1.17).", "highlight": "RR 0.96"},
-    {"text": "There was no statistically significant difference in the primary endpoint."}
+  "specialties": [
+    "cardiology",
+    "critical-care"
   ],
-  "relevance": "Provided evidence against routine balloon pump use for survival benefit in this setting. Patients with mechanical complications were excluded.",
-  "specialties": ["cardiology", "critical-care"],
-  "topics": ["cardiogenic-shock"],
-  "collections": ["cardiology", "critical-care"],
-  "keywords": ["myocardial infarction", "cardiogenic shock", "balloon pump", "revascularization"],
-  "related_publications": [],
-  "related_posts": [],
-  "status": "draft",
-  "verification": "verified",
-  "added": "2026-12-05",
-  "reviewed": "2026-12-05",
-  "demo": true,
+  "topics": [
+    "cardiogenic-shock"
+  ],
+  "collections": [
+    "cardiology",
+    "critical-care"
+  ],
+  "keywords": [
+    "myocardial infarction",
+    "cardiogenic shock",
+    "balloon pump",
+    "revascularization"
+  ],
+  "guideline": {
+    "reviewed": "2026-12-05"
+  },
   "ru": {
     "translation_status": "published",
     "design": "Открытое рандомизированное исследование",
+    "overview": "Сравнение рутинной внутриаортальной баллонной контрпульсации и лечения без неё у 600 пациентов с кардиогенным шоком при инфаркте миокарда, которым планировали раннюю реваскуляризацию.",
+    "findings": [
+      {
+        "text": "30-дневная летальность составила 39,7% в группе контрпульсации и 41,3% в контрольной группе (относительный риск 0,96, 95% ДИ 0,79–1,17).",
+        "highlight": "39,7%"
+      },
+      {
+        "text": "Статистически значимого различия по первичной конечной точке не выявлено."
+      }
+    ],
+    "relevance": "Результаты не поддерживают рутинное применение баллонной контрпульсации для улучшения выживаемости в исследованной популяции. Пациенты с механическими осложнениями не включались.",
     "population": "Пациенты с инфарктом миокарда, осложнённым кардиогенным шоком, которым планировали раннюю реваскуляризацию.",
     "intervention": "Внутриаортальная баллонная контрпульсация.",
     "comparator": "Терапия без внутриаортальной баллонной контрпульсации.",
     "follow_up": "30 дней для оценки первичной конечной точки",
-    "primary_endpoint": "Смерть от любой причины за 30 дней.",
-    "overview": "Сравнение рутинной внутриаортальной баллонной контрпульсации и лечения без неё у 600 пациентов с кардиогенным шоком при инфаркте миокарда, которым планировали раннюю реваскуляризацию.",
-    "findings": [
-      {"text": "30-дневная летальность составила 39,7% в группе контрпульсации и 41,3% в контрольной группе (относительный риск 0,96, 95% ДИ 0,79–1,17).", "highlight": "39,7%"},
-      {"text": "Статистически значимого различия по первичной конечной точке не выявлено."}
-    ],
-    "relevance": "Результаты не поддерживают рутинное применение баллонной контрпульсации для улучшения выживаемости в исследованной популяции. Пациенты с механическими осложнениями не включались."
-  }
+    "primary_endpoint": "Смерть от любой причины за 30 дней."
+  },
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": true,
+  "related_publications": [],
+  "related_posts": []
 }
