@@ -2,7 +2,12 @@
   "id": "paradigm-hf",
   "title": "Angiotensin–Neprilysin Inhibition versus Enalapril in Heart Failure",
   "acronym": "PARADIGM-HF",
-  "authors": ["McMurray JJV", "Packer M", "Desai AS", "et al."],
+  "authors": [
+    "McMurray JJV",
+    "Packer M",
+    "Desai AS",
+    "et al."
+  ],
   "journal": "New England Journal of Medicine",
   "date": "2014-09-11",
   "doi": "10.1056/NEJMoa1409077",
@@ -10,46 +15,80 @@
   "url": "https://doi.org/10.1056/NEJMoa1409077",
   "type": "trial",
   "design": "Double-blind randomized trial",
+  "overview": "Compared sacubitril/valsartan with enalapril in 8,442 adults with symptomatic heart failure and reduced ejection fraction.",
+  "findings": [
+    {
+      "text": "Cardiovascular death or heart failure hospitalization occurred in 21.8% with sacubitril/valsartan and 26.5% with enalapril (HR 0.80, 95% CI 0.73–0.87).",
+      "highlight": "21.8%"
+    },
+    {
+      "text": "All-cause death occurred in 17.0% and 19.8%, respectively (HR 0.84, 95% CI 0.76–0.93).",
+      "highlight": "HR 0.84"
+    },
+    {
+      "text": "Hypotension was more frequent with sacubitril/valsartan."
+    }
+  ],
+  "relevance": "Established an outcome advantage for angiotensin receptor–neprilysin inhibition over an ACE inhibitor in trial-eligible patients with symptomatic HFrEF.",
   "sample_size": 8442,
   "population": "Adults with symptomatic heart failure and reduced ejection fraction.",
   "intervention": "Sacubitril/valsartan (LCZ696) with background therapy.",
   "comparator": "Enalapril with background therapy.",
   "follow_up": "Median 27 months",
   "primary_endpoint": "Cardiovascular death or hospitalization for heart failure.",
-  "overview": "Compared sacubitril/valsartan with enalapril in 8,442 adults with symptomatic heart failure and reduced ejection fraction.",
-  "findings": [
-    {"text": "Cardiovascular death or heart failure hospitalization occurred in 21.8% with sacubitril/valsartan and 26.5% with enalapril (HR 0.80, 95% CI 0.73–0.87).", "highlight": "21.8%"},
-    {"text": "All-cause death occurred in 17.0% and 19.8%, respectively (HR 0.84, 95% CI 0.76–0.93).", "highlight": "HR 0.84"},
-    {"text": "Hypotension was more frequent with sacubitril/valsartan."}
-  ],
-  "relevance": "Established an outcome advantage for angiotensin receptor–neprilysin inhibition over an ACE inhibitor in trial-eligible patients with symptomatic HFrEF.",
   "details": "Participants had to tolerate both active treatments during sequential run-in phases. The trial stopped early at a prespecified efficacy boundary.",
-  "specialties": ["cardiology"],
-  "topics": ["heart-failure"],
-  "collections": ["cardiology"],
-  "keywords": ["HFrEF", "ARNI", "sacubitril", "valsartan", "enalapril"],
-  "related_publications": ["dapa-hf"],
-  "related_posts": [],
-  "status": "draft",
-  "verification": "verified",
-  "added": "2026-12-05",
-  "reviewed": "2026-12-05",
-  "demo": true,
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "cardiology"
+  ],
+  "keywords": [
+    "HFrEF",
+    "ARNI",
+    "sacubitril",
+    "valsartan",
+    "enalapril"
+  ],
+  "related_publications": [
+    "dapa-hf"
+  ],
+  "guideline": {
+    "reviewed": "2026-12-05"
+  },
   "ru": {
     "translation_status": "published",
     "design": "Двойное слепое рандомизированное исследование",
+    "overview": "Сравнение сакубитрила/валсартана и эналаприла у 8 442 взрослых с симптомной сердечной недостаточностью и сниженной фракцией выброса.",
+    "findings": [
+      {
+        "text": "Сердечно-сосудистая смерть или госпитализация по поводу сердечной недостаточности: 21,8% на сакубитриле/валсартане и 26,5% на эналаприле (HR 0,80, 95% ДИ 0,73–0,87).",
+        "highlight": "21,8%"
+      },
+      {
+        "text": "Смерть от любой причины: 17,0% и 19,8% соответственно (HR 0,84, 95% ДИ 0,76–0,93).",
+        "highlight": "HR 0,84"
+      },
+      {
+        "text": "На сакубитриле/валсартане чаще отмечалась артериальная гипотензия."
+      }
+    ],
+    "relevance": "Исследование показало преимущество ингибитора ангиотензиновых рецепторов и неприлизина перед ингибитором АПФ у пациентов с симптомной СНнФВ, соответствующих критериям включения.",
     "population": "Взрослые с симптомной сердечной недостаточностью и сниженной фракцией выброса.",
     "intervention": "Сакубитрил/валсартан (LCZ696) в дополнение к базисной терапии.",
     "comparator": "Эналаприл в дополнение к базисной терапии.",
     "follow_up": "Медиана 27 месяцев",
     "primary_endpoint": "Сердечно-сосудистая смерть или госпитализация по поводу сердечной недостаточности.",
-    "overview": "Сравнение сакубитрила/валсартана и эналаприла у 8 442 взрослых с симптомной сердечной недостаточностью и сниженной фракцией выброса.",
-    "findings": [
-      {"text": "Сердечно-сосудистая смерть или госпитализация по поводу сердечной недостаточности: 21,8% на сакубитриле/валсартане и 26,5% на эналаприле (HR 0,80, 95% ДИ 0,73–0,87).", "highlight": "21,8%"},
-      {"text": "Смерть от любой причины: 17,0% и 19,8% соответственно (HR 0,84, 95% ДИ 0,76–0,93).", "highlight": "HR 0,84"},
-      {"text": "На сакубитриле/валсартане чаще отмечалась артериальная гипотензия."}
-    ],
-    "relevance": "Исследование показало преимущество ингибитора ангиотензиновых рецепторов и неприлизина перед ингибитором АПФ у пациентов с симптомной СНнФВ, соответствующих критериям включения.",
     "details": "Перед рандомизацией требовалась переносимость обоих препаратов. Исследование завершили досрочно при достижении заранее определённого критерия эффективности."
-  }
+  },
+  "status": "published",
+  "demo": false,
+  "verification": "verified",
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "related_posts": []
 }
