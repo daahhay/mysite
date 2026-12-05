@@ -1,0 +1,69 @@
+{
+  "id": "tip-ex",
+  "title": "Spontaneous-Breathing Trials with Pressure-Support Ventilation or a T-Piece",
+  "acronym": "TIP-EX",
+  "authors": [
+    "Thille AW",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2022-11-17",
+  "doi": "10.1056/nejmoa2209041",
+  "pmid": "36286317",
+  "url": "https://doi.org/10.1056/nejmoa2209041",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "overview": "The trial compared pressure support and T-piece spontaneous breathing trials in 969 analyzed patients at high risk of extubation failure because of age or chronic heart or lung disease.",
+  "findings": [
+    {
+      "text": "At day 28 the median was 27 ventilator-free days in each group (difference 0 days, 95% CI −0.5 to 1).",
+      "highlight": "27 ventilator-free days in each group"
+    },
+    {
+      "text": "Extubation within 24 hours occurred in 77.7% versus 72.2%. Seven-day reintubation was 14.9% versus 13.6%, with an imprecise between-group difference."
+    }
+  ],
+  "relevance": "Pressure support led to earlier extubation for some patients, a secondary finding. The two strategies did not differ significantly for the primary measure of ventilator-free days.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ventilator-liberation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "spontaneous breathing trial",
+    "SBT",
+    "pressure support",
+    "T-piece",
+    "extubation"
+  ],
+  "related_publications": [
+    "subira-sbt",
+    "abc-sat-sbt"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В анализ вошли 969 пациентов с высоким риском неудачной экстубации из-за возраста или хронического заболевания сердца либо лёгких. Сравнили пробы самостоятельного дыхания с поддержкой давлением и через Т-образный коннектор.",
+    "findings": [
+      {
+        "text": "К 28-м суткам медиана составила 27 дней без ИВЛ в обеих группах (разница 0 дней, 95% ДИ от −0,5 до 1).",
+        "highlight": "27 дней без ИВЛ в обеих группах"
+      },
+      {
+        "text": "В первые 24 часа экстубировали 77,7% и 72,2% пациентов. Реинтубация в течение семи дней потребовалась у 14,9% и 13,6%, разница оценена с низкой точностью."
+      }
+    ],
+    "relevance": "В группе поддержки давлением часть пациентов экстубировали раньше, это вторичный результат. Статистически значимого различия по первичной конечной точке не выявлено."
+  },
+  "sample_size": 969
+}

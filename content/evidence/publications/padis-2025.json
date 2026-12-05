@@ -1,0 +1,94 @@
+{
+  "id": "padis-2025",
+  "title": "A Focused Update to the Clinical Practice Guidelines for the Prevention and Management of Pain, Anxiety, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU",
+  "acronym": "PADIS focused update",
+  "authors": [
+    "Lewis K",
+    "et al."
+  ],
+  "journal": "Critical Care Medicine",
+  "date": "2025-03-01",
+  "doi": "10.1097/ccm.0000000000006574",
+  "pmid": "39982143",
+  "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/focused-update-padis-guideline",
+  "type": "guideline",
+  "design": "Clinical practice guideline",
+  "overview": "The Society of Critical Care Medicine used GRADE to reassess selected questions on anxiety, sedation, delirium, mobility, and sleep in adult ICU patients.",
+  "findings": [
+    {
+      "text": "For ventilated adults, the panel favors dexmedetomidine over propofol when maintaining light sedation or reducing delirium is a top priority.",
+      "strength": "Conditional recommendation, moderate certainty"
+    },
+    {
+      "text": "The panel could not recommend for or against antipsychotics over usual care for treatment of ICU delirium.",
+      "strength": "Low certainty"
+    },
+    {
+      "text": "The panel suggests enhanced mobilization or rehabilitation over the unit’s usual mobilization care.",
+      "strength": "Conditional recommendation, moderate certainty"
+    }
+  ],
+  "relevance": "Apply the sedative preference within the stated goals and clinical context. The update covers selected questions and should be used with the broader PADIS guideline.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "sedation-analgesia",
+    "icu-delirium",
+    "icu-complications"
+  ],
+  "collections": [
+    "critical-care",
+    "guidelines"
+  ],
+  "keywords": [
+    "SCCM",
+    "PADIS",
+    "dexmedetomidine",
+    "propofol",
+    "antipsychotics",
+    "mobilization"
+  ],
+  "related_publications": [
+    "padis-2018",
+    "mends2",
+    "mind-usa",
+    "aid-icu"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Клинические рекомендации",
+    "overview": "Общество медицины критических состояний пересмотрело по методологии GRADE отдельные вопросы ведения тревоги, седации, делирия, ограниченной подвижности и нарушений сна у взрослых в ОРИТ.",
+    "findings": [
+      {
+        "text": "При ИВЛ эксперты предпочитают дексмедетомидин пропофолу, если главные цели — лёгкая седация или снижение частоты делирия.",
+        "strength": "Условная рекомендация, умеренная достоверность доказательств"
+      },
+      {
+        "text": "Эксперты не дали рекомендации за или против антипсихотиков по сравнению с обычной терапией делирия в ОРИТ.",
+        "strength": "Низкая достоверность доказательств"
+      },
+      {
+        "text": "Эксперты предлагают расширенную мобилизацию или реабилитацию по сравнению с обычным подходом отделения.",
+        "strength": "Условная рекомендация, умеренная достоверность доказательств"
+      }
+    ],
+    "relevance": "Предпочтение седативного препарата применимо с учётом указанных целей и клинической ситуации. Обновление посвящено отдельным вопросам и дополняет общие рекомендации PADIS."
+  },
+  "guideline": {
+    "organizations": [
+      "SCCM"
+    ],
+    "document_type": "Focused guideline update",
+    "document_type_ru": "Тематическое обновление рекомендаций",
+    "version": "2025",
+    "status": "unverified",
+    "reviewed": "2026-12-05"
+  }
+}

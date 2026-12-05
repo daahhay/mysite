@@ -1,0 +1,64 @@
+{
+  "id": "oscillate",
+  "title": "High-frequency oscillation in early acute respiratory distress syndrome",
+  "acronym": "OSCILLATE",
+  "authors": [
+    "Ferguson ND",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2013-02-28",
+  "doi": "10.1056/nejmoa1215554",
+  "pmid": "23339639",
+  "url": "https://doi.org/10.1056/nejmoa1215554",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 548,
+  "overview": "At 39 ICUs, 548 adults with new moderate-to-severe ARDS were assigned to early high-frequency oscillatory ventilation (HFOV) or low-tidal-volume, high-PEEP ventilation.",
+  "findings": [
+    {
+      "text": "In-hospital mortality was 47% with HFOV and 35% with conventional ventilation (RR 1.33, 95% CI 1.09–1.64).",
+      "highlight": "RR 1.33"
+    },
+    {
+      "text": "The monitoring committee recommended stopping enrollment early."
+    }
+  ],
+  "relevance": "The findings argue against the early, routine HFOV strategy tested in adults with moderate-to-severe ARDS.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ARDS",
+    "HFOV",
+    "high-frequency oscillatory ventilation",
+    "conventional ventilation"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В 39 отделениях интенсивной терапии 548 взрослых с недавним ОРДС средней и тяжёлой степени распределили на раннюю высокочастотную осцилляторную вентиляцию (ВЧОВ) или ИВЛ с низким дыхательным объёмом и высоким ПДКВ.",
+    "findings": [
+      {
+        "text": "Внутрибольничная летальность составила 47% при ВЧОВ и 35% при обычной ИВЛ (ОР 1,33, 95% ДИ 1,09–1,64).",
+        "highlight": "ОР 1,33"
+      },
+      {
+        "text": "Набор пациентов завершили досрочно по рекомендации комитета мониторинга данных."
+      }
+    ],
+    "relevance": "Полученные данные не поддерживают изученную стратегию ранней плановой ВЧОВ у взрослых с ОРДС средней и тяжёлой степени."
+  }
+}

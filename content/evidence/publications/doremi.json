@@ -1,0 +1,57 @@
+{
+  "id": "doremi",
+  "title": "Milrinone as Compared with Dobutamine in the Treatment of Cardiogenic Shock",
+  "acronym": "DOREMI",
+  "authors": [
+    "Mathew R",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2021-08-05",
+  "doi": "10.1056/NEJMoa2026845",
+  "pmid": "34347952",
+  "url": "https://doi.org/10.1056/NEJMoa2026845",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "sample_size": 192,
+  "overview": "Double-blind comparison of milrinone and dobutamine in patients with cardiogenic shock. The composite combined death, major cardiovascular events and renal replacement therapy.",
+  "findings": [
+    {
+      "text": "The in-hospital primary composite occurred in 49% with milrinone and 54% with dobutamine (RR 0.90, 95% CI 0.69–1.19).",
+      "highlight": "RR 0.90"
+    }
+  ],
+  "relevance": "The trial did not detect a difference. Its confidence interval remains compatible with clinically important effects in either direction.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "cardiogenic-shock"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "milrinone",
+    "dobutamine",
+    "inotrope"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "У пациентов с кардиогенным шоком двойным слепым методом сравнили милринон и добутамин. Комбинированная конечная точка включала смерть, значимые сердечно-сосудистые события и заместительную почечную терапию.",
+    "findings": [
+      {
+        "text": "Первичная комбинированная точка в стационаре отмечена у 49% пациентов на милриноне и у 54% на добутамине (ОР 0,90; 95% ДИ 0,69–1,19).",
+        "highlight": "ОР 0,90"
+      }
+    ],
+    "relevance": "Статистически значимой разницы не выявлено. Доверительный интервал допускает клинически значимый эффект в обоих направлениях."
+  }
+}

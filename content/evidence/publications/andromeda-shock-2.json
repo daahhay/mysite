@@ -1,0 +1,67 @@
+{
+  "id": "andromeda-shock-2",
+  "title": "Personalized Hemodynamic Resuscitation Targeting Capillary Refill Time in Early Septic Shock: The ANDROMEDA-SHOCK-2 Randomized Clinical Trial",
+  "acronym": "ANDROMEDA-SHOCK-2",
+  "authors": [
+    "ANDROMEDA-SHOCK-2 Investigators"
+  ],
+  "journal": "JAMA",
+  "date": "2025-12-09",
+  "doi": "10.1001/jama.2025.20402",
+  "pmid": "41159835",
+  "url": "https://doi.org/10.1001/jama.2025.20402",
+  "type": "trial",
+  "sample_size": 1501,
+  "design": "Open-label randomized trial",
+  "overview": "Randomized 1,501 adults with early septic shock to a personalized protocol targeting capillary refill time or usual care across 86 ICUs. The primary analysis included 1,467 patients.",
+  "findings": [
+    {
+      "text": "At 28 days, the hierarchical outcome of death, duration of organ support and hospital stay favored the protocol (win ratio 1.16, 95% CI 1.02–1.33).",
+      "highlight": "win ratio 1.16"
+    },
+    {
+      "text": "28-day mortality was 26.5% versus 26.6% (HR 0.99, 95% CI 0.81–1.21)."
+    }
+  ],
+  "relevance": "The composite result was driven chiefly by shorter organ support. It did not establish a survival benefit.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "hemodynamic-monitoring",
+    "fluid-therapy"
+  ],
+  "keywords": [
+    "capillary refill time",
+    "personalized resuscitation",
+    "organ support"
+  ],
+  "related_publications": [
+    "sepsispam"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Открытое рандомизированное исследование",
+    "overview": "В 86 ОРИТ 1 501 взрослого с ранним септическим шоком рандомизировали на индивидуальный протокол с целью нормализации времени капиллярного наполнения или обычную помощь. В основной анализ вошли 1 467 пациентов.",
+    "findings": [
+      {
+        "text": "Иерархический исход, включавший смерть, длительность органной поддержки и госпитализации к 28-му дню, был лучше в группе протокола (отношение выигрышей 1,16, 95% ДИ 1,02–1,33).",
+        "highlight": "отношение выигрышей 1,16"
+      },
+      {
+        "text": "28-дневная летальность составила 26,5% против 26,6% (ОР 0,99, 95% ДИ 0,81–1,21)."
+      }
+    ],
+    "relevance": "Различие комбинированного исхода в основном объяснялось более короткой органной поддержкой. Преимущество по выживаемости не установлено."
+  }
+}

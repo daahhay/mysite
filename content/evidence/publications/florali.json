@@ -1,0 +1,66 @@
+{
+  "id": "florali",
+  "title": "High-flow oxygen through nasal cannula in acute hypoxemic respiratory failure",
+  "acronym": "FLORALI",
+  "authors": [
+    "Frat JP",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2015-06-04",
+  "doi": "10.1056/nejmoa1503326",
+  "pmid": "25981908",
+  "url": "https://doi.org/10.1056/nejmoa1503326",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 310,
+  "overview": "FLORALI compared high-flow nasal oxygen, standard mask oxygen, and noninvasive ventilation in 310 adults with acute hypoxemic respiratory failure without hypercapnia.",
+  "findings": [
+    {
+      "text": "Intubation by day 28 occurred in 38%, 47%, and 50%, respectively (overall P = .18).",
+      "highlight": "overall P = .18"
+    },
+    {
+      "text": "High-flow oxygen favored 90-day survival in a secondary analysis."
+    }
+  ],
+  "relevance": "The primary intubation outcome did not differ significantly. The later SOHO trial did not confirm a day-28 mortality advantage for high flow over standard oxygen.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "oxygen-respiratory-support"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "HFNC",
+    "high-flow nasal oxygen",
+    "noninvasive ventilation",
+    "hypoxemia"
+  ],
+  "related_publications": [
+    "soho"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В исследовании FLORALI у 310 взрослых с острой гипоксемической дыхательной недостаточностью без гиперкапнии сравнили высокопоточную назальную оксигенотерапию, стандартную подачу кислорода через маску и неинвазивную вентиляцию.",
+    "findings": [
+      {
+        "text": "К 28-м суткам потребность в интубации составила 38%, 47% и 50% соответственно (общее p = 0,18).",
+        "highlight": "общее p = 0,18"
+      },
+      {
+        "text": "В анализе вторичного исхода 90-дневная выживаемость оказалась выше при высокопоточной терапии."
+      }
+    ],
+    "relevance": "Статистически значимого различия по первичному исходу не выявлено. В более позднем исследовании SOHO преимущество высокопоточной терапии над стандартной подачей кислорода по 28-дневной летальности не подтвердилось."
+  }
+}

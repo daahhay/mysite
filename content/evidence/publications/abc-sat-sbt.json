@@ -1,0 +1,71 @@
+{
+  "id": "abc-sat-sbt",
+  "title": "Efficacy and safety of a paired sedation and ventilator weaning protocol for mechanically ventilated patients in intensive care (Awakening and Breathing Controlled trial): a randomised controlled trial",
+  "acronym": "ABC",
+  "authors": [
+    "Girard TD",
+    "et al."
+  ],
+  "journal": "The Lancet",
+  "date": "2008-01-12",
+  "doi": "10.1016/s0140-6736(08)60105-1",
+  "pmid": "18191684",
+  "url": "https://doi.org/10.1016/s0140-6736(08)60105-1",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "overview": "In 336 ventilated adults, the intervention paired a daily spontaneous awakening trial with a spontaneous breathing trial. Controls had usual sedation alongside a daily breathing trial.",
+  "findings": [
+    {
+      "text": "Mean days breathing without assistance at day 28 were 14.7 versus 11.6 (difference 3.1 days, 95% CI 0.7 to 5.6).",
+      "highlight": "14.7 versus 11.6"
+    },
+    {
+      "text": "One-year mortality was 44% versus 58%, a secondary outcome. Self-extubation was more frequent in the paired-protocol group, while reintubation was similar."
+    }
+  ],
+  "relevance": "The trial supports coordinating sedation interruption and assessment of readiness to breathe independently within a protocol that includes safety screening.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ventilator-liberation",
+    "sedation-analgesia"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "spontaneous awakening trial",
+    "SAT",
+    "SBT",
+    "ventilator-free days"
+  ],
+  "related_publications": [
+    "subira-sbt",
+    "tip-ex",
+    "abcde-bundle",
+    "abcdef-bundle"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 336 взрослых на ИВЛ сравнили ежедневные пробы пробуждения с последующими пробами самостоятельного дыхания и стандартную седацию с ежедневными дыхательными пробами.",
+    "findings": [
+      {
+        "text": "К 28-м суткам среднее число дней без респираторной поддержки составило 14,7 против 11,6 (разница 3,1 дня, 95% ДИ от 0,7 до 5,6).",
+        "highlight": "14,7 против 11,6"
+      },
+      {
+        "text": "Годичная летальность составила 44% против 58%, это вторичная конечная точка. Самоэкстубация была чаще при сочетанном протоколе, частота реинтубации была сходной."
+      }
+    ],
+    "relevance": "Данные поддерживают согласованное проведение проб пробуждения и самостоятельного дыхания в рамках протокола с оценкой безопасности."
+  },
+  "sample_size": 336
+}

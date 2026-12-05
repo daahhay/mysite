@@ -1,0 +1,67 @@
+{
+  "id": "tracman",
+  "title": "Effect of early vs late tracheostomy placement on survival in patients receiving mechanical ventilation: the TracMan randomized trial",
+  "acronym": "TracMan",
+  "authors": [
+    "Young D",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2013-05-22",
+  "doi": "10.1001/jama.2013.5154",
+  "pmid": "23695482",
+  "url": "https://doi.org/10.1001/jama.2013.5154",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "overview": "Investigators randomized 909 ICU adults expected to require extended mechanical ventilation to tracheostomy within four days or after day 10 if still needed.",
+  "findings": [
+    {
+      "text": "Thirty-day mortality was 30.8% with early placement and 31.5% with the later strategy (absolute risk reduction 0.7 percentage points, 95% CI −5.4 to 6.7).",
+      "highlight": "30.8% with early placement and 31.5% with the later strategy"
+    },
+    {
+      "text": "Tracheostomy was ultimately performed in 91.9% of the early group and 44.9% of the later group."
+    }
+  ],
+  "relevance": "Routine early placement did not demonstrate a survival benefit. Many patients assigned to the later strategy recovered or died without receiving a tracheostomy.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ventilator-liberation",
+    "airway-management"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "tracheostomy",
+    "mechanical ventilation",
+    "timing"
+  ],
+  "related_publications": [
+    "cochrane-tracheostomy-2015"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 909 взрослых в ОРИТ с ожидаемой длительной ИВЛ сравнили трахеостомию в течение четырёх суток и вмешательство после 10-х суток при сохранении показаний.",
+    "findings": [
+      {
+        "text": "30-дневная летальность составила 30,8% при раннем вмешательстве и 31,5% при поздней стратегии (абсолютное снижение риска 0,7 процентного пункта, 95% ДИ от −5,4 до 6,7).",
+        "highlight": "30,8% при раннем вмешательстве и 31,5% при поздней стратегии"
+      },
+      {
+        "text": "Трахеостомию в итоге выполнили у 91,9% пациентов ранней группы и у 44,9% поздней группы."
+      }
+    ],
+    "relevance": "Рутинное раннее вмешательство не показало преимущества в выживаемости. Многим пациентам поздней группы трахеостомию не выполнили до выздоровления или смерти."
+  },
+  "sample_size": 909
+}

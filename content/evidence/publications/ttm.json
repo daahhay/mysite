@@ -1,0 +1,68 @@
+{
+  "id": "ttm",
+  "title": "Targeted temperature management at 33°C versus 36°C after cardiac arrest",
+  "acronym": "TTM",
+  "authors": [
+    "Nielsen N",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2013-12-05",
+  "doi": "10.1056/NEJMoa1310519",
+  "pmid": "24237006",
+  "url": "https://doi.org/10.1056/NEJMoa1310519",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 950,
+  "overview": "Compared controlled targets of 33°C and 36°C in unconscious adults after out-of-hospital cardiac arrest of presumed cardiac cause.",
+  "findings": [
+    {
+      "text": "Mortality was 50% at 33°C and 48% at 36°C (HR 1.06, 95% CI 0.89–1.28).",
+      "highlight": "HR 1.06"
+    },
+    {
+      "text": "At 180 days, death or poor neurologic function by CPC occurred in 54% vs 52%.",
+      "highlight": "54% vs 52%"
+    }
+  ],
+  "relevance": "The trial compared two active temperature-management protocols and found no significant advantage of the lower target.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "post-arrest-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "cardiac arrest",
+    "hypothermia",
+    "targeted temperature management"
+  ],
+  "related_publications": [
+    "ttm2",
+    "hyperion"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "У взрослых без сознания после внебольничной остановки кровообращения предположительно сердечной этиологии сравнили целевые температуры 33 и 36 °C.",
+    "findings": [
+      {
+        "text": "Летальность составила 50% при 33 °C и 48% при 36 °C (HR 1,06; 95% ДИ 0,89–1,28).",
+        "highlight": "1,06"
+      },
+      {
+        "text": "К 180-м суткам смерть или неблагоприятный неврологический исход по CPC отмечены в 54% и 52% случаев.",
+        "highlight": "54% и 52%"
+      }
+    ],
+    "relevance": "В исследовании сравнивали два протокола активного температурного контроля. Статистически значимого преимущества более низкой цели не выявлено."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "airway-management",
+  "title": "Airway management",
+  "title_ru": "Обеспечение проходимости дыхательных путей",
+  "tone": "teal",
+  "order": 48,
+  "collections": [
+    "critical-care"
+  ]
+}

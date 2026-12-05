@@ -1,0 +1,73 @@
+{
+  "id": "abcdef-bundle",
+  "title": "Caring for Critically Ill Patients with the ABCDEF Bundle: Results of the ICU Liberation Collaborative in Over 15,000 Adults",
+  "acronym": "ABCDEF bundle",
+  "authors": [
+    "Pun BT",
+    "et al."
+  ],
+  "journal": "Critical Care Medicine",
+  "date": "2019-01-01",
+  "doi": "10.1097/ccm.0000000000003482",
+  "pmid": "30339549",
+  "url": "https://doi.org/10.1097/ccm.0000000000003482",
+  "type": "observational",
+  "design": "Prospective multicenter cohort",
+  "overview": "The ICU Liberation Collaborative tracked eligible ABCDEF bundle elements and patient outcomes in a prospective cohort of 15,226 adults across 68 ICUs.",
+  "findings": [
+    {
+      "text": "Complete bundle delivery was associated with lower seven-day hospital mortality (adjusted HR 0.32, 95% CI 0.17 to 0.62) and lower odds of next-day delirium (adjusted OR 0.60, 95% CI 0.49 to 0.72).",
+      "highlight": "adjusted OR 0.60"
+    },
+    {
+      "text": "Complete delivery was also associated with less next-day mechanical ventilation (adjusted OR 0.28, 95% CI 0.22 to 0.36)."
+    }
+  ],
+  "relevance": "Bundle delivery correlated with better outcomes across diverse ICUs. The observational design leaves residual confounding and does not establish a causal treatment effect.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "icu-delirium",
+    "ventilator-liberation",
+    "icu-complications"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ABCDEF",
+    "ICU liberation",
+    "delirium",
+    "mobilization",
+    "family engagement"
+  ],
+  "related_publications": [
+    "abc-sat-sbt",
+    "abcde-bundle",
+    "padis-2018"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Проспективное многоцентровое когортное исследование",
+    "overview": "В проспективной когорте ICU Liberation Collaborative наблюдали 15 226 взрослых в 68 ОРИТ, оценивая выполнение применимых компонентов ABCDEF и исходы.",
+    "findings": [
+      {
+        "text": "Полное выполнение комплекса ассоциировалось с более низкой госпитальной летальностью в течение семи дней (скорректированный HR 0,32, 95% ДИ от 0,17 до 0,62) и более низкими шансами делирия на следующий день (скорректированное ОШ 0,60, 95% ДИ от 0,49 до 0,72).",
+        "highlight": "скорректированное ОШ 0,60"
+      },
+      {
+        "text": "Полное выполнение также ассоциировалось с меньшей частотой ИВЛ на следующий день (скорректированное ОШ 0,28, 95% ДИ от 0,22 до 0,36)."
+      }
+    ],
+    "relevance": "В разных ОРИТ выполнение комплекса коррелировало с более благоприятными исходами. Наблюдательный дизайн не исключает остаточное смешение и не устанавливает причинный эффект."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6298815/",
+  "sample_size": 15226
+}

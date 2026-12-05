@@ -1,0 +1,71 @@
+{
+  "id": "mends2",
+  "title": "Dexmedetomidine or Propofol for Sedation in Mechanically Ventilated Adults with Sepsis",
+  "acronym": "MENDS2",
+  "authors": [
+    "Hughes CG",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2021-04-15",
+  "doi": "10.1056/nejmoa2024922",
+  "pmid": "33528922",
+  "url": "https://doi.org/10.1056/nejmoa2024922",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "overview": "Ventilated adults with sepsis received dexmedetomidine or propofol, titrated to clinician-set sedation targets. The investigators randomized 432 participants and analyzed 422.",
+  "findings": [
+    {
+      "text": "During the 14-day intervention, adjusted median days alive without delirium or coma were 10.7 with dexmedetomidine and 10.8 with propofol (OR 0.96, 95% CI 0.74 to 1.26).",
+      "highlight": "10.7 with dexmedetomidine and 10.8 with propofol"
+    },
+    {
+      "text": "Ninety-day mortality was 38% versus 39% (HR 1.06, 95% CI 0.74 to 1.52)."
+    }
+  ],
+  "relevance": "Neither drug showed a clear advantage on the primary neurologic outcome in these ventilated patients with sepsis managed with light sedation.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "sedation-analgesia",
+    "icu-delirium"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "dexmedetomidine",
+    "propofol",
+    "sepsis",
+    "light sedation",
+    "delirium"
+  ],
+  "related_publications": [
+    "prodex",
+    "padis-2025"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "Взрослые с сепсисом на ИВЛ получали дексмедетомидин или пропофол, титрованные до выбранной врачами глубины седации. Рандомизировали 432 пациента, в анализ включили 422.",
+    "findings": [
+      {
+        "text": "За 14 дней скорректированная медиана дней жизни без делирия или комы составила 10,7 на дексмедетомидине и 10,8 на пропофоле (ОШ 0,96, 95% ДИ от 0,74 до 1,26).",
+        "highlight": "10,7 на дексмедетомидине и 10,8 на пропофоле"
+      },
+      {
+        "text": "90-дневная летальность составила 38% и 39% соответственно (HR 1,06, 95% ДИ от 0,74 до 1,52)."
+      }
+    ],
+    "relevance": "При лёгкой седации у пациентов с сепсисом на ИВЛ явного преимущества одного из препаратов по первичной неврологической конечной точке не установлено."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8162695/",
+  "sample_size": 432
+}

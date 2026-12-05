@@ -1,0 +1,63 @@
+{
+  "id": "nice-sugar",
+  "title": "Intensive versus conventional glucose control in critically ill patients",
+  "acronym": "NICE-SUGAR",
+  "authors": [
+    "NICE-SUGAR Study Investigators"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2009-03-26",
+  "doi": "10.1056/nejmoa0810625",
+  "pmid": "19318384",
+  "url": "https://doi.org/10.1056/nejmoa0810625",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 6104,
+  "overview": "An international ICU trial assigned 6,104 adults with an expected ICU stay of at least three days to intensive glucose control (81–108 mg/dL) or a conventional target of 180 mg/dL or less.",
+  "findings": [
+    {
+      "text": "90-day mortality was 27.5% with intensive control and 24.9% with conventional control (OR 1.14, 95% CI 1.02–1.28).",
+      "highlight": "OR 1.14"
+    },
+    {
+      "text": "Severe hypoglycemia occurred in 6.8% versus 0.5%, respectively."
+    }
+  ],
+  "relevance": "These results argue against targeting near-normal glucose with the tested intensive protocol in a general adult ICU population.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "nutrition-metabolism"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "glucose control",
+    "hypoglycemia",
+    "hyperglycemia",
+    "insulin"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В международном исследовании 6104 взрослых с ожидаемым пребыванием в ОИТ не менее трёх дней рандомизировали на интенсивный контроль гликемии (81–108 мг/дл) или обычную стратегию с целью не выше 180 мг/дл.",
+    "findings": [
+      {
+        "text": "90-дневная летальность составила 27,5% при интенсивном и 24,9% при обычном контроле (ОШ 1,14, 95% ДИ 1,02–1,28).",
+        "highlight": "ОШ 1,14"
+      },
+      {
+        "text": "Тяжёлая гипогликемия возникла у 6,8% и 0,5% пациентов соответственно."
+      }
+    ],
+    "relevance": "Результаты не поддерживают применение изученного интенсивного протокола с целью нормогликемии в общей популяции взрослых пациентов ОИТ."
+  }
+}

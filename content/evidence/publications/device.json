@@ -1,0 +1,69 @@
+{
+  "id": "device",
+  "title": "Video versus Direct Laryngoscopy for Tracheal Intubation of Critically Ill Adults",
+  "acronym": "DEVICE",
+  "authors": [
+    "Prekker ME",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2023-08-03",
+  "doi": "10.1056/nejmoa2301601",
+  "pmid": "37326325",
+  "url": "https://doi.org/10.1056/nejmoa2301601",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "overview": "Investigators compared video and direct laryngoscopy for tracheal intubation among critically ill adults in emergency departments and ICUs. The final analysis included 1,417 patients.",
+  "findings": [
+    {
+      "text": "Intubation succeeded on the first attempt in 85.1% with a video laryngoscope and 70.8% with a direct laryngoscope (absolute difference 14.3 percentage points, 95% CI 9.9 to 18.7).",
+      "highlight": "85.1% with a video laryngoscope and 70.8% with a direct laryngoscope"
+    },
+    {
+      "text": "Severe complications occurred in 21.4% versus 20.9% (difference 0.5 percentage points, 95% CI −3.9 to 4.9)."
+    }
+  ],
+  "relevance": "Video laryngoscopy improved first-attempt success in this setting, where most operators were residents or critical care fellows. The trial did not demonstrate fewer severe complications.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "airway-management"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "laryngoscopy",
+    "first-pass success",
+    "intubation",
+    "video laryngoscopy"
+  ],
+  "related_publications": [
+    "preoxi",
+    "rsi-ketamine-etomidate"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У взрослых пациентов в критическом состоянии в отделениях неотложной помощи и ОРИТ сравнили видео- и прямую ларингоскопию для интубации трахеи. В итоговый анализ вошли 1 417 пациентов.",
+    "findings": [
+      {
+        "text": "Успех с первой попытки наблюдали у 85,1% пациентов при видеоларингоскопии и у 70,8% при прямой ларингоскопии (разница 14,3 процентного пункта, 95% ДИ от 9,9 до 18,7).",
+        "highlight": "85,1% пациентов при видеоларингоскопии и у 70,8% при прямой ларингоскопии"
+      },
+      {
+        "text": "Тяжёлые осложнения возникли у 21,4% и 20,9% пациентов соответственно (разница 0,5 процентного пункта, 95% ДИ от −3,9 до 4,9)."
+      }
+    ],
+    "relevance": "Видеоларингоскопия повысила частоту успеха с первой попытки в условиях исследования, где большинство процедур выполняли ординаторы или стажёры интенсивной терапии. Снижение частоты тяжёлых осложнений не установлено."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11075576/",
+  "sample_size": 1417
+}

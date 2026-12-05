@@ -1,0 +1,64 @@
+{
+  "id": "eden",
+  "title": "Initial trophic vs full enteral feeding in patients with acute lung injury: the EDEN randomized trial",
+  "acronym": "EDEN",
+  "authors": [
+    "NHLBI ARDS Clinical Trials Network"
+  ],
+  "journal": "JAMA",
+  "date": "2012-02-22",
+  "doi": "10.1001/jama.2012.137",
+  "pmid": "22307571",
+  "url": "https://doi.org/10.1001/jama.2012.137",
+  "type": "trial",
+  "design": "Multicenter open-label randomized trial",
+  "sample_size": 1000,
+  "overview": "In 1,000 adults ventilated for acute lung injury, EDEN compared initial trophic enteral feeding with full enteral feeding over the first six days.",
+  "findings": [
+    {
+      "text": "Mean ventilator-free days through day 28 were 14.9 with trophic feeding and 15.0 with full feeding (difference −0.1 days, 95% CI −1.4 to 1.2).",
+      "highlight": "14.9"
+    },
+    {
+      "text": "Trophic feeding produced less gastrointestinal intolerance, and 60-day mortality did not differ significantly."
+    }
+  ],
+  "relevance": "Initial trophic feeding was a feasible strategy in the studied population. The trial addresses the first six days and does not establish the optimal regimen later in the ICU stay.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "nutrition-metabolism",
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "enteral nutrition",
+    "trophic feeding",
+    "ARDS",
+    "acute lung injury"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое открытое рандомизированное исследование",
+    "overview": "У 1000 взрослых на ИВЛ с острым повреждением лёгких сравнили трофическое и полное энтеральное питание в первые шесть дней.",
+    "findings": [
+      {
+        "text": "Среднее число дней без ИВЛ к 28-м суткам было 14,9 при трофическом и 15,0 при полном питании (разница −0,1 дня, 95% ДИ от −1,4 до 1,2).",
+        "highlight": "14,9"
+      },
+      {
+        "text": "При трофическом питании реже возникала желудочно-кишечная непереносимость. Значимого различия по 60-дневной летальности не обнаружено."
+      }
+    ],
+    "relevance": "Трофическое питание оказалось осуществимой начальной стратегией в исследованной популяции. Испытание охватывало первые шесть дней и не определяло оптимальный режим питания в более поздние сроки."
+  }
+}

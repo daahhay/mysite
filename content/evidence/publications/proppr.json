@@ -1,0 +1,68 @@
+{
+  "id": "proppr",
+  "title": "Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio and mortality in patients with severe trauma: the PROPPR randomized clinical trial",
+  "acronym": "PROPPR",
+  "authors": [
+    "Holcomb JB",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2015-02-03",
+  "doi": "10.1001/jama.2015.12",
+  "pmid": "25647203",
+  "url": "https://doi.org/10.1001/jama.2015.12",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 680,
+  "overview": "Compared plasma:platelets:red cells in ratios of 1:1:1 and 1:1:2 in severely injured patients predicted to require massive transfusion.",
+  "findings": [
+    {
+      "text": "Mortality at 24 hours was 12.7% vs 17.0% and at 30 days 22.4% vs 26.1%; neither co-primary comparison reached statistical significance.",
+      "highlight": "12.7% vs 17.0%"
+    },
+    {
+      "text": "Hemostasis was achieved in 86% vs 78%, and death from exsanguination by 24 hours occurred in 9.2% vs 14.6%.",
+      "highlight": "86% vs 78%"
+    }
+  ],
+  "relevance": "The 1:1:1 strategy improved hemostasis and reduced early exsanguination, both secondary outcomes.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "trauma-hemorrhage"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "massive transfusion",
+    "hemorrhage control",
+    "plasma",
+    "platelets"
+  ],
+  "related_publications": [
+    "crash-2"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "У пациентов с тяжёлой травмой и ожидаемой массивной трансфузией сравнили соотношения плазмы, тромбоцитов и эритроцитов 1:1:1 и 1:1:2.",
+    "findings": [
+      {
+        "text": "Летальность за 24 часа составила 12,7% и 17,0%, за 30 суток 22,4% и 26,1%. Ни одно сопервичное сравнение не достигло статистической значимости.",
+        "highlight": "12,7% и 17,0%"
+      },
+      {
+        "text": "Гемостаз достигнут у 86% и 78%, смерть от кровопотери за 24 часа наступила у 9,2% и 14,6%.",
+        "highlight": "86% и 78%"
+      }
+    ],
+    "relevance": "При стратегии 1:1:1 гемостаз достигался чаще, а ранняя смерть от кровопотери реже. Оба исхода были вторичными."
+  }
+}

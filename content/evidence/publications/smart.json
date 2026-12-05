@@ -1,0 +1,63 @@
+{
+  "id": "smart",
+  "title": "Balanced Crystalloids versus Saline in Critically Ill Adults",
+  "acronym": "SMART",
+  "authors": [
+    "Semler MW",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2018-03-01",
+  "doi": "10.1056/NEJMoa1711584",
+  "pmid": "29485925",
+  "url": "https://doi.org/10.1056/NEJMoa1711584",
+  "type": "trial",
+  "sample_size": 15802,
+  "design": "Cluster multiple-crossover randomized trial",
+  "overview": "Five ICUs at one center alternated between balanced crystalloids and 0.9% saline for 15,802 critically ill adults.",
+  "findings": [
+    {
+      "text": "Death, new kidney replacement therapy or persistent kidney dysfunction before discharge or day 30 occurred in 14.3% with balanced fluids and 15.4% with saline (marginal OR 0.91, 95% CI 0.84–0.99).",
+      "highlight": "14.3% with balanced fluids and 15.4% with saline"
+    }
+  ],
+  "relevance": "A modest difference in a kidney-related composite was observed in this pragmatic single-center study. The composite alone does not establish a survival benefit.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "fluid-therapy",
+    "acute-kidney-injury"
+  ],
+  "keywords": [
+    "balanced crystalloids",
+    "saline",
+    "MAKE30",
+    "kidney replacement therapy"
+  ],
+  "related_publications": [
+    "plus",
+    "basics"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Кластерное рандомизированное исследование с многократным перекрёстным дизайном",
+    "overview": "Пять ОРИТ одного центра чередовали сбалансированные кристаллоиды и 0,9% раствор хлорида натрия у 15 802 взрослых в критическом состоянии.",
+    "findings": [
+      {
+        "text": "Смерть, начало заместительной почечной терапии или сохраняющаяся почечная дисфункция до выписки или 30-го дня отмечены у 14,3% на сбалансированных растворах и 15,4% на 0,9% NaCl (маргинальное ОШ 0,91, 95% ДИ 0,84–0,99).",
+        "highlight": "14,3% на сбалансированных растворах и 15,4% на 0,9% NaCl"
+      }
+    ],
+    "relevance": "В одноцентровом прагматическом исследовании выявлено небольшое различие комбинированного почечного исхода. Вывод о преимуществе по выживаемости из него не следует."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "ttm2",
+  "title": "Hypothermia versus Normothermia after Out-of-Hospital Cardiac Arrest",
+  "acronym": "TTM2",
+  "authors": [
+    "Dankiewicz J",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2021-06-17",
+  "doi": "10.1056/NEJMoa2100591",
+  "pmid": "34133859",
+  "url": "https://doi.org/10.1056/NEJMoa2100591",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 1900,
+  "overview": "Randomized comatose adults after out-of-hospital cardiac arrest of presumed cardiac or unknown cause to cooling at 33°C or targeted normothermia with early fever treatment.",
+  "findings": [
+    {
+      "text": "Six-month mortality was 50% with cooling and 48% with normothermia (RR 1.04, 95% CI 0.94–1.14).",
+      "highlight": "50% with cooling and 48%"
+    },
+    {
+      "text": "Moderately severe disability or worse occurred in 55% of both groups. Arrhythmia with hemodynamic compromise occurred in 24% vs 17%.",
+      "highlight": "24% vs 17%"
+    }
+  ],
+  "relevance": "Supports active fever management as the comparator to routine hypothermia in this out-of-hospital arrest population.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "post-arrest-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "cardiac arrest",
+    "temperature control",
+    "fever"
+  ],
+  "related_publications": [
+    "ttm",
+    "hyperion"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "Взрослых в коме после внебольничной остановки кровообращения предположительно сердечной или неизвестной этиологии распределили в группы охлаждения до 33 °C или контролируемой нормотермии с ранней коррекцией лихорадки.",
+    "findings": [
+      {
+        "text": "Шестимесячная летальность составила 50% при охлаждении и 48% при нормотермии (ОР 1,04; 95% ДИ 0,94–1,14).",
+        "highlight": "50% при охлаждении и 48%"
+      },
+      {
+        "text": "Умеренно тяжёлая инвалидность или худший исход отмечены у 55% в обеих группах. Гемодинамически значимые аритмии наблюдались у 24% и 17%.",
+        "highlight": "24% и 17%"
+      }
+    ],
+    "relevance": "Контролируемая нормотермия с коррекцией лихорадки служила альтернативной стратегией для этой группы пациентов после внебольничной остановки кровообращения."
+  }
+}

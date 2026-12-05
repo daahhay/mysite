@@ -1,0 +1,71 @@
+{
+  "id": "mind-usa",
+  "title": "Haloperidol and Ziprasidone for Treatment of Delirium in Critical Illness",
+  "acronym": "MIND-USA",
+  "authors": [
+    "Girard TD",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2018-12-27",
+  "doi": "10.1056/nejmoa1808217",
+  "pmid": "30346242",
+  "url": "https://doi.org/10.1056/nejmoa1808217",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "overview": "In 566 adults with ICU delirium during acute respiratory failure or shock, investigators compared haloperidol, ziprasidone, and placebo.",
+  "findings": [
+    {
+      "text": "During the 14-day intervention, adjusted median days alive without delirium or coma were 7.9 with haloperidol, 8.7 with ziprasidone, and 8.5 with placebo (overall P = .26).",
+      "highlight": "7.9 with haloperidol, 8.7 with ziprasidone, and 8.5 with placebo"
+    },
+    {
+      "text": "Neither drug significantly changed the primary outcome compared with placebo."
+    }
+  ],
+  "relevance": "The study did not show that either antipsychotic shortens delirium in this population. Most participants had hypoactive delirium.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "icu-delirium",
+    "sedation-analgesia"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "delirium",
+    "haloperidol",
+    "ziprasidone",
+    "antipsychotics",
+    "coma"
+  ],
+  "related_publications": [
+    "aid-icu",
+    "padis-2025"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "У 566 взрослых с делирием в ОРИТ на фоне острой дыхательной недостаточности или шока сравнили галоперидол, зипрасидон и плацебо.",
+    "findings": [
+      {
+        "text": "За 14 дней скорректированная медиана дней жизни без делирия или комы составила 7,9 на галоперидоле, 8,7 на зипрасидоне и 8,5 на плацебо (общий p = 0,26).",
+        "highlight": "7,9 на галоперидоле, 8,7 на зипрасидоне и 8,5 на плацебо"
+      },
+      {
+        "text": "Ни один препарат статистически значимо не изменил первичную конечную точку по сравнению с плацебо."
+      }
+    ],
+    "relevance": "В этой популяции не показано сокращение делирия ни одним из двух антипсихотиков. У большинства участников делирий был гипоактивным."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6364999/",
+  "sample_size": 566
+}

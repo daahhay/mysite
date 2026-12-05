@@ -1,0 +1,63 @@
+{
+  "id": "vasspr",
+  "title": "Effect of Vasopressin Initiation Threshold on Septic Shock Mortality: The VASSPR Cluster Crossover Randomized Strategy Trial",
+  "acronym": "VASSPR",
+  "authors": [
+    "Peltan ID",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2026-10-14",
+  "doi": "10.1001/jama.2026.21333",
+  "pmid": "42872917",
+  "url": "https://doi.org/10.1001/jama.2026.21333",
+  "type": "trial",
+  "sample_size": 3959,
+  "design": "Cluster-crossover randomized strategy trial",
+  "overview": "Thirteen hospitals used alternating strategies recommending vasopressin initiation at lower or higher background vasopressor thresholds in adults with septic shock. The analysis included 3,959 patients.",
+  "findings": [
+    {
+      "text": "At 28 days, mortality was 31.8% with the lower-threshold strategy and 33.0% with the higher-threshold strategy (adjusted risk difference −0.4 percentage points, 95% CI −2.7 to 1.3).",
+      "highlight": "31.8% with the lower-threshold strategy and 33.0% with the higher-threshold strategy"
+    }
+  ],
+  "relevance": "The randomized comparison left the survival advantage of a lower initiation threshold uncertain. It tested hospital strategies among patients eligible for either approach.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "vasopressors-inotropes"
+  ],
+  "keywords": [
+    "vasopressin timing",
+    "norepinephrine",
+    "septic shock"
+  ],
+  "related_publications": [
+    "vasst",
+    "vanish",
+    "oviss"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Кластерное перекрёстное рандомизированное исследование стратегий",
+    "overview": "В 13 больницах чередовали стратегии назначения вазопрессина при более низком или более высоком пороге дозы фоновых вазопрессоров у взрослых с септическим шоком. В анализ вошли 3 959 пациентов.",
+    "findings": [
+      {
+        "text": "28-дневная летальность составила 31,8% при более низком пороге и 33,0% при более высоком (скорректированная разница −0,4 процентного пункта, 95% ДИ от −2,7 до 1,3).",
+        "highlight": "31,8% при более низком пороге и 33,0% при более высоком"
+      }
+    ],
+    "relevance": "Рандомизированное сравнение оставило влияние сниженного порога на выживаемость неопределённым. Оценивали стратегии целых больниц у пациентов, подходящих для обоих вариантов."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "safe",
+  "title": "A comparison of albumin and saline for fluid resuscitation in the intensive care unit",
+  "acronym": "SAFE",
+  "authors": [
+    "Finfer S",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2004-05-27",
+  "doi": "10.1056/NEJMoa040232",
+  "pmid": "15163774",
+  "url": "https://doi.org/10.1056/NEJMoa040232",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 6997,
+  "overview": "Compared 4% albumin with 0.9% saline for intravascular volume resuscitation in a diverse ICU population.",
+  "findings": [
+    {
+      "text": "At 28 days there were 726 deaths with albumin and 729 with saline (RR 0.99, 95% CI 0.91–1.09).",
+      "highlight": "RR 0.99"
+    },
+    {
+      "text": "A separate post hoc traumatic brain injury follow-up (PMID 17761591) reported 24-month mortality of 33.2% with albumin and 20.4% with saline.",
+      "highlight": "33.2% with albumin and 20.4%"
+    }
+  ],
+  "relevance": "The overall comparison showed no significant mortality difference. The traumatic brain injury analysis raises a population-specific safety concern.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "fluid-therapy"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "albumin",
+    "saline",
+    "traumatic brain injury",
+    "resuscitation"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "У пациентов ОРИТ сравнили 4% альбумин и 0,9% раствор натрия хлорида для восполнения внутрисосудистого объёма.",
+    "findings": [
+      {
+        "text": "К 28-м суткам умерли 726 пациентов в группе альбумина и 729 в группе раствора натрия хлорида (ОР 0,99; 95% ДИ 0,91–1,09).",
+        "highlight": "ОР 0,99"
+      },
+      {
+        "text": "В отдельном последующем анализе черепно-мозговой травмы (PMID 17761591) 24-месячная летальность составила 33,2% в группе альбумина и 20,4% в группе раствора натрия хлорида.",
+        "highlight": "33,2%"
+      }
+    ],
+    "relevance": "В общей выборке статистически значимой разницы летальности не выявлено. Анализ пациентов с черепно-мозговой травмой выявил сигнал риска в этой популяции."
+  }
+}

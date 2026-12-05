@@ -1,0 +1,67 @@
+{
+  "id": "aprocchss",
+  "title": "Hydrocortisone plus Fludrocortisone for Adults with Septic Shock",
+  "acronym": "APROCCHSS",
+  "authors": [
+    "Annane D",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2018-03-01",
+  "doi": "10.1056/NEJMoa1705716",
+  "pmid": "29490185",
+  "url": "https://doi.org/10.1056/NEJMoa1705716",
+  "type": "trial",
+  "sample_size": 1241,
+  "design": "Double-blind randomized trial",
+  "overview": "Compared combined hydrocortisone and fludrocortisone with placebo in 1,241 adults with septic shock.",
+  "findings": [
+    {
+      "text": "90-day mortality was 43.0% with the steroid combination and 49.1% with placebo (RR 0.88, 95% CI 0.78–0.99).",
+      "highlight": "RR 0.88"
+    },
+    {
+      "text": "Hyperglycemia was more frequent with the steroid combination."
+    }
+  ],
+  "relevance": "The trial supports a survival effect for the tested combination in its enrolled population. It did not isolate the effect of fludrocortisone.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock"
+  ],
+  "keywords": [
+    "hydrocortisone",
+    "fludrocortisone",
+    "septic shock",
+    "corticosteroids"
+  ],
+  "related_publications": [
+    "adrenal"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "У 1 241 взрослого с септическим шоком сравнили комбинацию гидрокортизона и флудрокортизона с плацебо.",
+    "findings": [
+      {
+        "text": "90-дневная летальность составила 43,0% на комбинации и 49,1% на плацебо (относительный риск 0,88, 95% ДИ 0,78–0,99).",
+        "highlight": "относительный риск 0,88"
+      },
+      {
+        "text": "Гипергликемия чаще наблюдалась на комбинации стероидов."
+      }
+    ],
+    "relevance": "Результат по выживаемости относится к изученной комбинации и популяции. Вклад отдельно взятого флудрокортизона исследование не оценивало."
+  }
+}

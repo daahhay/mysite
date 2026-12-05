@@ -1,0 +1,67 @@
+{
+  "id": "acurasys",
+  "title": "Neuromuscular blockers in early acute respiratory distress syndrome",
+  "acronym": "ACURASYS",
+  "authors": [
+    "Papazian L",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2010-09-16",
+  "doi": "10.1056/nejmoa1005372",
+  "pmid": "20843245",
+  "url": "https://doi.org/10.1056/nejmoa1005372",
+  "type": "trial",
+  "design": "Multicenter double-blind randomized trial",
+  "sample_size": 340,
+  "overview": "A double-blind trial assigned 340 patients with early severe ARDS to 48 hours of cisatracurium or placebo during lung-protective ventilation.",
+  "findings": [
+    {
+      "text": "The adjusted hazard ratio for 90-day in-hospital death with cisatracurium was 0.68 (95% CI 0.48–0.98).",
+      "highlight": "0.68"
+    },
+    {
+      "text": "Crude mortality was 31.6% and 40.7%, respectively (P = .08)."
+    }
+  ],
+  "relevance": "The adjusted analysis supported further study of early paralysis. The later ROSE trial compared a different usual-care strategy and found no survival benefit.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "neuromuscular-blockade",
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ARDS",
+    "cisatracurium",
+    "paralysis",
+    "neuromuscular blockade"
+  ],
+  "related_publications": [
+    "rose"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое двойное слепое рандомизированное исследование",
+    "overview": "В двойном слепом исследовании 340 пациентов с ранним тяжёлым ОРДС получали цисатракурий или плацебо в течение 48 ч на фоне протективной ИВЛ.",
+    "findings": [
+      {
+        "text": "Скорректированное отношение рисков 90-дневной внутрибольничной смерти при применении цисатракурия составило 0,68 (95% ДИ 0,48–0,98).",
+        "highlight": "0,68"
+      },
+      {
+        "text": "Нескорректированная летальность составила 31,6% и 40,7% соответственно (p = 0,08)."
+      }
+    ],
+    "relevance": "Результат скорректированного анализа обосновал дальнейшее изучение ранней миорелаксации. В более позднем исследовании ROSE с иной стратегией стандартного лечения преимущества в выживаемости не выявлено."
+  }
+}

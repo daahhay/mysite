@@ -1,0 +1,68 @@
+{
+  "id": "culprit-shock",
+  "title": "PCI Strategies in Patients with Acute Myocardial Infarction and Cardiogenic Shock",
+  "acronym": "CULPRIT-SHOCK",
+  "authors": [
+    "Thiele H",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2017-12-21",
+  "doi": "10.1056/NEJMoa1710261",
+  "pmid": "29083953",
+  "url": "https://doi.org/10.1056/NEJMoa1710261",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 706,
+  "overview": "Compared initial culprit-lesion-only PCI, with later staged PCI permitted, with immediate multivessel PCI in acute myocardial infarction with multivessel disease and cardiogenic shock.",
+  "findings": [
+    {
+      "text": "Death or renal replacement therapy by 30 days occurred in 45.9% vs 55.4% (RR 0.83, 95% CI 0.71–0.96).",
+      "highlight": "45.9% vs 55.4%"
+    },
+    {
+      "text": "In the separate one-year report (PMID 30145971), mortality was 50.0% vs 56.9% (RR 0.88, 95% CI 0.76–1.01).",
+      "highlight": "50.0% vs 56.9%"
+    }
+  ],
+  "relevance": "Supports an initial culprit-only strategy in trial-eligible patients. The one-year mortality estimate was imprecise and the groups differed in repeat revascularization.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "cardiogenic-shock"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "PCI",
+    "multivessel disease",
+    "culprit lesion"
+  ],
+  "related_publications": [
+    "iabp-shock-ii",
+    "ecls-shock"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "При инфаркте миокарда, многососудистом поражении и кардиогенном шоке сравнили первичное ЧКВ инфаркт-связанной артерии с возможностью этапного ЧКВ и немедленное многососудистое ЧКВ.",
+    "findings": [
+      {
+        "text": "Смерть или потребность в заместительной почечной терапии к 30-м суткам отмечены у 45,9% и 55,4% (ОР 0,83; 95% ДИ 0,71–0,96).",
+        "highlight": "45,9% и 55,4%"
+      },
+      {
+        "text": "В отдельной публикации наблюдения через год (PMID 30145971) летальность составила 50,0% и 56,9% (ОР 0,88; 95% ДИ 0,76–1,01).",
+        "highlight": "50,0% и 56,9%"
+      }
+    ],
+    "relevance": "Результаты поддерживают начальное вмешательство на инфаркт-связанной артерии у пациентов, соответствующих критериям исследования. Оценка годовой летальности была неточной, частота повторных вмешательств различалась."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "cochrane-tracheostomy-2015",
+  "title": "Early versus late tracheostomy for critically ill patients",
+  "acronym": "Cochrane tracheostomy timing",
+  "authors": [
+    "Andriolo BN",
+    "et al."
+  ],
+  "journal": "Cochrane Database of Systematic Reviews",
+  "date": "2015-01-12",
+  "doi": "10.1002/14651858.cd007271.pub3",
+  "pmid": "25581416",
+  "url": "https://doi.org/10.1002/14651858.cd007271.pub3",
+  "type": "review",
+  "design": "Systematic review and meta-analysis",
+  "overview": "This Cochrane review included eight randomized trials with 1,977 critically ill adults expected to require prolonged ventilation. It compared early tracheostomy, within 10 days of intubation, with later placement.",
+  "findings": [
+    {
+      "text": "Across seven trials with 1,903 participants, pooled mortality at the longest available follow-up was lower with early tracheostomy (RR 0.83, 95% CI 0.70 to 0.98).",
+      "highlight": "RR 0.83, 95% CI 0.70 to 0.98"
+    },
+    {
+      "text": "Results varied for ventilation duration. Follow-up timing varied across trials."
+    }
+  ],
+  "relevance": "The pooled mortality estimate is suggestive. Differences in populations, timing, and follow-up limit its use as a universal threshold for tracheostomy.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ventilator-liberation",
+    "airway-management"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "tracheostomy",
+    "mechanical ventilation",
+    "timing",
+    "Cochrane"
+  ],
+  "related_publications": [
+    "tracman"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Систематический обзор и метаанализ",
+    "overview": "В Кокрейновский обзор вошли восемь рандомизированных исследований с 1 977 взрослыми в критическом состоянии, которым предположительно требовалась длительная ИВЛ. Сравнили трахеостомию в первые 10 дней после интубации и более позднее вмешательство.",
+    "findings": [
+      {
+        "text": "В семи исследованиях с 1 903 пациентами суммарная летальность к последнему доступному сроку наблюдения была ниже при ранней трахеостомии (ОР 0,83, 95% ДИ от 0,70 до 0,98).",
+        "highlight": "ОР 0,83, 95% ДИ от 0,70 до 0,98"
+      },
+      {
+        "text": "Результаты по длительности ИВЛ различались. Сроки наблюдения были неодинаковы."
+      }
+    ],
+    "relevance": "Суммарная оценка указывает на возможное снижение летальности. Различия в популяциях, сроках вмешательства и наблюдения ограничивают возможность установить универсальный срок трахеостомии."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6517297/",
+  "sample_size": 1977
+}

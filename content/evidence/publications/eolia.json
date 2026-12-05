@@ -1,0 +1,68 @@
+{
+  "id": "eolia",
+  "title": "Extracorporeal Membrane Oxygenation for Severe Acute Respiratory Distress Syndrome",
+  "acronym": "EOLIA",
+  "authors": [
+    "Combes A",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2018-05-24",
+  "doi": "10.1056/nejmoa1800385",
+  "pmid": "29791822",
+  "url": "https://doi.org/10.1056/nejmoa1800385",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 249,
+  "overview": "EOLIA randomized 249 patients with very severe ARDS to immediate venovenous ECMO or conventional ventilation with rescue ECMO available.",
+  "findings": [
+    {
+      "text": "60-day mortality was 35% with immediate ECMO and 46% with conventional care (RR 0.76, 95% CI 0.55–1.04).",
+      "highlight": "RR 0.76"
+    },
+    {
+      "text": "Twenty-eight percent of controls crossed over to ECMO. Bleeding requiring transfusion occurred in 46% versus 28%."
+    }
+  ],
+  "relevance": "The primary result was statistically inconclusive. The comparison addresses early ECMO against a rescue-enabled strategy in very severe ARDS and should be read alongside the crossover and bleeding data.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ecmo",
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "VV-ECMO",
+    "refractory hypoxemia",
+    "severe ARDS",
+    "rescue crossover"
+  ],
+  "related_publications": [
+    "cesar",
+    "ats-ards-2024"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В исследовании EOLIA 249 пациентов с крайне тяжёлым ОРДС рандомизировали на немедленную вено-венозную ЭКМО или обычную ИВЛ с возможностью спасительной ЭКМО.",
+    "findings": [
+      {
+        "text": "60-дневная летальность составила 35% при немедленной ЭКМО и 46% при стандартном лечении (ОР 0,76, 95% ДИ 0,55–1,04).",
+        "highlight": "ОР 0,76"
+      },
+      {
+        "text": "В контрольной группе на ЭКМО перевели 28% пациентов. Кровотечения, требовавшие трансфузии, возникли у 46% и 28% пациентов соответственно."
+      }
+    ],
+    "relevance": "Первичный исход остался статистически неопределённым. При интерпретации сравнения ранней ЭКМО со стратегией спасительного вмешательства следует учитывать переходы между группами и кровотечения."
+  }
+}

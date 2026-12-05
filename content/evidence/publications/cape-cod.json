@@ -1,0 +1,67 @@
+{
+  "id": "cape-cod",
+  "title": "Hydrocortisone in Severe Community-Acquired Pneumonia",
+  "acronym": "CAPE COD",
+  "authors": [
+    "Dequin PF",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2023-05-25",
+  "doi": "10.1056/NEJMoa2215145",
+  "pmid": "36942789",
+  "url": "https://doi.org/10.1056/NEJMoa2215145",
+  "type": "trial",
+  "sample_size": 795,
+  "design": "Double-blind randomized trial",
+  "overview": "Compared intravenous hydrocortisone plus standard treatment with placebo plus standard treatment in adults admitted to an ICU for severe community-acquired pneumonia. The analysis included 795 patients.",
+  "findings": [
+    {
+      "text": "28-day mortality was 6.2% with hydrocortisone and 11.9% with placebo (absolute difference −5.6 percentage points, 95% CI −9.6 to −1.7).",
+      "highlight": "6.2% with hydrocortisone and 11.9% with placebo"
+    },
+    {
+      "text": "Among patients without baseline mechanical ventilation, intubation occurred in 18.0% versus 29.5%."
+    }
+  ],
+  "relevance": "The trial was stopped early after a planned interim analysis. Its mortality estimate applies to the selected ICU population and the tested regimen.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "pneumonia",
+    "oxygen-respiratory-support"
+  ],
+  "keywords": [
+    "hydrocortisone",
+    "community-acquired pneumonia",
+    "corticosteroids"
+  ],
+  "related_publications": [
+    "remap-cap-hydrocortisone"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "У взрослых, поступивших в ОРИТ с тяжёлой внебольничной пневмонией, сравнили внутривенный гидрокортизон и плацебо на фоне стандартного лечения. В анализ вошли 795 пациентов.",
+    "findings": [
+      {
+        "text": "28-дневная летальность составила 6,2% на гидрокортизоне и 11,9% на плацебо (абсолютная разница −5,6 процентного пункта, 95% ДИ от −9,6 до −1,7).",
+        "highlight": "6,2% на гидрокортизоне и 11,9% на плацебо"
+      },
+      {
+        "text": "У пациентов без исходной ИВЛ интубация потребовалась в 18,0% против 29,5% случаев."
+      }
+    ],
+    "relevance": "Исследование остановили досрочно после планового промежуточного анализа. Результат по летальности относится к изученным пациентам ОРИТ и схеме лечения."
+  }
+}

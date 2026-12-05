@@ -1,0 +1,65 @@
+{
+  "id": "revise",
+  "title": "Stress Ulcer Prophylaxis during Invasive Mechanical Ventilation",
+  "acronym": "REVISE",
+  "authors": [
+    "Cook D",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2024-07-04",
+  "doi": "10.1056/NEJMoa2404245",
+  "pmid": "38875111",
+  "url": "https://doi.org/10.1056/NEJMoa2404245",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 4821,
+  "overview": "Compared intravenous pantoprazole with placebo for stress-ulcer prophylaxis in critically ill adults receiving invasive mechanical ventilation.",
+  "findings": [
+    {
+      "text": "Clinically important upper gastrointestinal bleeding occurred in 1.0% vs 3.5% (HR 0.30, 95% CI 0.19–0.47).",
+      "highlight": "1.0% vs 3.5%"
+    },
+    {
+      "text": "90-day mortality was 29.1% vs 30.9% (HR 0.94, 95% CI 0.85–1.04).",
+      "highlight": "HR 0.94"
+    }
+  ],
+  "relevance": "The main benefit was bleeding prevention in invasively ventilated ICU patients. The study did not show a significant mortality effect.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "gastrointestinal-bleeding"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "pantoprazole",
+    "stress ulcer prophylaxis",
+    "mechanical ventilation"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "У взрослых в критическом состоянии на инвазивной ИВЛ сравнили внутривенный пантопразол с плацебо для профилактики стрессовых язв.",
+    "findings": [
+      {
+        "text": "Клинически значимые кровотечения из верхних отделов ЖКТ возникли у 1,0% и 3,5% (HR 0,30; 95% ДИ 0,19–0,47).",
+        "highlight": "1,0% и 3,5%"
+      },
+      {
+        "text": "90-дневная летальность составила 29,1% и 30,9% (HR 0,94; 95% ДИ 0,85–1,04).",
+        "highlight": "0,94"
+      }
+    ],
+    "relevance": "Основной эффект у пациентов ОРИТ на инвазивной ИВЛ заключался в профилактике кровотечения. Статистически значимого влияния на летальность не выявлено."
+  }
+}

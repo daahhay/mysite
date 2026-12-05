@@ -1,0 +1,69 @@
+{
+  "id": "part-airway",
+  "title": "Effect of a Strategy of Initial Laryngeal Tube Insertion vs Endotracheal Intubation on 72-Hour Survival in Adults With Out-of-Hospital Cardiac Arrest: A Randomized Clinical Trial",
+  "acronym": "PART",
+  "authors": [
+    "Wang HE",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2018-08-28",
+  "doi": "10.1001/jama.2018.7044",
+  "pmid": "30167699",
+  "url": "https://doi.org/10.1001/jama.2018.7044",
+  "type": "trial",
+  "design": "Cluster-randomized crossover trial",
+  "overview": "Emergency medical service clusters alternated between a strategy of initial laryngeal tube placement and initial endotracheal intubation for 3,004 adults with out-of-hospital cardiac arrest.",
+  "findings": [
+    {
+      "text": "Survival at 72 hours was 18.3% with the laryngeal tube strategy and 15.4% with the intubation strategy (adjusted absolute difference 2.9 percentage points, 95% CI 0.2 to 5.6).",
+      "highlight": "18.3% with the laryngeal tube strategy and 15.4% with the intubation strategy"
+    },
+    {
+      "text": "Survival to hospital discharge was 10.8% versus 8.1%, a secondary outcome."
+    }
+  ],
+  "relevance": "The result supports consideration of a laryngeal tube as an initial strategy in similar emergency systems. The low initial intubation success in the trial limits extrapolation to systems with different experience.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "airway-management",
+    "resuscitation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "out-of-hospital cardiac arrest",
+    "laryngeal tube",
+    "supraglottic airway",
+    "survival"
+  ],
+  "related_publications": [
+    "save-airway"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Кластерное рандомизированное перекрёстное исследование",
+    "overview": "Кластеры служб неотложной помощи чередовали первичную установку ларингеальной трубки и первичную интубацию трахеи у 3 004 взрослых с внебольничной остановкой кровообращения.",
+    "findings": [
+      {
+        "text": "72-часовая выживаемость составила 18,3% при стратегии с ларингеальной трубкой и 15,4% при стратегии интубации (скорректированная разница 2,9 процентного пункта, 95% ДИ от 0,2 до 5,6).",
+        "highlight": "18,3% при стратегии с ларингеальной трубкой и 15,4% при стратегии интубации"
+      },
+      {
+        "text": "Выживаемость до выписки составила 10,8% и 8,1% соответственно. Это вторичная конечная точка."
+      }
+    ],
+    "relevance": "Ларингеальную трубку можно рассматривать среди начальных методов в сходных догоспитальных условиях. Низкая частота успеха первичной интубации в исследовании ограничивает перенос выводов на службы с другим опытом."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6583103/",
+  "sample_size": 3004
+}

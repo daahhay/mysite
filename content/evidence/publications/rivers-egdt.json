@@ -1,0 +1,64 @@
+{
+  "id": "rivers-egdt",
+  "title": "Early Goal-Directed Therapy in the Treatment of Severe Sepsis and Septic Shock",
+  "acronym": "Rivers EGDT",
+  "authors": [
+    "Rivers E",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2001-11-08",
+  "doi": "10.1056/NEJMoa010307",
+  "pmid": "11794169",
+  "url": "https://doi.org/10.1056/NEJMoa010307",
+  "type": "trial",
+  "sample_size": 263,
+  "design": "Single-center randomized trial",
+  "overview": "Randomized 263 emergency-department patients with severe sepsis or septic shock to six hours of early goal-directed therapy or standard therapy at one center.",
+  "findings": [
+    {
+      "text": "In-hospital mortality was 30.5% after early goal-directed therapy and 46.5% with standard therapy (P = 0.009).",
+      "highlight": "30.5% after early goal-directed therapy and 46.5% with standard therapy"
+    }
+  ],
+  "relevance": "This landmark single-center result prompted larger multicenter studies that compared a similar protocol with contemporary care.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "fluid-therapy"
+  ],
+  "keywords": [
+    "Rivers",
+    "early goal-directed therapy",
+    "EGDT",
+    "sepsis resuscitation"
+  ],
+  "related_publications": [
+    "process",
+    "arise",
+    "promise"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Одноцентровое рандомизированное исследование",
+    "overview": "В одном отделении неотложной помощи 263 пациента с тяжёлым сепсисом или септическим шоком получили шестичасовую раннюю целенаправленную терапию или стандартное лечение.",
+    "findings": [
+      {
+        "text": "Госпитальная летальность составила 30,5% при целенаправленной терапии и 46,5% при стандартном лечении (p = 0,009).",
+        "highlight": "30,5% при целенаправленной терапии и 46,5% при стандартном лечении"
+      }
+    ],
+    "relevance": "Одноцентровый результат послужил основанием для крупных многоцентровых сравнений сходного протокола с современной обычной помощью."
+  }
+}

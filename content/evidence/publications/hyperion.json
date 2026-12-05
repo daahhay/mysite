@@ -1,0 +1,68 @@
+{
+  "id": "hyperion",
+  "title": "Targeted Temperature Management for Cardiac Arrest with Nonshockable Rhythm",
+  "acronym": "HYPERION",
+  "authors": [
+    "Lascarrou JB",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2019-12-12",
+  "doi": "10.1056/NEJMoa1906661",
+  "pmid": "31577396",
+  "url": "https://doi.org/10.1056/NEJMoa1906661",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 584,
+  "overview": "Compared 24 hours at 33°C with targeted 37°C in comatose ICU patients resuscitated after cardiac arrest with a nonshockable rhythm.",
+  "findings": [
+    {
+      "text": "At 90 days, 10.2% vs 5.7% were alive with CPC 1–2 (absolute difference 4.5 percentage points, 95% CI 0.1–8.9).",
+      "highlight": "4.5 percentage points"
+    },
+    {
+      "text": "90-day mortality was 81.3% vs 83.2%; the confidence interval for the difference crossed zero.",
+      "highlight": "81.3% vs 83.2%"
+    }
+  ],
+  "relevance": "The primary neurologic outcome favored cooling with a wide confidence interval and few favorable events. The population had nonshockable rhythms.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "post-arrest-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "nonshockable rhythm",
+    "CPC",
+    "cardiac arrest"
+  ],
+  "related_publications": [
+    "ttm",
+    "ttm2"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "У пациентов ОРИТ в коме после остановки кровообращения с нешоковым ритмом сравнили охлаждение до 33 °C в течение 24 часов и целевую температуру 37 °C.",
+    "findings": [
+      {
+        "text": "На 90-е сутки выживаемость с CPC 1–2 составила 10,2% и 5,7% (абсолютная разница 4,5 процентного пункта; 95% ДИ 0,1–8,9).",
+        "highlight": "4,5 процентного пункта"
+      },
+      {
+        "text": "90-дневная летальность составила 81,3% и 83,2%; доверительный интервал разницы пересекал ноль.",
+        "highlight": "81,3% и 83,2%"
+      }
+    ],
+    "relevance": "Первичный неврологический исход был лучше при охлаждении. Оценка имела широкий доверительный интервал и опиралась на небольшое число благоприятных исходов у пациентов с нешоковым ритмом."
+  }
+}

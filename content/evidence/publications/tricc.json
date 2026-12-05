@@ -1,0 +1,59 @@
+{
+  "id": "tricc",
+  "title": "A multicenter, randomized, controlled clinical trial of transfusion requirements in critical care. Transfusion Requirements in Critical Care Investigators, Canadian Critical Care Trials Group",
+  "acronym": "TRICC",
+  "authors": [
+    "Hébert PC",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "1999-02-11",
+  "doi": "10.1056/NEJM199902113400601",
+  "pmid": "9971864",
+  "url": "https://doi.org/10.1056/NEJM199902113400601",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 838,
+  "overview": "Compared red-cell transfusion triggers below 7 g/dL and below 10 g/dL in euvolemic critically ill patients after initial resuscitation.",
+  "findings": [
+    {
+      "text": "30-day mortality was 18.7% with the restrictive strategy and 23.3% with the liberal strategy (P=0.11).",
+      "highlight": "18.7% with the restrictive strategy and 23.3%"
+    }
+  ],
+  "relevance": "A foundational test of restrictive transfusion in the ICU. The results leave uncertainty for patients with acute myocardial ischemia.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "transfusion-hematology"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "transfusion threshold",
+    "red cells",
+    "anemia"
+  ],
+  "related_publications": [
+    "villanueva-ugib"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "У пациентов ОРИТ с восстановленной волемией после начальной терапии сравнили пороги трансфузии эритроцитов при гемоглобине ниже 7 и ниже 10 г/дл.",
+    "findings": [
+      {
+        "text": "30-дневная летальность составила 18,7% при рестриктивной и 23,3% при либеральной стратегии (p=0,11).",
+        "highlight": "18,7% при рестриктивной и 23,3%"
+      }
+    ],
+    "relevance": "Исследование заложило основу рестриктивной гемотрансфузионной стратегии в ОРИТ. Применимость к пациентам с острой ишемией миокарда остаётся неопределённой."
+  }
+}

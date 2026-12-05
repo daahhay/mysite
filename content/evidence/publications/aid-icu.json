@@ -1,0 +1,69 @@
+{
+  "id": "aid-icu",
+  "title": "Haloperidol for the Treatment of Delirium in ICU Patients",
+  "acronym": "AID-ICU",
+  "authors": [
+    "Andersen-Ranberg NC",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2022-12-29",
+  "doi": "10.1056/nejmoa2211868",
+  "pmid": "36286254",
+  "url": "https://doi.org/10.1056/nejmoa2211868",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "overview": "The trial randomized 1,000 acutely admitted adult ICU patients with delirium to intravenous haloperidol or placebo. The final analyses included 987 patients.",
+  "findings": [
+    {
+      "text": "Mean days alive and out of hospital by day 90 were 35.8 versus 32.9 (adjusted difference 2.9 days, 95% CI −1.2 to 7.0).",
+      "highlight": "35.8 versus 32.9"
+    },
+    {
+      "text": "Ninety-day mortality was 36.3% versus 43.3%, a secondary outcome. The primary endpoint was not statistically significant."
+    }
+  ],
+  "relevance": "The trial did not establish improvement in its prespecified primary endpoint. The secondary mortality signal needs interpretation separately from that endpoint.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "icu-delirium",
+    "sedation-analgesia"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "delirium",
+    "haloperidol",
+    "antipsychotics",
+    "days alive out of hospital"
+  ],
+  "related_publications": [
+    "mind-usa",
+    "padis-2025"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "Тысячу взрослых, поступивших в ОРИТ с острым состоянием и делирием, рандомизировали для внутривенного введения галоперидола или плацебо. В итоговый анализ вошли 987 пациентов.",
+    "findings": [
+      {
+        "text": "К 90-м суткам среднее число дней жизни вне стационара составило 35,8 против 32,9 (скорректированная разница 2,9 дня, 95% ДИ от −1,2 до 7,0).",
+        "highlight": "35,8 против 32,9"
+      },
+      {
+        "text": "90-дневная летальность составила 36,3% против 43,3%, это вторичная конечная точка. По первичной конечной точке статистически значимого различия не выявлено."
+      }
+    ],
+    "relevance": "Преимущество по заранее определённой первичной конечной точке не установлено. Полученный результат по вторичной конечной точке летальности следует интерпретировать отдельно."
+  },
+  "sample_size": 1000
+}

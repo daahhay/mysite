@@ -1,0 +1,65 @@
+{
+  "id": "peitho",
+  "title": "Fibrinolysis for patients with intermediate-risk pulmonary embolism",
+  "acronym": "PEITHO",
+  "authors": [
+    "Meyer G",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2014-04-10",
+  "doi": "10.1056/NEJMoa1302097",
+  "pmid": "24716681",
+  "url": "https://doi.org/10.1056/NEJMoa1302097",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "sample_size": 1006,
+  "overview": "Compared tenecteplase plus heparin with placebo plus heparin in normotensive pulmonary embolism with right ventricular dysfunction and positive troponin.",
+  "findings": [
+    {
+      "text": "Death or hemodynamic decompensation within seven days occurred in 2.6% vs 5.6% (OR 0.44, 95% CI 0.23–0.87).",
+      "highlight": "2.6% vs 5.6%"
+    },
+    {
+      "text": "Major extracranial bleeding occurred in 6.3% vs 1.2% and stroke in 2.4% vs 0.2%. Day-7 mortality did not differ significantly.",
+      "highlight": "6.3% vs 1.2%"
+    }
+  ],
+  "relevance": "The lower rate of decompensation must be weighed against added bleeding and stroke risk in this intermediate-risk population.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "pulmonary-embolism"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "pulmonary embolism",
+    "thrombolysis",
+    "tenecteplase"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "При ТЭЛА без гипотензии, с дисфункцией правого желудочка и повышенным тропонином сравнили тенектеплазу с гепарином и плацебо с гепарином.",
+    "findings": [
+      {
+        "text": "Смерть или гемодинамическая декомпенсация за семь суток отмечены у 2,6% и 5,6% (ОШ 0,44; 95% ДИ 0,23–0,87).",
+        "highlight": "2,6% и 5,6%"
+      },
+      {
+        "text": "Большие внечерепные кровотечения возникли у 6,3% и 1,2%, инсульт у 2,4% и 0,2%. Разница летальности к 7-м суткам статистически незначима.",
+        "highlight": "6,3% и 1,2%"
+      }
+    ],
+    "relevance": "У пациентов промежуточного риска снижение частоты декомпенсации следует оценивать с учётом более высокого риска кровотечений и инсульта."
+  }
+}

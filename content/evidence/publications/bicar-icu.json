@@ -1,0 +1,67 @@
+{
+  "id": "bicar-icu",
+  "title": "Sodium bicarbonate therapy for patients with severe metabolic acidaemia in the intensive care unit (BICAR-ICU): a multicentre, open-label, randomised controlled, phase 3 trial",
+  "acronym": "BICAR-ICU",
+  "authors": [
+    "Jaber S",
+    "et al."
+  ],
+  "journal": "The Lancet",
+  "date": "2018-07-07",
+  "doi": "10.1016/s0140-6736(18)31080-8",
+  "pmid": "29910040",
+  "url": "https://doi.org/10.1016/s0140-6736(18)31080-8",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 389,
+  "overview": "In 389 ICU adults with severe metabolic acidemia, this randomized trial compared intravenous sodium bicarbonate targeting an arterial pH above 7.30 with no bicarbonate.",
+  "findings": [
+    {
+      "text": "Death by day 28 or organ failure at day seven occurred in 66% with bicarbonate versus 71% without it (difference −5.5 percentage points, 95% CI −15.2 to 4.2).",
+      "highlight": "66%"
+    },
+    {
+      "text": "The prespecified stratum with stage 2–3 AKI showed a day-28 survival signal. Alkalosis, hypernatremia, and hypocalcemia occurred more often with bicarbonate."
+    }
+  ],
+  "relevance": "The overall result did not establish benefit on the primary composite. BICARICU-2 subsequently found no 90-day mortality benefit in the prespecified clinical population with moderate-to-severe AKI.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "acute-kidney-injury",
+    "nutrition-metabolism"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "acidemia",
+    "sodium bicarbonate",
+    "AKI",
+    "organ failure"
+  ],
+  "related_publications": [
+    "bicaricu-2"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 389 взрослых в ОИТ с тяжёлой метаболической ацидемией сравнили внутривенное введение гидрокарбоната натрия с целевым артериальным pH выше 7,30 и лечение без гидрокарбоната.",
+    "findings": [
+      {
+        "text": "Смерть к 28-м суткам или органная недостаточность на седьмые сутки отмечены у 66% пациентов при применении гидрокарбоната и 71% без него (разница −5,5 процентного пункта, 95% ДИ от −15,2 до 4,2).",
+        "highlight": "66%"
+      },
+      {
+        "text": "В заранее определённой страте с ОПП 2–3-й стадии отмечен сигнал лучшей выживаемости к 28-м суткам. Алкалоз, гипернатриемия и гипокальциемия чаще возникали при введении гидрокарбоната."
+      }
+    ],
+    "relevance": "В общей выборке польза по первичной комбинированной точке не установлена. В последующем BICARICU-2 у пациентов с ОПП средней и тяжёлой степени снижения 90-дневной летальности не выявлено."
+  }
+}

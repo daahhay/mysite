@@ -1,0 +1,64 @@
+{
+  "id": "alveoli",
+  "title": "Higher versus lower positive end-expiratory pressures in patients with the acute respiratory distress syndrome",
+  "acronym": "ALVEOLI",
+  "authors": [
+    "Brower RG",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2004-07-22",
+  "doi": "10.1056/nejmoa032193",
+  "pmid": "15269312",
+  "url": "https://doi.org/10.1056/nejmoa032193",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 549,
+  "overview": "In 549 patients with acute lung injury or ARDS, ALVEOLI compared lower and higher PEEP/FiO₂ tables during ventilation targeting 6 mL/kg predicted body weight.",
+  "findings": [
+    {
+      "text": "Hospital mortality was 24.9% with lower PEEP and 27.5% with higher PEEP (P = .48).",
+      "highlight": "24.9%"
+    },
+    {
+      "text": "Mean days breathing without assistance through day 28 were 14.5 and 13.8, respectively (P = .50)."
+    }
+  ],
+  "relevance": "The tested higher-PEEP strategy did not improve the measured clinical outcomes. The nonsignificant difference does not establish equivalence for every ARDS severity.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ARDS",
+    "PEEP",
+    "FiO2",
+    "lung-protective ventilation"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 549 пациентов с острым повреждением лёгких или ОРДС сравнили таблицы ПДКВ и FiO₂ с низким и высоким ПДКВ при целевом дыхательном объёме 6 мл/кг предсказанной массы тела.",
+    "findings": [
+      {
+        "text": "Внутрибольничная летальность составила 24,9% при низком ПДКВ и 27,5% при высоком (p = 0,48).",
+        "highlight": "24,9%"
+      },
+      {
+        "text": "К 28-м суткам среднее число дней самостоятельного дыхания составило 14,5 и 13,8 соответственно (p = 0,50)."
+      }
+    ],
+    "relevance": "Изученная стратегия высокого ПДКВ не улучшила клинические исходы. Отсутствие статистической значимости не доказывает эквивалентность при любой степени тяжести ОРДС."
+  }
+}

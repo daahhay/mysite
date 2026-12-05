@@ -1,0 +1,66 @@
+{
+  "id": "starrt-aki",
+  "title": "Timing of Initiation of Renal-Replacement Therapy in Acute Kidney Injury",
+  "acronym": "STARRT-AKI",
+  "authors": [
+    "STARRT-AKI Investigators"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2020-07-16",
+  "doi": "10.1056/nejmoa2000741",
+  "pmid": "32668114",
+  "url": "https://doi.org/10.1056/nejmoa2000741",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 3019,
+  "overview": "The trial randomized 3,019 critically ill adults with severe AKI to accelerated kidney replacement therapy within 12 hours or a standard strategy that waited for conventional indications or persistent AKI.",
+  "findings": [
+    {
+      "text": "In the modified intention-to-treat population, 90-day mortality was 43.9% with accelerated initiation and 43.7% with standard initiation (RR 1.00, 95% CI 0.93–1.09).",
+      "highlight": "RR 1.00"
+    },
+    {
+      "text": "Among 90-day survivors, 10.4% in the accelerated group and 6.0% in the standard group still required kidney replacement therapy."
+    }
+  ],
+  "relevance": "The accelerated strategy did not improve survival and exposed more patients to kidney replacement therapy. The comparison applies to patients eligible for either timing strategy.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "renal-replacement",
+    "acute-kidney-injury"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "AKI",
+    "KRT",
+    "dialysis timing",
+    "dialysis dependence"
+  ],
+  "related_publications": [
+    "akiki"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В исследовании 3019 критически больных взрослых с тяжёлым ОПП рандомизировали на ускоренное начало заместительной почечной терапии в течение 12 ч или стандартную стратегию с ожиданием традиционных показаний либо персистирования ОПП.",
+    "findings": [
+      {
+        "text": "В модифицированной выборке по назначенному лечению 90-дневная летальность составила 43,9% при ускоренной и 43,7% при стандартной стратегии (ОР 1,00, 95% ДИ 0,93–1,09).",
+        "highlight": "ОР 1,00"
+      },
+      {
+        "text": "Среди выживших к 90-м суткам зависимость от заместительной почечной терапии сохранялась у 10,4% и 6,0% пациентов соответственно."
+      }
+    ],
+    "relevance": "Ускоренная стратегия не улучшила выживаемость, а заместительную почечную терапию получили больше пациентов. Результат относится к больным, которым подходила любая из сравниваемых стратегий."
+  }
+}

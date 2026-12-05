@@ -1,0 +1,70 @@
+{
+  "id": "subira-sbt",
+  "title": "Effect of Pressure Support vs T-Piece Ventilation Strategies During Spontaneous Breathing Trials on Successful Extubation Among Patients Receiving Mechanical Ventilation: A Randomized Clinical Trial",
+  "acronym": "Subirà SBT",
+  "authors": [
+    "Subirà C",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2019-06-11",
+  "doi": "10.1001/jama.2019.7234",
+  "pmid": "31184740",
+  "url": "https://doi.org/10.1001/jama.2019.7234",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "overview": "In 1,153 adults judged ready to wean from mechanical ventilation, a 30-minute spontaneous breathing trial with pressure support was compared with a 2-hour T-piece trial.",
+  "findings": [
+    {
+      "text": "Successful extubation, defined as remaining without mechanical ventilation 72 hours after the breathing trial, occurred in 82.3% versus 74.0% (absolute difference 8.2 percentage points, 95% CI 3.4 to 13.0).",
+      "highlight": "82.3% versus 74.0%"
+    },
+    {
+      "text": "Reintubation occurred in 11.1% versus 11.9% (absolute difference −0.8 percentage points, 95% CI −4.8 to 3.1)."
+    }
+  ],
+  "relevance": "The shorter pressure-support strategy led to more successful extubations in this population. The comparison changed both the duration and technique of the spontaneous breathing trial.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ventilator-liberation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "spontaneous breathing trial",
+    "SBT",
+    "pressure support",
+    "T-piece",
+    "extubation"
+  ],
+  "related_publications": [
+    "tip-ex",
+    "abc-sat-sbt"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 1 153 взрослых, готовых к отлучению от ИВЛ, сравнили 30-минутную пробу самостоятельного дыхания с поддержкой давлением и двухчасовую пробу через Т-образный коннектор.",
+    "findings": [
+      {
+        "text": "Успешная экстубация с сохранением самостоятельного дыхания в течение 72 часов после пробы наблюдалась у 82,3% и 74,0% соответственно (разница 8,2 процентного пункта, 95% ДИ от 3,4 до 13,0).",
+        "highlight": "82,3% и 74,0%"
+      },
+      {
+        "text": "Реинтубация потребовалась у 11,1% и 11,9% пациентов (разница −0,8 процентного пункта, 95% ДИ от −4,8 до 3,1)."
+      }
+    ],
+    "relevance": "Короткая проба с поддержкой давлением повышала частоту успешной экстубации в этой популяции. Стратегии различались и способом проведения, и длительностью пробы."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563557/",
+  "sample_size": 1153
+}

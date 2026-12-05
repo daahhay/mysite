@@ -1,0 +1,74 @@
+{
+  "id": "rsi-ketamine-etomidate",
+  "title": "Ketamine or Etomidate for Tracheal Intubation of Critically Ill Adults",
+  "acronym": "RSI",
+  "authors": [
+    "Casey JD",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-04-23",
+  "doi": "10.1056/nejmoa2511420",
+  "pmid": "41369227",
+  "url": "https://doi.org/10.1056/nejmoa2511420",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "overview": "The RSI investigators randomized 2,365 critically ill adults in emergency departments and ICUs to induction with ketamine or etomidate before tracheal intubation.",
+  "findings": [
+    {
+      "text": "In-hospital death by day 28 occurred in 28.1% with ketamine and 29.1% with etomidate (adjusted absolute difference −0.8 percentage points, 95% CI −4.5 to 2.9).",
+      "highlight": "28.1% with ketamine and 29.1% with etomidate"
+    },
+    {
+      "text": "Peri-intubation cardiovascular collapse occurred in 22.1% versus 17.0% (absolute difference 5.1 percentage points, 95% CI 1.9 to 8.3).",
+      "highlight": "22.1% versus 17.0%"
+    }
+  ],
+  "relevance": "Ketamine did not reduce in-hospital mortality by day 28 in this trial. The higher rate of cardiovascular collapse is relevant when choosing induction for patients at risk of hemodynamic instability.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "airway-management"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ketamine",
+    "etomidate",
+    "intubation",
+    "rapid sequence induction",
+    "hemodynamic instability"
+  ],
+  "related_publications": [
+    "preoxi",
+    "device"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В исследовании RSI 2 365 взрослых пациентов в критическом состоянии в отделениях неотложной помощи и ОРИТ рандомизировали для индукции кетамином или этомидатом перед интубацией трахеи.",
+    "findings": [
+      {
+        "text": "К 28-м суткам госпитальная летальность составила 28,1% на кетамине и 29,1% на этомидате (скорректированная разница −0,8 процентного пункта, 95% ДИ от −4,5 до 2,9).",
+        "highlight": "28,1% на кетамине и 29,1% на этомидате"
+      },
+      {
+        "text": "Кардиоваскулярный коллапс в период интубации зарегистрирован у 22,1% и 17,0% пациентов соответственно (разница 5,1 процентного пункта, 95% ДИ от 1,9 до 8,3).",
+        "highlight": "22,1% и 17,0%"
+      }
+    ],
+    "relevance": "Кетамин не снизил госпитальную летальность к 28-м суткам. Более высокая частота коллапса важна при выборе препарата для пациентов с риском гемодинамической нестабильности.",
+    "details": "Статья опубликована онлайн 9 декабря 2025 года и вышла в номере журнала от 23 апреля 2026 года."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12711137/",
+  "sample_size": 2365,
+  "details": "The trial was released online on 9 December 2025 and appeared in the 23 April 2026 journal issue."
+}

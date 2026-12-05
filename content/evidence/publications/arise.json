@@ -1,0 +1,68 @@
+{
+  "id": "arise",
+  "title": "Goal-Directed Resuscitation for Patients with Early Septic Shock",
+  "acronym": "ARISE",
+  "authors": [
+    "ARISE Investigators"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2014-10-16",
+  "doi": "10.1056/NEJMoa1404380",
+  "pmid": "25272316",
+  "url": "https://doi.org/10.1056/NEJMoa1404380",
+  "type": "trial",
+  "sample_size": 1600,
+  "design": "Open-label randomized trial",
+  "overview": "Randomized 1,600 emergency-department patients with early septic shock to a six-hour early goal-directed therapy protocol or usual care.",
+  "findings": [
+    {
+      "text": "90-day mortality was 18.6% under early goal-directed therapy and 18.8% under usual care (absolute difference −0.3 percentage points, 95% CI −4.1 to 3.6).",
+      "highlight": "18.6% under early goal-directed therapy and 18.8% under usual care"
+    },
+    {
+      "text": "The protocol group received more fluids, vasopressors, red-cell transfusions and dobutamine during the intervention."
+    }
+  ],
+  "relevance": "The trial found greater treatment intensity without a statistically significant survival gain over usual care.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "fluid-therapy"
+  ],
+  "keywords": [
+    "early goal-directed therapy",
+    "EGDT",
+    "emergency department"
+  ],
+  "related_publications": [
+    "rivers-egdt",
+    "process",
+    "promise"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Открытое рандомизированное исследование",
+    "overview": "У 1 600 пациентов отделений неотложной помощи с ранним септическим шоком сравнили шестичасовую раннюю целенаправленную терапию и обычную помощь.",
+    "findings": [
+      {
+        "text": "90-дневная летальность составила 18,6% при целенаправленной терапии и 18,8% при обычной помощи (абсолютная разница −0,3 процентного пункта, 95% ДИ от −4,1 до 3,6).",
+        "highlight": "18,6% при целенаправленной терапии и 18,8% при обычной помощи"
+      },
+      {
+        "text": "В протокольной группе во время вмешательства чаще применяли вазопрессоры, переливание эритроцитов и добутамин, а объём инфузии был больше."
+      }
+    ],
+    "relevance": "Более интенсивное лечение по протоколу не сопровождалось статистически значимым преимуществом по выживаемости."
+  }
+}

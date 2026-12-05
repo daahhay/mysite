@@ -1,0 +1,67 @@
+{
+  "id": "halt-it",
+  "title": "Effects of a high-dose 24-h infusion of tranexamic acid on death and thromboembolic events in patients with acute gastrointestinal bleeding (HALT-IT): an international randomised, double-blind, placebo-controlled trial",
+  "acronym": "HALT-IT",
+  "authors": [
+    "HALT-IT Trial Collaborators"
+  ],
+  "journal": "The Lancet",
+  "date": "2020-06-20",
+  "doi": "10.1016/S0140-6736(20)30848-5",
+  "pmid": "32563378",
+  "url": "https://doi.org/10.1016/S0140-6736(20)30848-5",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "sample_size": 12009,
+  "overview": "In significant acute upper or lower gastrointestinal bleeding, compared a high-dose 24-hour tranexamic acid infusion strategy with placebo.",
+  "findings": [
+    {
+      "text": "Death due to bleeding by day five occurred in 222/5956 vs 226/5981 (RR 0.99, 95% CI 0.82–1.18).",
+      "highlight": "RR 0.99"
+    },
+    {
+      "text": "Venous thromboembolism was 0.8% vs 0.4%, and seizures 0.6% vs 0.4%.",
+      "highlight": "0.8% vs 0.4%"
+    }
+  ],
+  "relevance": "The studied regimen did not reduce bleeding mortality and increased important adverse outcomes in acute GI bleeding.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "gastrointestinal-bleeding"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "tranexamic acid",
+    "gastrointestinal bleeding",
+    "venous thromboembolism",
+    "seizures"
+  ],
+  "related_publications": [
+    "crash-2"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "При значимом остром кровотечении из верхних или нижних отделов ЖКТ сравнили 24-часовую инфузию транексамовой кислоты в высокой дозе с плацебо.",
+    "findings": [
+      {
+        "text": "К пятым суткам от кровотечения умерли 222 из 5956 и 226 из 5981 пациента (ОР 0,99; 95% ДИ 0,82–1,18).",
+        "highlight": "ОР 0,99"
+      },
+      {
+        "text": "Венозные тромбоэмболии отмечены у 0,8% и 0,4%, судороги у 0,6% и 0,4%.",
+        "highlight": "0,8% и 0,4%"
+      }
+    ],
+    "relevance": "Изученная схема не снизила летальность от кровотечения и увеличила частоту важных нежелательных исходов при остром кровотечении из ЖКТ."
+  }
+}

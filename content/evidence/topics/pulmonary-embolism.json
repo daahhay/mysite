@@ -1,0 +1,10 @@
+{
+  "id": "pulmonary-embolism",
+  "title": "Pulmonary embolism",
+  "title_ru": "Тромбоэмболия лёгочной артерии",
+  "tone": "rose",
+  "order": 25,
+  "collections": [
+    "critical-care"
+  ]
+}

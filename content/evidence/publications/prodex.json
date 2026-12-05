@@ -1,0 +1,71 @@
+{
+  "id": "prodex",
+  "title": "Dexmedetomidine vs midazolam or propofol for sedation during prolonged mechanical ventilation: two randomized controlled trials",
+  "acronym": "PRODEX",
+  "authors": [
+    "Jakob SM",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2012-03-21",
+  "doi": "10.1001/jama.2012.304",
+  "pmid": "22436955",
+  "url": "https://doi.org/10.1001/jama.2012.304",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "overview": "The PRODEX component of this publication compared dexmedetomidine with propofol in 498 ventilated ICU patients who needed light to moderate sedation for more than 24 hours.",
+  "findings": [
+    {
+      "text": "Dexmedetomidine met the noninferiority endpoint for time at target sedation (ratio to propofol 1.00, 95% CI 0.92 to 1.08).",
+      "highlight": "ratio to propofol 1.00"
+    },
+    {
+      "text": "Median duration of ventilation was 97 hours with dexmedetomidine and 118 hours with propofol (P = .24)."
+    }
+  ],
+  "relevance": "The study supports dexmedetomidine as an option for maintaining target sedation. PRODEX did not establish shorter ventilation compared with propofol. MIDEX, reported in the same paper, used a different comparator.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "sedation-analgesia",
+    "ventilator-liberation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "dexmedetomidine",
+    "propofol",
+    "MIDEX",
+    "ICU sedation",
+    "RASS"
+  ],
+  "related_publications": [
+    "mends2",
+    "padis-2018",
+    "padis-2025"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "В части PRODEX этой публикации у 498 пациентов ОРИТ на ИВЛ, которым требовалась лёгкая или умеренная седация дольше 24 часов, сравнивали дексмедетомидин с пропофолом.",
+    "findings": [
+      {
+        "text": "Дексмедетомидин соответствовал критерию не меньшей эффективности по времени в целевом диапазоне седации (отношение к пропофолу 1,00, 95% ДИ от 0,92 до 1,08).",
+        "highlight": "отношение к пропофолу 1,00"
+      },
+      {
+        "text": "Медиана длительности ИВЛ составила 97 часов на дексмедетомидине и 118 часов на пропофоле (p = 0,24)."
+      }
+    ],
+    "relevance": "Дексмедетомидин — один из вариантов поддержания целевой седации. В PRODEX не установлено сокращение длительности ИВЛ по сравнению с пропофолом. В исследовании MIDEX из той же публикации использовали другой препарат сравнения."
+  },
+  "sample_size": 498
+}

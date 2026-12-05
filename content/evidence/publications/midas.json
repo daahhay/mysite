@@ -1,0 +1,65 @@
+{
+  "id": "midas",
+  "title": "Effect of midodrine versus placebo on time to vasopressor discontinuation in patients with persistent hypotension in the intensive care unit (MIDAS): an international randomised clinical trial",
+  "acronym": "MIDAS",
+  "authors": [
+    "Santer P",
+    "et al."
+  ],
+  "journal": "Intensive Care Medicine",
+  "date": "2020-09-03",
+  "doi": "10.1007/s00134-020-06216-x",
+  "pmid": "32885276",
+  "url": "https://doi.org/10.1007/s00134-020-06216-x",
+  "type": "trial",
+  "sample_size": 136,
+  "design": "Double-blind randomized trial",
+  "overview": "Randomized 136 ICU adults who still required a single intravenous vasopressor for at least 24 hours to add oral midodrine or placebo. The primary analysis included 132 who received treatment.",
+  "findings": [
+    {
+      "text": "Median time to stopping intravenous vasopressors was 23.5 versus 22.5 hours (P = 0.62).",
+      "highlight": "23.5 versus 22.5 hours"
+    },
+    {
+      "text": "Bradycardia occurred in 5 patients (7.6%) receiving midodrine and in none receiving placebo."
+    }
+  ],
+  "relevance": "The trial found no clear acceleration of vasopressor withdrawal and identified bradycardia as a safety signal.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "vasopressors-inotropes"
+  ],
+  "keywords": [
+    "midodrine",
+    "vasopressor weaning",
+    "hypotension",
+    "bradycardia"
+  ],
+  "related_publications": [],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "У 136 взрослых в ОРИТ, которым не менее 24 часов требовался один внутривенный вазопрессор, сравнили пероральный мидодрин и плацебо. В основной анализ вошли 132 пациента.",
+    "findings": [
+      {
+        "text": "Медиана времени до отмены вазопрессора составила 23,5 против 22,5 часа (p = 0,62).",
+        "highlight": "23,5 против 22,5 часа"
+      },
+      {
+        "text": "Брадикардия зарегистрирована у 5 пациентов (7,6%) на мидодрине и ни у одного на плацебо."
+      }
+    ],
+    "relevance": "Убедительного ускорения отмены вазопрессора не выявлено. Брадикардия была значимым сигналом безопасности."
+  }
+}

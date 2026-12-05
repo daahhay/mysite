@@ -1,0 +1,67 @@
+{
+  "id": "akiki",
+  "title": "Initiation Strategies for Renal-Replacement Therapy in the Intensive Care Unit",
+  "acronym": "AKIKI",
+  "authors": [
+    "Gaudry S",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2016-07-14",
+  "doi": "10.1056/nejmoa1603017",
+  "pmid": "27181456",
+  "url": "https://doi.org/10.1056/nejmoa1603017",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 620,
+  "overview": "AKIKI randomized 620 ICU patients with KDIGO stage 3 AKI, ventilation or catecholamines, and no urgent renal indication to immediate treatment or delayed initiation at prespecified triggers.",
+  "findings": [
+    {
+      "text": "Estimated 60-day mortality was 48.5% with early initiation and 49.7% with delayed initiation (P = .79).",
+      "highlight": "48.5%"
+    },
+    {
+      "text": "Forty-nine percent assigned to delayed initiation never received kidney replacement therapy."
+    }
+  ],
+  "relevance": "Monitoring for prespecified triggers avoided treatment in many patients without a significant survival difference. The trial did not enroll patients already needing emergency treatment.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "renal-replacement",
+    "acute-kidney-injury"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "AKI",
+    "KRT",
+    "renal replacement therapy",
+    "dialysis timing"
+  ],
+  "related_publications": [
+    "starrt-aki"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 620 пациентов ОИТ с ОПП 3-й стадии по KDIGO, получавших ИВЛ или катехоламины и без неотложных почечных показаний, сравнили немедленную заместительную терапию и её начало при заранее определённых критериях.",
+    "findings": [
+      {
+        "text": "Оценочная 60-дневная летальность составила 48,5% при раннем и 49,7% при отсроченном начале (p = 0,79).",
+        "highlight": "48,5%"
+      },
+      {
+        "text": "В группе отсроченного начала 49% пациентов в итоге не получили заместительную почечную терапию."
+      }
+    ],
+    "relevance": "Наблюдение с учётом заранее заданных критериев позволило многим пациентам избежать терапии без значимого различия в выживаемости. Пациенты с исходными экстренными показаниями в исследование не включались."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "danger-shock",
+  "title": "Microaxial Flow Pump or Standard Care in Infarct-Related Cardiogenic Shock",
+  "acronym": "DanGer Shock",
+  "authors": [
+    "Møller JE",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2024-04-18",
+  "doi": "10.1056/NEJMoa2312572",
+  "pmid": "38587239",
+  "url": "https://doi.org/10.1056/NEJMoa2312572",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 360,
+  "overview": "Compared Impella CP plus standard care with standard care in selected patients with STEMI-related cardiogenic shock.",
+  "findings": [
+    {
+      "text": "180-day mortality was 45.8% vs 58.5% (HR 0.74, 95% CI 0.55–0.99).",
+      "highlight": "45.8% vs 58.5%"
+    },
+    {
+      "text": "The composite safety endpoint were 24.0% vs 6.2%; renal replacement therapy was used in 41.9% vs 26.7%.",
+      "highlight": "24.0% vs 6.2%"
+    }
+  ],
+  "relevance": "The survival benefit was accompanied by more complications. Selection criteria and device expertise matter when applying the result beyond the trial.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "cardiogenic-shock"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "Impella CP",
+    "microaxial flow pump",
+    "STEMI"
+  ],
+  "related_publications": [
+    "ecls-shock",
+    "iabp-shock-ii"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "У отобранных пациентов с кардиогенным шоком при ИМ с подъёмом ST сравнили Impella CP в дополнение к стандартному лечению и стандартное лечение.",
+    "findings": [
+      {
+        "text": "180-дневная летальность составила 45,8% и 58,5% (HR 0,74; 95% ДИ 0,55–0,99).",
+        "highlight": "45,8% и 58,5%"
+      },
+      {
+        "text": "Комбинированный исход безопасности отмечен у 24,0% и 6,2%; заместительная почечная терапия потребовалась у 41,9% и 26,7%.",
+        "highlight": "24,0% и 6,2%"
+      }
+    ],
+    "relevance": "Улучшение выживаемости сопровождалось большей частотой осложнений. При переносе результатов важны критерии отбора и опыт применения устройства."
+  }
+}

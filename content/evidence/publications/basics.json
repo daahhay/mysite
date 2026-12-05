@@ -1,0 +1,63 @@
+{
+  "id": "basics",
+  "title": "Effect of Intravenous Fluid Treatment With a Balanced Solution vs 0.9% Saline Solution on Mortality in Critically Ill Patients: The BaSICS Randomized Clinical Trial",
+  "acronym": "BaSICS",
+  "authors": [
+    "Zampieri FG",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2021-08-10",
+  "doi": "10.1001/jama.2021.11684",
+  "pmid": "34375394",
+  "url": "https://doi.org/10.1001/jama.2021.11684",
+  "type": "trial",
+  "sample_size": 11052,
+  "design": "Double-blind factorial randomized trial",
+  "overview": "A factorial trial randomized 11,052 ICU patients needing fluid expansion and compared a balanced crystalloid with 0.9% saline. The fluid comparison included 10,520 analyzed patients.",
+  "findings": [
+    {
+      "text": "90-day mortality was 26.4% with the balanced solution and 27.2% with saline (adjusted HR 0.97, 95% CI 0.90–1.05).",
+      "highlight": "26.4% with the balanced solution and 27.2% with saline"
+    }
+  ],
+  "relevance": "The study found no statistically significant mortality reduction from the balanced solution. Results apply to patients similar to those enrolled.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "fluid-therapy",
+    "acute-kidney-injury"
+  ],
+  "keywords": [
+    "balanced crystalloids",
+    "saline",
+    "Plasma-Lyte",
+    "fluid bolus"
+  ],
+  "related_publications": [
+    "smart",
+    "plus"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое факториальное рандомизированное исследование",
+    "overview": "В факториальном исследовании 11 052 пациентов ОРИТ, нуждавшихся в восполнении объёма, сравнили сбалансированный кристаллоид и 0,9% NaCl. В анализ сравнения растворов вошли 10 520 пациентов.",
+    "findings": [
+      {
+        "text": "90-дневная летальность составила 26,4% на сбалансированном растворе и 27,2% на 0,9% NaCl (скорректированное ОР 0,97, 95% ДИ 0,90–1,05).",
+        "highlight": "26,4% на сбалансированном растворе и 27,2% на 0,9% NaCl"
+      }
+    ],
+    "relevance": "Статистически значимого снижения летальности на сбалансированном растворе не выявлено. Результат применим к пациентам, сходным с участниками исследования."
+  }
+}

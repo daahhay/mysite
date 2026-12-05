@@ -1,0 +1,67 @@
+{
+  "id": "remap-cap-hydrocortisone",
+  "title": "Effect of hydrocortisone on mortality in patients with severe community-acquired pneumonia: The REMAP-CAP Corticosteroid Domain Randomized Clinical Trial",
+  "acronym": "REMAP-CAP corticosteroids",
+  "authors": [
+    "REMAP-CAP Investigators"
+  ],
+  "journal": "Intensive Care Medicine",
+  "date": "2025-04-22",
+  "doi": "10.1007/s00134-025-07861-w",
+  "pmid": "40261382",
+  "url": "https://doi.org/10.1007/s00134-025-07861-w",
+  "type": "trial",
+  "sample_size": 658,
+  "design": "Adaptive platform randomized trial",
+  "overview": "The severe community-acquired pneumonia corticosteroid domain compared a fixed seven-day hydrocortisone strategy with a control strategy without routine corticosteroids.",
+  "findings": [
+    {
+      "text": "Crude 90-day mortality was 15.0% with hydrocortisone and 9.8% in controls with available outcomes. The Bayesian domain stopped for futility.",
+      "highlight": "15.0% with hydrocortisone and 9.8% in controls"
+    },
+    {
+      "text": "The primary analysis provided little support for a large mortality reduction. Smaller effects remained uncertain."
+    }
+  ],
+  "relevance": "Interpret with the platform design, imbalanced allocation and control-group steroid exposure in mind. The population and regimen differed from CAPE COD.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "pneumonia",
+    "oxygen-respiratory-support"
+  ],
+  "keywords": [
+    "hydrocortisone",
+    "community-acquired pneumonia",
+    "corticosteroids",
+    "REMAP-CAP"
+  ],
+  "related_publications": [
+    "cape-cod"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Адаптивное платформенное рандомизированное исследование",
+    "overview": "В домене кортикостероидов при тяжёлой внебольничной пневмонии сравнили фиксированный семидневный курс гидрокортизона и контроль без рутинных кортикостероидов.",
+    "findings": [
+      {
+        "text": "Среди пациентов с доступным исходом нескорректированная 90-дневная летальность составила 15,0% на гидрокортизоне и 9,8% в контроле. Домен остановили по критерию малой вероятности пользы.",
+        "highlight": "15,0% на гидрокортизоне и 9,8% в контроле"
+      },
+      {
+        "text": "Основной байесовский анализ показал малую вероятность существенного снижения летальности. Меньшие эффекты остались неопределёнными."
+      }
+    ],
+    "relevance": "При интерпретации учитывают платформенный дизайн, неравномерное распределение пациентов и применение стероидов в контроле. Популяция и схема отличались от CAPE COD."
+  }
+}

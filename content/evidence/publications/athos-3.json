@@ -1,0 +1,66 @@
+{
+  "id": "athos-3",
+  "title": "Angiotensin II for the Treatment of Vasodilatory Shock",
+  "acronym": "ATHOS-3",
+  "authors": [
+    "Khanna A",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2017-08-03",
+  "doi": "10.1056/NEJMoa1704154",
+  "pmid": "28528561",
+  "url": "https://doi.org/10.1056/NEJMoa1704154",
+  "type": "trial",
+  "sample_size": 344,
+  "design": "Double-blind randomized trial",
+  "overview": "Randomized adults with vasodilatory shock despite high-dose vasopressors to angiotensin II or placebo. Of 344 randomized, 321 received a study infusion.",
+  "findings": [
+    {
+      "text": "At 3 hours, 69.9% versus 23.4% met the blood-pressure response criterion without increasing background vasopressors (OR 7.95, 95% CI 4.76–13.3).",
+      "highlight": "69.9% versus 23.4%"
+    },
+    {
+      "text": "The 28-day mortality comparison was inconclusive (46% versus 54%, HR 0.78, 95% CI 0.57–1.07)."
+    }
+  ],
+  "relevance": "The trial established a short-term pressor response in refractory vasodilatory shock. Its mortality estimate remained uncertain.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "vasopressors-inotropes"
+  ],
+  "keywords": [
+    "angiotensin II",
+    "vasodilatory shock",
+    "catecholamines",
+    "mean arterial pressure"
+  ],
+  "related_publications": [],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "Взрослых с вазодилатационным шоком на высоких дозах вазопрессоров рандомизировали на ангиотензин II или плацебо. Из 344 пациентов исследуемый препарат получили 321.",
+    "findings": [
+      {
+        "text": "Через 3 часа критерий ответа АД без повышения дозы фоновых вазопрессоров достигнут у 69,9% против 23,4% (ОШ 7,95, 95% ДИ 4,76–13,3).",
+        "highlight": "69,9% против 23,4%"
+      },
+      {
+        "text": "28-дневная летальность статистически значимо не различалась (46% против 54%, ОР 0,78, 95% ДИ 0,57–1,07)."
+      }
+    ],
+    "relevance": "Показан краткосрочный прессорный эффект при рефрактерном вазодилатационном шоке. Влияние на летальность осталось неопределённым."
+  }
+}

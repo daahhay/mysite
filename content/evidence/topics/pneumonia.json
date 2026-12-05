@@ -1,0 +1,10 @@
+{
+  "id": "pneumonia",
+  "title": "Pneumonia in critical care",
+  "title_ru": "Пневмония в интенсивной терапии",
+  "tone": "teal",
+  "order": 53,
+  "collections": [
+    "critical-care"
+  ]
+}

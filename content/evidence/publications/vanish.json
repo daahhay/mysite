@@ -1,0 +1,71 @@
+{
+  "id": "vanish",
+  "title": "Effect of Early Vasopressin vs Norepinephrine on Kidney Failure in Patients With Septic Shock: The VANISH Randomized Clinical Trial",
+  "acronym": "VANISH",
+  "authors": [
+    "Gordon AC",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2016-08-02",
+  "doi": "10.1001/jama.2016.10485",
+  "pmid": "27483065",
+  "url": "https://doi.org/10.1001/jama.2016.10485",
+  "type": "trial",
+  "sample_size": 409,
+  "design": "Double-blind factorial randomized trial",
+  "overview": "Compared early vasopressin with norepinephrine in 409 adults with septic shock, alongside a factorial hydrocortisone comparison.",
+  "findings": [
+    {
+      "text": "Early vasopressin did not significantly increase kidney failure-free days through day 28, the primary outcome."
+    },
+    {
+      "text": "Kidney replacement therapy was used in 25.4% versus 35.3%, a secondary outcome.",
+      "highlight": "25.4% versus 35.3%"
+    }
+  ],
+  "relevance": "The dialysis signal is secondary and should be interpreted alongside the uncertain primary renal effect.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "vasopressors-inotropes",
+    "acute-kidney-injury"
+  ],
+  "keywords": [
+    "vasopressin",
+    "norepinephrine",
+    "kidney failure",
+    "renal replacement therapy"
+  ],
+  "related_publications": [
+    "vasst",
+    "oviss",
+    "vasspr"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое факториальное рандомизированное исследование",
+    "overview": "У 409 взрослых с септическим шоком сравнили раннее назначение вазопрессина и норадреналина. Факториальный дизайн также включал сравнение гидрокортизона.",
+    "findings": [
+      {
+        "text": "Число дней без почечной недостаточности до 28-го дня, первичная конечная точка, статистически значимо не различалось."
+      },
+      {
+        "text": "Заместительная почечная терапия потребовалась у 25,4% против 35,3%. Этот исход был вторичным.",
+        "highlight": "25,4% против 35,3%"
+      }
+    ],
+    "relevance": "Различие в использовании заместительной почечной терапии следует интерпретировать с учётом неопределённости первичного почечного исхода."
+  }
+}

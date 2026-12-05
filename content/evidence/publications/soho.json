@@ -1,0 +1,66 @@
+{
+  "id": "soho",
+  "title": "High-Flow or Standard Oxygen in Acute Hypoxemic Respiratory Failure",
+  "acronym": "SOHO",
+  "authors": [
+    "Frat JP",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-06-04",
+  "doi": "10.1056/nejmoa2516087",
+  "pmid": "41841715",
+  "url": "https://doi.org/10.1056/nejmoa2516087",
+  "type": "trial",
+  "design": "Multicenter open-label randomized trial",
+  "sample_size": 1116,
+  "overview": "SOHO randomized 1,116 adults with acute hypoxemic respiratory failure, respiratory rate above 25, chest infiltrates and PaO₂/FiO₂ of 200 or less to high-flow nasal oxygen or standard oxygen.",
+  "findings": [
+    {
+      "text": "28-day mortality was 14.6% in each arm (risk difference −0.05 percentage points, 95% CI −4.21 to 4.10).",
+      "highlight": "14.6%"
+    },
+    {
+      "text": "Intubation by day 28 occurred in 42.4% with high flow and 48.4% with standard oxygen (risk difference −5.93 percentage points, 95% CI −11.78 to −0.08)."
+    }
+  ],
+  "relevance": "The secondary intubation result favored high flow, while the primary mortality comparison showed no benefit. The result applies to the acute hypoxemic population that met the trial criteria.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "oxygen-respiratory-support"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "HFNC",
+    "high-flow nasal oxygen",
+    "intubation",
+    "hypoxemia"
+  ],
+  "related_publications": [
+    "florali"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое открытое рандомизированное исследование",
+    "overview": "В SOHO 1116 взрослых с острой гипоксемической дыхательной недостаточностью, частотой дыхания более 25 в минуту, лёгочным инфильтратом и PaO₂/FiO₂ не выше 200 рандомизировали на высокопоточную назальную или стандартную оксигенотерапию.",
+    "findings": [
+      {
+        "text": "28-дневная летальность составила 14,6% в обеих группах (разница рисков −0,05 процентного пункта, 95% ДИ от −4,21 до 4,10).",
+        "highlight": "14,6%"
+      },
+      {
+        "text": "К 28-м суткам интубацию выполнили у 42,4% пациентов при высокопоточной и 48,4% при стандартной подаче кислорода (разница −5,93 процентного пункта, 95% ДИ от −11,78 до −0,08)."
+      }
+    ],
+    "relevance": "Вторичный исход, интубация, встречался реже при высокопоточной терапии. Преимущества по первичному исходу летальности не показано. Результат относится к пациентам, отвечавшим критериям включения в испытание."
+  }
+}

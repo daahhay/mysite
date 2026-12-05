@@ -1,0 +1,69 @@
+{
+  "id": "vasst",
+  "title": "Vasopressin versus Norepinephrine Infusion in Patients with Septic Shock",
+  "acronym": "VASST",
+  "authors": [
+    "Russell JA",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2008-02-28",
+  "doi": "10.1056/NEJMoa067373",
+  "pmid": "18305265",
+  "url": "https://doi.org/10.1056/NEJMoa067373",
+  "type": "trial",
+  "sample_size": 778,
+  "design": "Double-blind randomized trial",
+  "overview": "Compared adding low-dose vasopressin or norepinephrine to open-label vasopressors in 778 adults with septic shock already receiving catecholamines.",
+  "findings": [
+    {
+      "text": "Mortality at 28 days was 35.4% with vasopressin and 39.3% with norepinephrine (P = 0.26).",
+      "highlight": "35.4% with vasopressin and 39.3% with norepinephrine"
+    },
+    {
+      "text": "The 90-day comparison was also inconclusive (43.9% versus 49.6%, P = 0.11)."
+    }
+  ],
+  "relevance": "The overall mortality data left the survival effect uncertain. Findings from less severe shock were subgroup observations.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "vasopressors-inotropes"
+  ],
+  "keywords": [
+    "vasopressin",
+    "norepinephrine",
+    "septic shock"
+  ],
+  "related_publications": [
+    "vanish",
+    "oviss",
+    "vasspr"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "У 778 взрослых с септическим шоком на катехоламинах сравнили добавление низкой дозы вазопрессина и норадреналина к открытой вазопрессорной терапии.",
+    "findings": [
+      {
+        "text": "28-дневная летальность составила 35,4% на вазопрессине и 39,3% на норадреналине (p = 0,26).",
+        "highlight": "35,4% на вазопрессине и 39,3% на норадреналине"
+      },
+      {
+        "text": "Различие 90-дневной летальности также было статистически незначимым (43,9% против 49,6%, p = 0,11)."
+      }
+    ],
+    "relevance": "Влияние на выживаемость в общей популяции осталось неопределённым. Результат в группе менее тяжёлого шока получен при анализе подгрупп."
+  }
+}

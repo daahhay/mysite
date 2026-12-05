@@ -1,0 +1,63 @@
+{
+  "id": "save-airway",
+  "title": "Effect of Placement of a Supraglottic Airway Device vs Endotracheal Intubation on Return of Spontaneous Circulation in Adults With Out-of-Hospital Cardiac Arrest in Taipei, Taiwan: A Cluster Randomized Clinical Trial",
+  "acronym": "SAVE",
+  "authors": [
+    "Lee AF",
+    "et al."
+  ],
+  "journal": "JAMA Network Open",
+  "date": "2022-02-18",
+  "doi": "10.1001/jamanetworkopen.2021.48871",
+  "pmid": "35179588",
+  "url": "https://doi.org/10.1001/jamanetworkopen.2021.48871",
+  "type": "trial",
+  "design": "Cluster-randomized crossover trial",
+  "overview": "Emergency medical services in Taipei compared initial endotracheal intubation with supraglottic airway placement for out-of-hospital cardiac arrest. The primary analysis included 936 adults.",
+  "findings": [
+    {
+      "text": "Sustained return of spontaneous circulation for at least 2 hours occurred in 26.9% after assignment to intubation and 25.8% after assignment to a supraglottic device. The trial did not establish superiority for the primary endpoint.",
+      "highlight": "26.9% after assignment to intubation and 25.8% after assignment to a supraglottic device"
+    }
+  ],
+  "relevance": "The choice of initial airway strategy should account for the local emergency system and operator skill. The primary outcome and device in SAVE differ from those in PART.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "airway-management",
+    "resuscitation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "out-of-hospital cardiac arrest",
+    "supraglottic airway",
+    "intubation",
+    "ROSC"
+  ],
+  "related_publications": [
+    "part-airway"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Кластерное рандомизированное перекрёстное исследование",
+    "overview": "Службы неотложной помощи Тайбэя сравнили первичную интубацию трахеи и установку надгортанного воздуховода при внебольничной остановке кровообращения. В первичный анализ вошли 936 взрослых.",
+    "findings": [
+      {
+        "text": "Устойчивое восстановление спонтанного кровообращения продолжительностью не менее 2 часов наблюдали у 26,9% в группе интубации и у 25,8% в группе надгортанного воздуховода. Превосходство по первичной конечной точке не установлено.",
+        "highlight": "26,9% в группе интубации и у 25,8% в группе надгортанного воздуховода"
+      }
+    ],
+    "relevance": "При выборе начального метода учитывают организацию догоспитальной помощи и навыки исполнителя. В SAVE и PART оценивали разные устройства и первичные конечные точки."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8857689/",
+  "sample_size": 936
+}

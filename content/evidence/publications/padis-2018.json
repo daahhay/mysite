@@ -1,0 +1,93 @@
+{
+  "id": "padis-2018",
+  "title": "Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU",
+  "acronym": "PADIS 2018",
+  "authors": [
+    "Devlin JW",
+    "et al."
+  ],
+  "journal": "Critical Care Medicine",
+  "date": "2018-09-01",
+  "doi": "10.1097/ccm.0000000000003299",
+  "pmid": "30113379",
+  "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/guidelines-for-the-prevention-and-management-of-pa",
+  "type": "guideline",
+  "design": "Clinical practice guideline",
+  "overview": "The Society of Critical Care Medicine reviewed pain, agitation and sedation, delirium, mobility, and sleep in critically ill adults.",
+  "findings": [
+    {
+      "text": "Assess pain routinely and address it before considering a sedative.",
+      "strength": "Good practice statement"
+    },
+    {
+      "text": "Favor light over deep sedation in mechanically ventilated adults.",
+      "strength": "Conditional recommendation, low-quality evidence"
+    },
+    {
+      "text": "The panel suggests propofol or dexmedetomidine over benzodiazepines for sedation during mechanical ventilation.",
+      "strength": "Conditional recommendation, low-quality evidence"
+    }
+  ],
+  "relevance": "The 2018 guideline provides the broader framework for ICU symptom management. Read it alongside the 2025 focused update for the questions that were revisited.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "sedation-analgesia",
+    "icu-delirium",
+    "icu-complications"
+  ],
+  "collections": [
+    "critical-care",
+    "guidelines"
+  ],
+  "keywords": [
+    "SCCM",
+    "pain",
+    "analgesia",
+    "light sedation",
+    "delirium",
+    "mobilization",
+    "sleep"
+  ],
+  "related_publications": [
+    "padis-2025",
+    "abcdef-bundle"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Клинические рекомендации",
+    "overview": "Общество медицины критических состояний рассмотрело ведение боли, возбуждения и седации, делирия, нарушения подвижности и сна у взрослых пациентов в критическом состоянии.",
+    "findings": [
+      {
+        "text": "Регулярно оценивайте боль и купируйте её до назначения седативного препарата.",
+        "strength": "Положение надлежащей клинической практики"
+      },
+      {
+        "text": "У взрослых на ИВЛ предпочтительна лёгкая седация по сравнению с глубокой.",
+        "strength": "Условная рекомендация, низкое качество доказательств"
+      },
+      {
+        "text": "Для седации при ИВЛ эксперты предлагают пропофол или дексмедетомидин вместо бензодиазепинов.",
+        "strength": "Условная рекомендация, низкое качество доказательств"
+      }
+    ],
+    "relevance": "Рекомендации 2018 года дают общую основу для ведения симптомов в ОРИТ. По пересмотренным вопросам их следует читать вместе с тематическим обновлением 2025 года."
+  },
+  "guideline": {
+    "organizations": [
+      "SCCM"
+    ],
+    "document_type": "Clinical practice guideline",
+    "document_type_ru": "Клинические рекомендации",
+    "version": "2018",
+    "status": "updated",
+    "reviewed": "2026-12-05"
+  }
+}

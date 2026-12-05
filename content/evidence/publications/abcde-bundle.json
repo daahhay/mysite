@@ -1,0 +1,73 @@
+{
+  "id": "abcde-bundle",
+  "title": "Effectiveness and safety of the awakening and breathing coordination, delirium monitoring/management, and early exercise/mobility bundle",
+  "acronym": "ABCDE bundle",
+  "authors": [
+    "Balas MC",
+    "et al."
+  ],
+  "journal": "Critical Care Medicine",
+  "date": "2014-05-01",
+  "doi": "10.1097/ccm.0000000000000129",
+  "pmid": "24394627",
+  "url": "https://doi.org/10.1097/ccm.0000000000000129",
+  "type": "observational",
+  "design": "Prospective before-and-after cohort",
+  "overview": "A single-center prospective before-and-after cohort evaluated adoption of the ABCDE bundle, which linked awakening and breathing trials with delirium monitoring and early mobilization.",
+  "findings": [
+    {
+      "text": "Among 187 ventilated participants, median days breathing without support were 24 after implementation versus 21 before (P = .04)."
+    },
+    {
+      "text": "In the full cohort of 296 patients, the adjusted odds ratio for delirium after implementation was 0.55 (95% CI 0.33 to 0.93).",
+      "highlight": "0.55 (95% CI 0.33 to 0.93)"
+    }
+  ],
+  "relevance": "These observations support the feasibility of a coordinated ICU care bundle. Changes over time and other confounders limit attribution of outcomes to the bundle itself.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "icu-delirium",
+    "ventilator-liberation",
+    "icu-complications"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ABCDE",
+    "ICU liberation",
+    "delirium",
+    "mobilization",
+    "SAT",
+    "SBT"
+  ],
+  "related_publications": [
+    "abc-sat-sbt",
+    "abcdef-bundle"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Проспективное когортное исследование до и после внедрения",
+    "overview": "Одноцентровое проспективное когортное исследование сравнивало периоды до и после внедрения комплекса ABCDE с пробами пробуждения и самостоятельного дыхания, мониторингом делирия и ранней мобилизацией.",
+    "findings": [
+      {
+        "text": "У 187 пациентов на ИВЛ медиана дней без респираторной поддержки составила 24 после внедрения и 21 до него (p = 0,04)."
+      },
+      {
+        "text": "В общей когорте из 296 пациентов скорректированное отношение шансов делирия после внедрения составило 0,55 (95% ДИ от 0,33 до 0,93).",
+        "highlight": "0,55 (95% ДИ от 0,33 до 0,93)"
+      }
+    ],
+    "relevance": "Исследование показало возможность внедрения согласованного комплекса мероприятий. Временные изменения и другие смешивающие факторы ограничивают причинную интерпретацию."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4105208/",
+  "sample_size": 296
+}

@@ -1,0 +1,66 @@
+{
+  "id": "optima-cc",
+  "title": "Epinephrine Versus Norepinephrine for Cardiogenic Shock After Acute Myocardial Infarction",
+  "acronym": "OPTIMA-CC",
+  "authors": [
+    "Levy B",
+    "et al."
+  ],
+  "journal": "Journal of the American College of Cardiology",
+  "date": "2018-07-10",
+  "doi": "10.1016/j.jacc.2018.04.051",
+  "pmid": "29976291",
+  "url": "https://doi.org/10.1016/j.jacc.2018.04.051",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 57,
+  "overview": "Compared epinephrine and norepinephrine in cardiogenic shock after acute myocardial infarction. Cardiac index was the efficacy endpoint and refractory shock the safety endpoint.",
+  "findings": [
+    {
+      "text": "Cardiac index did not differ significantly over 72 hours (P=0.43).",
+      "highlight": "P=0.43"
+    },
+    {
+      "text": "Refractory shock occurred in 37% with epinephrine and 7% with norepinephrine, prompting early termination.",
+      "highlight": "37% with epinephrine and 7%"
+    }
+  ],
+  "relevance": "The early safety signal informs pressor selection after infarction. The small trial does not provide a precise survival estimate.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "cardiogenic-shock"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "epinephrine",
+    "norepinephrine",
+    "vascular support",
+    "myocardial infarction"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "При кардиогенном шоке после острого инфаркта миокарда сравнили адреналин и норадреналин. Эффективность оценивали по динамике сердечного индекса, безопасность по развитию рефрактерного шока.",
+    "findings": [
+      {
+        "text": "Динамика сердечного индекса за 72 часа статистически значимо не различалась (p=0,43).",
+        "highlight": "p=0,43"
+      },
+      {
+        "text": "Рефрактерный шок возник у 37% пациентов на адреналине и у 7% на норадреналине, что привело к досрочному прекращению исследования.",
+        "highlight": "37% пациентов на адреналине и у 7%"
+      }
+    ],
+    "relevance": "Сигнал небезопасности учитывают при выборе вазопрессора после инфаркта. Небольшой размер исследования ограничивает точность оценки выживаемости."
+  }
+}

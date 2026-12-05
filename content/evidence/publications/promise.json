@@ -1,0 +1,63 @@
+{
+  "id": "promise",
+  "title": "Trial of Early, Goal-Directed Resuscitation for Septic Shock",
+  "acronym": "ProMISe",
+  "authors": [
+    "Mouncey PR",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2015-04-02",
+  "doi": "10.1056/NEJMoa1500896",
+  "pmid": "25776532",
+  "url": "https://doi.org/10.1056/NEJMoa1500896",
+  "type": "trial",
+  "sample_size": 1260,
+  "design": "Open-label randomized trial",
+  "overview": "Randomized 1,260 adults with early septic shock in English emergency departments to early goal-directed therapy or usual resuscitation. Participants had received intravenous antibiotics and adequate initial fluids.",
+  "findings": [
+    {
+      "text": "At day 90, mortality was 29.5% with early goal-directed therapy and 29.2% with usual care (RR 1.01, 95% CI 0.85–1.20).",
+      "highlight": "RR 1.01"
+    }
+  ],
+  "relevance": "The mortality comparison left the incremental value of the original protocol uncertain in a setting where initial treatment had already begun.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "fluid-therapy"
+  ],
+  "keywords": [
+    "early goal-directed therapy",
+    "EGDT",
+    "sepsis resuscitation"
+  ],
+  "related_publications": [
+    "rivers-egdt",
+    "process",
+    "arise"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Открытое рандомизированное исследование",
+    "overview": "В отделениях неотложной помощи Англии 1 260 взрослых с ранним септическим шоком распределили между ранней целенаправленной терапией и обычной помощью. Пациенты уже получили внутривенные антибиотики и достаточный начальный объём жидкости.",
+    "findings": [
+      {
+        "text": "90-дневная летальность составила 29,5% при целенаправленной терапии и 29,2% при обычной помощи (относительный риск 1,01, 95% ДИ 0,85–1,20).",
+        "highlight": "относительный риск 1,01"
+      }
+    ],
+    "relevance": "Дополнительная польза исходного протокола по выживаемости в условиях уже начатого лечения осталась неопределённой."
+  }
+}

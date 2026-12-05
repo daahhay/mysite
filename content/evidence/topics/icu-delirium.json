@@ -1,0 +1,10 @@
+{
+  "id": "icu-delirium",
+  "title": "ICU delirium",
+  "title_ru": "Делирий в интенсивной терапии",
+  "tone": "slate",
+  "order": 76,
+  "collections": [
+    "critical-care"
+  ]
+}

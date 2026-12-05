@@ -1,0 +1,67 @@
+{
+  "id": "cesar",
+  "title": "Efficacy and economic assessment of conventional ventilatory support versus extracorporeal membrane oxygenation for severe adult respiratory failure (CESAR): a multicentre randomised controlled trial",
+  "acronym": "CESAR",
+  "authors": [
+    "Peek GJ",
+    "et al."
+  ],
+  "journal": "The Lancet",
+  "date": "2009-10-17",
+  "doi": "10.1016/s0140-6736(09)61069-2",
+  "pmid": "19762075",
+  "url": "https://doi.org/10.1016/s0140-6736(09)61069-2",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 180,
+  "overview": "A UK trial randomized 180 adults with potentially reversible severe respiratory failure to referral for consideration of ECMO at a specialist center or continued conventional care.",
+  "findings": [
+    {
+      "text": "Six-month survival without severe disability was 63% after referral and 47% with conventional care (P = .03).",
+      "highlight": "63%"
+    },
+    {
+      "text": "Only 68 of the 90 patients assigned to referral actually received ECMO."
+    }
+  ],
+  "relevance": "The result supports a specialist-center referral strategy in selected patients. The comparison includes the care bundle at that center and cannot isolate the effect of ECMO itself.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ecmo",
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ECMO",
+    "respiratory failure",
+    "specialist center",
+    "referral"
+  ],
+  "related_publications": [
+    "eolia"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В британском исследовании 180 взрослых с потенциально обратимой тяжёлой дыхательной недостаточностью рандомизировали на перевод в специализированный центр для рассмотрения ЭКМО или продолжение обычного лечения.",
+    "findings": [
+      {
+        "text": "Через шесть месяцев выживаемость без тяжёлой инвалидности составила 63% после направления в центр и 47% при обычном лечении (p = 0,03).",
+        "highlight": "63%"
+      },
+      {
+        "text": "ЭКМО фактически получили 68 из 90 пациентов, распределённых в группу перевода."
+      }
+    ],
+    "relevance": "Результат поддерживает направление отобранных пациентов в специализированный центр. Сравнение включает весь комплекс помощи в центре и не позволяет выделить эффект самой ЭКМО."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "ardsnet-arma",
+  "title": "Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome",
+  "acronym": "ARDSNet ARMA",
+  "authors": [
+    "Acute Respiratory Distress Syndrome Network"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2000-05-04",
+  "doi": "10.1056/nejm200005043421801",
+  "pmid": "10793162",
+  "url": "https://doi.org/10.1056/nejm200005043421801",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 861,
+  "overview": "In 861 ventilated patients with acute lung injury or ARDS, the investigators compared an initial tidal volume of 6 mL/kg predicted body weight and a plateau pressure limit of 30 cm H₂O with 12 mL/kg and a 50 cm H₂O limit.",
+  "findings": [
+    {
+      "text": "Mortality before discharge home with unassisted breathing was 31.0% with lower tidal volumes and 39.8% with traditional volumes (P = .007).",
+      "highlight": "31.0%"
+    },
+    {
+      "text": "Patients averaged 12 versus 10 days free of ventilation through day 28 (P = .007)."
+    }
+  ],
+  "relevance": "Established lung-protective ventilation as the reference strategy for ARDS. The trial compared strategies that differed in both tidal volume and pressure limits.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ARDS",
+    "ALI",
+    "lung-protective ventilation",
+    "tidal volume",
+    "plateau pressure"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 861 пациента с острым повреждением лёгких или ОРДС на ИВЛ сравнили начальный дыхательный объём 6 мл/кг предсказанной массы тела и ограничение давления плато 30 см вод. ст. с объёмом 12 мл/кг и пределом 50 см вод. ст.",
+    "findings": [
+      {
+        "text": "Летальность до выписки домой с самостоятельным дыханием составила 31,0% при низком объёме и 39,8% при традиционном объёме (p = 0,007).",
+        "highlight": "31,0%"
+      },
+      {
+        "text": "К 28-м суткам среднее число дней без ИВЛ составило 12 и 10 соответственно (p = 0,007)."
+      }
+    ],
+    "relevance": "Исследование заложило основу протективной вентиляции при ОРДС. Сравниваемые стратегии различались и дыхательным объёмом, и пределами давления."
+  }
+}

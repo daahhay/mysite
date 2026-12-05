@@ -1,0 +1,62 @@
+{
+  "id": "process",
+  "title": "A Randomized Trial of Protocol-Based Care for Early Septic Shock",
+  "acronym": "ProCESS",
+  "authors": [
+    "ProCESS Investigators"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2014-05-01",
+  "doi": "10.1056/NEJMoa1401602",
+  "pmid": "24635773",
+  "url": "https://doi.org/10.1056/NEJMoa1401602",
+  "type": "trial",
+  "sample_size": 1341,
+  "design": "Open-label randomized trial",
+  "overview": "Randomized 1,341 adults with early septic shock at 31 US emergency departments to protocol-based early goal-directed therapy, protocol-based standard therapy, or usual care.",
+  "findings": [
+    {
+      "text": "In-hospital mortality by day 60 was 21.0%, 18.2%, and 18.9%, respectively. The relative risk for the two protocol groups combined versus usual care was 1.04 (95% CI 0.82–1.31).",
+      "highlight": "21.0%, 18.2%, and 18.9%"
+    }
+  ],
+  "relevance": "The trial found no clear survival gain from either protocol over contemporaneous usual care in these emergency departments.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "fluid-therapy"
+  ],
+  "keywords": [
+    "early goal-directed therapy",
+    "EGDT",
+    "protocolized resuscitation"
+  ],
+  "related_publications": [
+    "rivers-egdt",
+    "arise",
+    "promise"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Открытое рандомизированное исследование",
+    "overview": "У 1 341 взрослого с ранним септическим шоком в 31 отделении неотложной помощи США сравнили протокольную раннюю целенаправленную терапию, протокольную стандартную терапию и обычную помощь.",
+    "findings": [
+      {
+        "text": "Госпитальная летальность к 60-му дню составила 21,0%, 18,2% и 18,9% соответственно. Относительный риск для двух протокольных групп вместе против обычной помощи составил 1,04 (95% ДИ 0,82–1,31).",
+        "highlight": "21,0%, 18,2% и 18,9%"
+      }
+    ],
+    "relevance": "Убедительного преимущества любого из двух протоколов по выживаемости перед обычной помощью того же периода не выявлено."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "gastrointestinal-bleeding",
+  "title": "Gastrointestinal bleeding",
+  "title_ru": "Желудочно-кишечные кровотечения",
+  "tone": "rose",
+  "order": 104,
+  "collections": [
+    "critical-care"
+  ]
+}

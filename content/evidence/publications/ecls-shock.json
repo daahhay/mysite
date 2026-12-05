@@ -1,0 +1,68 @@
+{
+  "id": "ecls-shock",
+  "title": "Extracorporeal Life Support in Infarct-Related Cardiogenic Shock",
+  "acronym": "ECLS-SHOCK",
+  "authors": [
+    "Thiele H",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2023-10-05",
+  "doi": "10.1056/NEJMoa2307227",
+  "pmid": "37634145",
+  "url": "https://doi.org/10.1056/NEJMoa2307227",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 420,
+  "overview": "Compared early extracorporeal life support plus usual care with usual care in infarct-related cardiogenic shock when early revascularization was planned.",
+  "findings": [
+    {
+      "text": "30-day all-cause mortality was 47.8% with early ECLS and 49.0% with usual care (RR 0.98, 95% CI 0.80–1.19).",
+      "highlight": "47.8% with early ECLS and 49.0%"
+    },
+    {
+      "text": "Moderate or severe bleeding occurred in 23.4% vs 9.6% and vascular complications requiring intervention in 11.0% vs 3.8%.",
+      "highlight": "23.4% vs 9.6%"
+    }
+  ],
+  "relevance": "Routine early support increased important complications in this population. The mortality comparison showed no statistically significant benefit.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "cardiogenic-shock"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "VA-ECMO",
+    "ECLS",
+    "mechanical circulatory support"
+  ],
+  "related_publications": [
+    "iabp-shock-ii",
+    "danger-shock"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "При кардиогенном шоке вследствие инфаркта с запланированной ранней реваскуляризацией сравнили раннюю экстракорпоральную поддержку в дополнение к стандартному лечению и стандартное лечение.",
+    "findings": [
+      {
+        "text": "30-дневная летальность составила 47,8% при ранней экстракорпоральной поддержке и 49,0% при стандартном лечении (ОР 0,98; 95% ДИ 0,80–1,19).",
+        "highlight": "47,8%"
+      },
+      {
+        "text": "Умеренные или тяжёлые кровотечения отмечены у 23,4% и 9,6%, сосудистые осложнения с необходимостью вмешательства у 11,0% и 3,8%.",
+        "highlight": "23,4% и 9,6%"
+      }
+    ],
+    "relevance": "В этой популяции ранняя рутинная поддержка повысила частоту значимых осложнений. Статистически значимого снижения летальности не выявлено."
+  }
+}

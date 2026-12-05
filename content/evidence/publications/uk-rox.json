@@ -1,0 +1,65 @@
+{
+  "id": "uk-rox",
+  "title": "Conservative Oxygen Therapy in Mechanically Ventilated Critically Ill Adult Patients: The UK-ROX Randomized Clinical Trial",
+  "acronym": "UK-ROX",
+  "authors": [
+    "Martin DS",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2025-08-05",
+  "doi": "10.1001/jama.2025.9663",
+  "pmid": "40501321",
+  "url": "https://doi.org/10.1001/jama.2025.9663",
+  "type": "trial",
+  "design": "Pragmatic multicenter randomized trial",
+  "sample_size": 16500,
+  "overview": "UK-ROX compared oxygen titration to SpO₂ 90% (range 88–92%) with usual oxygen therapy in 16,500 adults on invasive ventilation at 97 UK ICUs.",
+  "findings": [
+    {
+      "text": "90-day mortality was 35.4% with conservative oxygen and 34.9% with usual care (adjusted risk difference 0.7 percentage points, 95% CI −0.7 to 2.0).",
+      "highlight": "35.4%"
+    },
+    {
+      "text": "Supplemental oxygen exposure was 29% lower with the conservative strategy."
+    }
+  ],
+  "relevance": "The lower target reduced oxygen exposure, without showing a survival advantage over usual care in this broad ventilated population.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "oxygen-respiratory-support",
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "oxygen target",
+    "SpO2",
+    "conservative oxygen",
+    "mechanical ventilation"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Прагматическое многоцентровое рандомизированное исследование",
+    "overview": "В 97 отделениях Великобритании у 16 500 взрослых на инвазивной ИВЛ сравнили титрование кислорода до SpO₂ 90% (диапазон 88–92%) и обычную оксигенотерапию.",
+    "findings": [
+      {
+        "text": "90-дневная летальность составила 35,4% при консервативной стратегии и 34,9% при обычной помощи (скорректированная разница 0,7 процентного пункта, 95% ДИ от −0,7 до 2,0).",
+        "highlight": "35,4%"
+      },
+      {
+        "text": "Экспозиция дополнительного кислорода при консервативной стратегии была на 29% ниже."
+      }
+    ],
+    "relevance": "Более низкая цель уменьшила экспозицию кислорода, но не показала преимущества по выживаемости в широкой популяции пациентов на ИВЛ."
+  }
+}

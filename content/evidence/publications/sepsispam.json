@@ -1,0 +1,66 @@
+{
+  "id": "sepsispam",
+  "title": "High versus Low Blood-Pressure Target in Patients with Septic Shock",
+  "acronym": "SEPSISPAM",
+  "authors": [
+    "Asfar P",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2014-04-24",
+  "doi": "10.1056/NEJMoa1312173",
+  "pmid": "24635770",
+  "url": "https://doi.org/10.1056/NEJMoa1312173",
+  "type": "trial",
+  "sample_size": 776,
+  "design": "Open-label randomized trial",
+  "overview": "Randomized 776 adults with septic shock to a mean arterial pressure target of 80–85 or 65–70 mm Hg.",
+  "findings": [
+    {
+      "text": "At day 28, mortality was 36.6% with the higher target and 34.0% with the lower target (HR 1.07, 95% CI 0.84–1.38).",
+      "highlight": "36.6% with the higher target and 34.0% with the lower target"
+    },
+    {
+      "text": "New atrial fibrillation occurred more often with the higher target."
+    }
+  ],
+  "relevance": "Higher pressure targets did not show a survival advantage. Target choice requires consideration of comorbidity and the adverse effects of vasopressors.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "vasopressors-inotropes",
+    "hemodynamic-monitoring"
+  ],
+  "keywords": [
+    "mean arterial pressure",
+    "vasopressors",
+    "atrial fibrillation"
+  ],
+  "related_publications": [],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Открытое рандомизированное исследование",
+    "overview": "У 776 взрослых с септическим шоком сравнили цели среднего артериального давления 80–85 и 65–70 мм рт. ст.",
+    "findings": [
+      {
+        "text": "28-дневная летальность при высокой и низкой цели составила 36,6% и 34,0% соответственно (ОР 1,07, 95% ДИ 0,84–1,38).",
+        "highlight": "36,6% и 34,0%"
+      },
+      {
+        "text": "Новые эпизоды фибрилляции предсердий чаще возникали при более высокой цели."
+      }
+    ],
+    "relevance": "Преимущества более высокой цели по выживаемости не выявлено. При индивидуальном выборе цели учитывают сопутствующие заболевания и нежелательные эффекты вазопрессоров."
+  }
+}

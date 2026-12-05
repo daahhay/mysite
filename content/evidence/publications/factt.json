@@ -1,0 +1,64 @@
+{
+  "id": "factt",
+  "title": "Comparison of two fluid-management strategies in acute lung injury",
+  "acronym": "FACTT",
+  "authors": [
+    "NHLBI ARDS Clinical Trials Network"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2006-06-15",
+  "doi": "10.1056/nejmoa062200",
+  "pmid": "16714767",
+  "url": "https://doi.org/10.1056/nejmoa062200",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 1000,
+  "overview": "In 1,000 ventilated patients with acute lung injury, the ARDS Network compared protocolized conservative and liberal fluid management over seven days.",
+  "findings": [
+    {
+      "text": "60-day mortality was 25.5% with conservative management and 28.4% with liberal management (P = .30)."
+    },
+    {
+      "text": "The conservative group averaged 14.6 ventilator-free days through day 28, compared with 12.1 in the liberal group (P < .001).",
+      "highlight": "14.6 ventilator-free days"
+    }
+  ],
+  "relevance": "A conservative fluid strategy improved ventilator-free days in this population. The intervention protocol applied after hemodynamic stabilization.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ards-ventilation",
+    "fluid-therapy"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ARDS",
+    "acute lung injury",
+    "fluid balance",
+    "conservative fluid strategy"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 1000 пациентов на ИВЛ с острым повреждением лёгких сравнили консервативную и либеральную стратегии ведения жидкостного баланса в течение семи дней.",
+    "findings": [
+      {
+        "text": "60-дневная летальность составила 25,5% при консервативной и 28,4% при либеральной стратегии (p = 0,30)."
+      },
+      {
+        "text": "К 28-м суткам среднее число дней без ИВЛ составило 14,6 в консервативной группе и 12,1 в либеральной (p < 0,001).",
+        "highlight": "14,6"
+      }
+    ],
+    "relevance": "Консервативная стратегия увеличила число дней без ИВЛ. Протокол применялся после стабилизации гемодинамики."
+  }
+}

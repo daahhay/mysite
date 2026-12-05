@@ -1,0 +1,67 @@
+{
+  "id": "villanueva-ugib",
+  "title": "Transfusion strategies for acute upper gastrointestinal bleeding",
+  "acronym": "Villanueva transfusion trial",
+  "authors": [
+    "Villanueva C",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2013-01-03",
+  "doi": "10.1056/NEJMoa1211801",
+  "pmid": "23281973",
+  "url": "https://doi.org/10.1056/NEJMoa1211801",
+  "type": "trial",
+  "design": "Randomized trial",
+  "sample_size": 921,
+  "overview": "Compared red-cell transfusion triggers below 7 g/dL and below 9 g/dL in severe acute upper gastrointestinal bleeding.",
+  "findings": [
+    {
+      "text": "Six-week survival was 95% with the restrictive strategy and 91% with the liberal strategy (HR for death 0.55, 95% CI 0.33–0.92).",
+      "highlight": "95% with the restrictive strategy and 91%"
+    },
+    {
+      "text": "Further bleeding occurred in 10% vs 16%.",
+      "highlight": "10% vs 16%"
+    }
+  ],
+  "relevance": "Supports a restrictive approach in eligible acute upper GI bleeding patients. Individual bleeding severity and excluded patient groups affect applicability.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "gastrointestinal-bleeding"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "transfusion",
+    "hemoglobin",
+    "upper GI bleeding"
+  ],
+  "related_publications": [
+    "tricc"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное исследование",
+    "overview": "При тяжёлом остром кровотечении из верхних отделов ЖКТ сравнили трансфузионные пороги гемоглобина ниже 7 и ниже 9 г/дл.",
+    "findings": [
+      {
+        "text": "Выживаемость через шесть недель составила 95% при рестриктивной и 91% при либеральной стратегии (HR смерти 0,55; 95% ДИ 0,33–0,92).",
+        "highlight": "95% при рестриктивной и 91%"
+      },
+      {
+        "text": "Повторное кровотечение возникло у 10% и 16%.",
+        "highlight": "10% и 16%"
+      }
+    ],
+    "relevance": "Результаты поддерживают рестриктивную стратегию у пациентов, соответствующих критериям исследования. Применимость зависит от тяжести кровотечения и критериев исключения."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "trauma-hemorrhage",
+  "title": "Traumatic hemorrhage",
+  "title_ru": "Травматическое кровотечение",
+  "tone": "rose",
+  "order": 106,
+  "collections": [
+    "critical-care"
+  ]
+}

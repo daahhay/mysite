@@ -1,0 +1,65 @@
+{
+  "id": "arrest",
+  "title": "Advanced reperfusion strategies for patients with out-of-hospital cardiac arrest and refractory ventricular fibrillation (ARREST): a phase 2, single centre, open-label, randomised controlled trial",
+  "acronym": "ARREST",
+  "authors": [
+    "Yannopoulos D",
+    "et al."
+  ],
+  "journal": "The Lancet",
+  "date": "2020-12-05",
+  "doi": "10.1016/S0140-6736(20)32338-2",
+  "pmid": "33197396",
+  "url": "https://doi.org/10.1016/S0140-6736(20)32338-2",
+  "type": "trial",
+  "design": "Single-center phase 2 randomized trial",
+  "sample_size": 30,
+  "overview": "Single-center phase 2 trial of early ECMO-facilitated resuscitation versus standard ACLS in selected out-of-hospital arrests with refractory ventricular fibrillation.",
+  "findings": [
+    {
+      "text": "Survival to discharge was 6/14 (43%) after ECMO-facilitated resuscitation and 1/15 (7%) with standard care.",
+      "highlight": "6/14 (43%)"
+    },
+    {
+      "text": "The trial stopped at its first planned interim assessment after randomizing 30 patients.",
+      "highlight": "30 patients"
+    }
+  ],
+  "relevance": "The favorable discharge outcome was observed in a small, fast-transfer population at an experienced center. Applicability depends on selection and local systems of care.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "resuscitation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ECPR",
+    "ECMO",
+    "refractory ventricular fibrillation"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Одноцентровое рандомизированное исследование II фазы",
+    "overview": "В одноцентровом исследовании II фазы у отобранных пациентов с внебольничной остановкой кровообращения и рефрактерной фибрилляцией желудочков сравнили раннюю реанимацию с ЭКМО и стандартную расширенную реанимацию.",
+    "findings": [
+      {
+        "text": "До выписки выжили 6 из 14 пациентов (43%) в группе ЭКМО и 1 из 15 (7%) в группе стандартной помощи.",
+        "highlight": "43%"
+      },
+      {
+        "text": "Исследование остановили при первом запланированном промежуточном анализе после рандомизации 30 пациентов.",
+        "highlight": "30 пациентов"
+      }
+    ],
+    "relevance": "Благоприятный результат при выписке получен в небольшой выборке с быстрой транспортировкой в опытный центр. Применимость зависит от отбора пациентов и организации помощи."
+  }
+}

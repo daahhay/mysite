@@ -1,0 +1,66 @@
+{
+  "id": "rose",
+  "title": "Early Neuromuscular Blockade in the Acute Respiratory Distress Syndrome",
+  "acronym": "ROSE",
+  "authors": [
+    "NHLBI PETAL Clinical Trials Network"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2019-05-23",
+  "doi": "10.1056/nejmoa1901686",
+  "pmid": "31112383",
+  "url": "https://doi.org/10.1056/nejmoa1901686",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 1006,
+  "overview": "In 1,006 patients with early moderate-to-severe ARDS managed with higher PEEP, early cisatracurium plus deep sedation was compared with usual care using lighter sedation targets.",
+  "findings": [
+    {
+      "text": "90-day in-hospital mortality was 42.5% with early blockade and 42.8% with usual care (difference −0.3 percentage points, 95% CI −6.4 to 5.9).",
+      "highlight": "42.5%"
+    },
+    {
+      "text": "Cardiovascular adverse events were more frequent in the early-blockade group. The trial stopped for futility."
+    }
+  ],
+  "relevance": "Routine early paralysis with deep sedation offered no survival advantage over the usual-care protocol studied. Individual indications for neuromuscular blockade remain a separate question.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "neuromuscular-blockade",
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ARDS",
+    "cisatracurium",
+    "sedation",
+    "paralysis"
+  ],
+  "related_publications": [
+    "acurasys"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 1006 пациентов с ранним ОРДС средней и тяжёлой степени, вентилируемых с повышенным ПДКВ, сравнили раннее введение цисатракурия с глубокой седацией и стандартное лечение с более лёгкой седацией.",
+    "findings": [
+      {
+        "text": "90-дневная внутрибольничная летальность составила 42,5% при ранней миорелаксации и 42,8% при стандартном лечении (разница −0,3 процентного пункта, 95% ДИ от −6,4 до 5,9).",
+        "highlight": "42,5%"
+      },
+      {
+        "text": "Сердечно-сосудистые нежелательные явления чаще возникали при ранней миорелаксации. Испытание прекратили ввиду малой вероятности установления пользы."
+      }
+    ],
+    "relevance": "Плановая ранняя миорелаксация с глубокой седацией не увеличила выживаемость при сравнении с изученным протоколом стандартного лечения. Индивидуальные показания к миорелаксации оцениваются отдельно."
+  }
+}

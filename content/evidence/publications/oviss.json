@@ -1,0 +1,69 @@
+{
+  "id": "oviss",
+  "title": "Optimal Vasopressin Initiation in Septic Shock: The OVISS Reinforcement Learning Study",
+  "acronym": "OVISS",
+  "authors": [
+    "Kalimouttou A",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2025-05-20",
+  "doi": "10.1001/jama.2025.3046",
+  "pmid": "40098600",
+  "url": "https://doi.org/10.1001/jama.2025.3046",
+  "type": "observational",
+  "sample_size": 14453,
+  "design": "Observational model development and validation",
+  "overview": "Derived a reinforcement-learning rule for vasopressin initiation from 3,608 adults with septic shock and evaluated it in held-out and external data. The analysis covered 14,453 patients.",
+  "findings": [
+    {
+      "text": "In the retrospective analysis, initiation aligned with the learned rule was associated with lower hospital mortality (adjusted OR 0.81, 95% CI 0.73–0.91).",
+      "highlight": "adjusted OR 0.81"
+    },
+    {
+      "text": "The association was consistent across the external validation data sets."
+    }
+  ],
+  "relevance": "This was an observational model. Confounding and treatment-selection effects limit inference about the benefit of adopting the rule.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "sepsis-septic-shock",
+    "vasopressors-inotropes"
+  ],
+  "keywords": [
+    "vasopressin timing",
+    "reinforcement learning",
+    "septic shock"
+  ],
+  "related_publications": [
+    "vasst",
+    "vanish",
+    "vasspr"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Наблюдательная разработка и валидация модели",
+    "overview": "По данным 3 608 взрослых с септическим шоком разработали правило назначения вазопрессина методом обучения с подкреплением и проверили его на внутренней и внешних выборках. Всего анализ охватил 14 453 пациента.",
+    "findings": [
+      {
+        "text": "Соответствие назначения правилу было связано с меньшей госпитальной летальностью (скорректированное ОШ 0,81, 95% ДИ 0,73–0,91).",
+        "highlight": "ОШ 0,81"
+      },
+      {
+        "text": "Связь сохранялась во внешних валидационных выборках."
+      }
+    ],
+    "relevance": "Смешение и выбор лечения ограничивают причинную интерпретацию этой наблюдательной ассоциации."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "dose",
+  "title": "Diuretic strategies in patients with acute decompensated heart failure",
+  "acronym": "DOSE",
+  "authors": [
+    "Felker GM",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2011-03-03",
+  "doi": "10.1056/NEJMoa1005419",
+  "pmid": "21366472",
+  "url": "https://doi.org/10.1056/NEJMoa1005419",
+  "type": "trial",
+  "design": "Double-blind factorial randomized trial",
+  "sample_size": 308,
+  "overview": "A factorial trial in acute decompensated heart failure compared intermittent versus continuous intravenous furosemide and two dose strategies.",
+  "findings": [
+    {
+      "text": "Symptoms and creatinine change at 72 hours were co-primary outcomes. Neither comparison showed a statistically significant difference in either co-primary outcome.",
+      "highlight": "72 hours"
+    },
+    {
+      "text": "The higher-dose strategy achieved greater diuresis on secondary measures and was associated with transient worsening of renal function.",
+      "highlight": "greater diuresis"
+    }
+  ],
+  "relevance": "Supports individual titration with monitoring of decongestion and renal function in acute heart failure.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "fluid-therapy"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "acute heart failure",
+    "diuresis",
+    "furosemide",
+    "loop diuretics"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое факториальное рандомизированное исследование",
+    "overview": "При острой декомпенсации сердечной недостаточности факториальное исследование сравнивало болюсное и непрерывное внутривенное введение фуросемида и два режима дозирования.",
+    "findings": [
+      {
+        "text": "Сопервичными исходами были симптомы и изменение креатинина за 72 часа. В обоих сравнениях статистически значимой разницы по этим исходам не выявлено.",
+        "highlight": "72 часа"
+      },
+      {
+        "text": "При более высокой дозе диурез был выраженнее по вторичным показателям. Отмечалось временное ухудшение функции почек.",
+        "highlight": "диурез был выраженнее"
+      }
+    ],
+    "relevance": "При острой сердечной недостаточности результаты помогают выбирать схему с учётом динамики застоя и функции почек."
+  }
+}

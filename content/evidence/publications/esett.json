@@ -1,0 +1,66 @@
+{
+  "id": "esett",
+  "title": "Randomized Trial of Three Anticonvulsant Medications for Status Epilepticus",
+  "acronym": "ESETT",
+  "authors": [
+    "Kapur J",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2019-11-28",
+  "doi": "10.1056/NEJMoa1905795",
+  "pmid": "31774955",
+  "url": "https://doi.org/10.1056/NEJMoa1905795",
+  "type": "trial",
+  "design": "Blinded adaptive randomized trial",
+  "sample_size": 384,
+  "overview": "Compared intravenous levetiracetam, fosphenytoin and valproate in children and adults with convulsive status epilepticus persisting after benzodiazepines.",
+  "findings": [
+    {
+      "text": "Seizure cessation with improved consciousness by 60 minutes and without additional anticonvulsants occurred in 47%, 45% and 46%, respectively.",
+      "highlight": "47%, 45% and 46%"
+    },
+    {
+      "text": "An interim analysis met the prespecified futility rule for finding superiority or inferiority.",
+      "highlight": "futility rule"
+    }
+  ],
+  "relevance": "About half of participants met the clinical endpoint with each option. Selection can reflect the patient’s contraindications and the drugs’ safety profiles.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "neurocritical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "status epilepticus",
+    "levetiracetam",
+    "fosphenytoin",
+    "valproate"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Слепое адаптивное рандомизированное исследование",
+    "overview": "У детей и взрослых с судорожным эпилептическим статусом, сохранявшимся после введения бензодиазепинов, сравнили внутривенный леветирацетам, фосфенитоин и вальпроат.",
+    "findings": [
+      {
+        "text": "Прекращение судорог с улучшением сознания к 60-й минуте без дополнительных противосудорожных препаратов отмечено у 47%, 45% и 46% соответственно.",
+        "highlight": "47%, 45% и 46%"
+      },
+      {
+        "text": "Промежуточный анализ достиг заранее установленного критерия прекращения из-за малой вероятности выявить превосходство или худший эффект.",
+        "highlight": "заранее установленного критерия"
+      }
+    ],
+    "relevance": "Примерно половина пациентов в каждой группе достигла клинической конечной точки. Выбор препарата учитывает противопоказания и профиль безопасности."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "ventilator-liberation",
+  "title": "Liberation from mechanical ventilation",
+  "title_ru": "Отлучение от искусственной вентиляции лёгких",
+  "tone": "teal",
+  "order": 56,
+  "collections": [
+    "critical-care"
+  ]
+}

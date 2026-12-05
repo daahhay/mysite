@@ -1,0 +1,64 @@
+{
+  "id": "preoxi",
+  "title": "Noninvasive Ventilation for Preoxygenation during Emergency Intubation",
+  "acronym": "PREOXI",
+  "authors": [
+    "Gibbs KW",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2024-06-20",
+  "doi": "10.1056/nejmoa2313680",
+  "pmid": "38869091",
+  "url": "https://doi.org/10.1056/nejmoa2313680",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "overview": "The study enrolled 1,301 critically ill adults and compared noninvasive ventilation with an oxygen mask for preoxygenation before emergency tracheal intubation.",
+  "findings": [
+    {
+      "text": "Oxygen saturation below 85% during the peri-intubation interval occurred in 9.1% with noninvasive ventilation and 18.5% with an oxygen mask (absolute difference −9.4 percentage points, 95% CI −13.2 to −5.6).",
+      "highlight": "9.1% with noninvasive ventilation and 18.5% with an oxygen mask"
+    }
+  ],
+  "relevance": "Noninvasive ventilation improved preoxygenation in eligible critically ill adults in emergency departments and ICUs. Applicability depends on the feasibility of a noninvasive mask and the urgency of intubation.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "airway-management"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "preoxygenation",
+    "hypoxemia",
+    "noninvasive ventilation",
+    "oxygen mask",
+    "intubation"
+  ],
+  "related_publications": [
+    "rsi-ketamine-etomidate",
+    "device"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "В исследовании с участием 1 301 взрослого пациента в критическом состоянии сравнили неинвазивную вентиляцию и кислородную маску для преоксигенации перед экстренной интубацией.",
+    "findings": [
+      {
+        "text": "Сатурация ниже 85% в период интубации зарегистрирована у 9,1% пациентов на неинвазивной вентиляции и у 18,5% пациентов с кислородной маской (разница −9,4 процентного пункта, 95% ДИ от −13,2 до −5,6).",
+        "highlight": "9,1% пациентов на неинвазивной вентиляции и у 18,5% пациентов с кислородной маской"
+      }
+    ],
+    "relevance": "Неинвазивная вентиляция уменьшала частоту гипоксемии у включённых в исследование пациентов. Применимость результатов зависит от возможности использовать неинвазивную маску и срочности интубации."
+  },
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11282951/",
+  "sample_size": 1301
+}

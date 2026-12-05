@@ -1,0 +1,69 @@
+{
+  "id": "plus",
+  "title": "Balanced Multielectrolyte Solution versus Saline in Critically Ill Adults",
+  "acronym": "PLUS",
+  "authors": [
+    "Finfer S",
+    "et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2022-03-03",
+  "doi": "10.1056/NEJMoa2114464",
+  "pmid": "35041780",
+  "url": "https://doi.org/10.1056/NEJMoa2114464",
+  "type": "trial",
+  "sample_size": 5037,
+  "design": "Double-blind randomized trial",
+  "overview": "Randomized 5,037 critically ill adults in Australia and New Zealand to a balanced multielectrolyte solution or 0.9% saline for fluid therapy in the ICU.",
+  "findings": [
+    {
+      "text": "90-day mortality was 21.8% versus 22.0% (absolute difference −0.15 percentage points, 95% CI −3.60 to 3.30).",
+      "highlight": "21.8% versus 22.0%"
+    },
+    {
+      "text": "New kidney replacement therapy was initiated in 12.7% versus 12.9%."
+    }
+  ],
+  "relevance": "No clear survival or kidney benefit was established for the balanced solution in this ICU population.",
+  "specialties": [
+    "critical-care"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "topics": [
+    "fluid-therapy",
+    "acute-kidney-injury"
+  ],
+  "keywords": [
+    "balanced crystalloids",
+    "saline",
+    "Plasma-Lyte",
+    "kidney replacement therapy"
+  ],
+  "related_publications": [
+    "smart",
+    "basics"
+  ],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "overview": "У 5 037 взрослых в критическом состоянии в Австралии и Новой Зеландии сравнили сбалансированный полиэлектролитный раствор и 0,9% NaCl для инфузионной терапии в ОРИТ.",
+    "findings": [
+      {
+        "text": "90-дневная летальность составила 21,8% против 22,0% (абсолютная разница −0,15 процентного пункта, 95% ДИ от −3,60 до 3,30).",
+        "highlight": "21,8% против 22,0%"
+      },
+      {
+        "text": "Заместительную почечную терапию впервые начали у 12,7% против 12,9% пациентов."
+      }
+    ],
+    "relevance": "В этой популяции ОРИТ убедительного преимущества сбалансированного раствора по выживаемости или почечным исходам не установлено."
+  }
+}

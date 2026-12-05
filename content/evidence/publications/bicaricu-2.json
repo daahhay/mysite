@@ -1,0 +1,67 @@
+{
+  "id": "bicaricu-2",
+  "title": "Sodium Bicarbonate for Severe Metabolic Acidemia and Acute Kidney Injury: The BICARICU-2 Randomized Clinical Trial",
+  "acronym": "BICARICU-2",
+  "authors": [
+    "Jung B",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2025-12-09",
+  "doi": "10.1001/jama.2025.20231",
+  "pmid": "41159812",
+  "url": "https://doi.org/10.1001/jama.2025.20231",
+  "type": "trial",
+  "design": "Multicenter open-label randomized trial",
+  "sample_size": 640,
+  "overview": "Across 43 French ICUs, 640 adults with pH of 7.20 or below and moderate-to-severe AKI were randomized to bicarbonate targeting pH at least 7.30 or to no bicarbonate.",
+  "findings": [
+    {
+      "text": "Among 627 analyzed patients, 90-day mortality was 62.1% with bicarbonate and 61.7% in controls (difference 0.4 percentage points, 95% CI −7.2 to 8.0).",
+      "highlight": "62.1%"
+    },
+    {
+      "text": "Kidney replacement therapy was used in 35% versus 50%, a secondary outcome."
+    }
+  ],
+  "relevance": "The follow-up trial did not establish a survival benefit in the AKI population suggested by BICAR-ICU. The lower use of replacement therapy addresses a separate outcome.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "acute-kidney-injury",
+    "renal-replacement"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "acidemia",
+    "sodium bicarbonate",
+    "AKI",
+    "dialysis"
+  ],
+  "related_publications": [
+    "bicar-icu"
+  ],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое открытое рандомизированное исследование",
+    "overview": "В 43 французских ОИТ 640 взрослых с pH не выше 7,20 и ОПП средней или тяжёлой степени рандомизировали на гидрокарбонат натрия с целевым pH не ниже 7,30 или лечение без него.",
+    "findings": [
+      {
+        "text": "Среди 627 пациентов, включённых в анализ, 90-дневная летальность составила 62,1% при введении гидрокарбоната и 61,7% в контрольной группе (разница 0,4 процентного пункта, 95% ДИ от −7,2 до 8,0).",
+        "highlight": "62,1%"
+      },
+      {
+        "text": "Заместительную почечную терапию, вторичный исход, применили у 35% и 50% соответственно."
+      }
+    ],
+    "relevance": "В последующем испытании среди пациентов с ОПП преимущество по выживаемости не подтвердилось. Более редкое начало заместительной почечной терапии отражает другой клинический исход."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "art",
+  "title": "Effect of Lung Recruitment and Titrated Positive End-Expiratory Pressure (PEEP) vs Low PEEP on Mortality in Patients With Acute Respiratory Distress Syndrome: A Randomized Clinical Trial",
+  "acronym": "ART",
+  "authors": [
+    "Cavalcanti AB",
+    "et al."
+  ],
+  "journal": "JAMA",
+  "date": "2017-10-10",
+  "doi": "10.1001/jama.2017.14171",
+  "pmid": "28973363",
+  "url": "https://doi.org/10.1001/jama.2017.14171",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 1010,
+  "overview": "ART compared a recruitment maneuver followed by compliance-guided PEEP titration with a low-PEEP strategy in 1,010 adults with moderate-to-severe ARDS.",
+  "findings": [
+    {
+      "text": "28-day mortality was 55.3% with recruitment and titration versus 49.3% with low PEEP (HR 1.20, 95% CI 1.01–1.42).",
+      "highlight": "HR 1.20"
+    },
+    {
+      "text": "Barotrauma within seven days occurred in 5.6% versus 1.6%, respectively."
+    }
+  ],
+  "relevance": "The aggressive recruitment and titration protocol caused harm in this trial. The result concerns the combined protocol and does not settle the choice of PEEP alone.",
+  "specialties": [
+    "critical-care"
+  ],
+  "topics": [
+    "ards-ventilation"
+  ],
+  "collections": [
+    "critical-care"
+  ],
+  "keywords": [
+    "ARDS",
+    "lung recruitment",
+    "PEEP titration",
+    "barotrauma"
+  ],
+  "related_publications": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "overview": "У 1010 взрослых с ОРДС средней и тяжёлой степени сравнили рекрутмент лёгких с последующим подбором ПДКВ по растяжимости дыхательной системы и стратегию низкого ПДКВ.",
+    "findings": [
+      {
+        "text": "28-дневная летальность составила 55,3% при рекрутменте с подбором ПДКВ и 49,3% при низком ПДКВ (HR 1,20, 95% ДИ 1,01–1,42).",
+        "highlight": "HR 1,20"
+      },
+      {
+        "text": "Баротравму в течение семи дней зарегистрировали у 5,6% и 1,6% пациентов соответственно."
+      }
+    ],
+    "relevance": "Изученный протокол агрессивного рекрутмента и подбора ПДКВ оказался небезопасным. Результат относится к сочетанию этих вмешательств и не определяет оптимальный ПДКВ сам по себе."
+  }
+}
