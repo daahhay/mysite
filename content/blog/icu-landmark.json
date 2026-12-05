@@ -7,7 +7,10 @@
   "new_topics": [
     "Critical Care"
   ],
-  "excerpt": "<p>landmark icu trials</p>",
+  "tags": [
+    "Critical Care"
+  ],
+  "excerpt": "<p>ICU Landmark Trials</p>",
   "translation": {
     "published": false
   },
