@@ -1,0 +1,10 @@
+{
+  "id": "post-arrest-care",
+  "title": "Post-cardiac arrest care",
+  "title_ru": "Помощь после остановки кровообращения",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 140,
+  "tone": "rose"
+}

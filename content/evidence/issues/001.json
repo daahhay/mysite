@@ -1,0 +1,17 @@
+{
+  "id": "001",
+  "number": 1,
+  "title": "Archive example: heart failure and respiratory support",
+  "title_ru": "Пример архива: сердечная недостаточность и респираторная поддержка",
+  "start": "2019-11-18",
+  "end": "2019-11-24",
+  "date": "2019-11-24",
+  "intro": "Demonstration issue assembled from historical publications for the development preview. The date range illustrates the archive layout.",
+  "intro_ru": "Демонстрационный выпуск подготовлен для предварительного просмотра и включает исторические публикации. Диапазон дат показывает, как устроен архив.",
+  "sections": [
+    {"title": "Cardiology", "title_ru": "Кардиология", "publications": ["dapa-hf", "paradigm-hf"]},
+    {"title": "Critical care", "title_ru": "Интенсивная терапия", "publications": ["adrenal", "proseva"]}
+  ],
+  "status": "draft",
+  "demo": true
+}

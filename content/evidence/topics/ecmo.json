@@ -1,0 +1,10 @@
+{
+  "id": "ecmo",
+  "title": "Extracorporeal life support and ECMO",
+  "title_ru": "Экстракорпоральная поддержка и ЭКМО",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 150,
+  "tone": "rose"
+}

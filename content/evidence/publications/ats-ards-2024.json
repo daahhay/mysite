@@ -1,0 +1,50 @@
+{
+  "id": "ats-ards-2024",
+  "title": "An Update on Management of Adult Patients with Acute Respiratory Distress Syndrome: An Official American Thoracic Society Clinical Practice Guideline",
+  "short_title": "2024 ATS update on adult ARDS",
+  "authors": ["Qadir N", "Sahetya S", "Munshi L", "et al."],
+  "journal": "American Journal of Respiratory and Critical Care Medicine",
+  "date": "2024-01-01",
+  "doi": "10.1164/rccm.202311-2011ST",
+  "pmid": "38032683",
+  "url": "https://doi.org/10.1164/rccm.202311-2011ST",
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870893/",
+  "type": "guideline",
+  "overview": "The ATS reassessed selected treatments for adult ARDS, including corticosteroids, VV-ECMO, neuromuscular blockade and PEEP strategies.",
+  "findings": [
+    {"text": "The panel suggests corticosteroids for patients with ARDS.", "strength": "Conditional recommendation, moderate certainty"},
+    {"text": "The panel suggests VV-ECMO for selected patients with severe ARDS.", "highlight": "selected patients", "strength": "Conditional recommendation, low certainty"},
+    {"text": "For moderate to severe ARDS, the panel recommends against prolonged lung recruitment maneuvers.", "highlight": "against prolonged lung recruitment", "strength": "Strong recommendation, moderate certainty"}
+  ],
+  "relevance": "The update addresses specific ARDS interventions and retains earlier recommendations on lung-protective ventilation and prone positioning for severe ARDS.",
+  "specialties": ["critical-care"],
+  "topics": ["ards-ventilation"],
+  "collections": ["guidelines"],
+  "keywords": ["ARDS", "ATS", "PEEP", "corticosteroids", "VV-ECMO", "mechanical ventilation"],
+  "related_publications": ["proseva"],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": true,
+  "guideline": {
+    "organizations": ["ATS"],
+    "document_type": "Focused guideline update",
+    "document_type_ru": "Тематическое обновление рекомендаций",
+    "version": "2024",
+    "status": "unverified",
+    "reviewed": "2026-12-05"
+  },
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Обновление ATS по ОРДС у взрослых (2024)",
+    "overview": "ATS пересмотрело данные по отдельным методам лечения ОРДС у взрослых, включая кортикостероиды, ВВ-ЭКМО, нейромышечную блокаду и стратегии ПДКВ.",
+    "findings": [
+      {"text": "Эксперты предлагают применять кортикостероиды при ОРДС.", "strength": "Условная рекомендация, умеренная достоверность доказательств"},
+      {"text": "Эксперты предлагают ВВ-ЭКМО у отдельных пациентов с тяжёлым ОРДС.", "highlight": "у отдельных пациентов", "strength": "Условная рекомендация, низкая достоверность доказательств"},
+      {"text": "При среднетяжёлом и тяжёлом ОРДС эксперты рекомендуют избегать длительных манёвров рекрутирования лёгких.", "highlight": "избегать длительных манёвров", "strength": "Сильная рекомендация, умеренная достоверность доказательств"}
+    ],
+    "relevance": "Обновление касается отдельных методов лечения. Ранние рекомендации по протективной вентиляции и прон-позиции при тяжёлом ОРДС сохраняются."
+  }
+}

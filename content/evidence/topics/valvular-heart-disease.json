@@ -1,0 +1,10 @@
+{
+  "id": "valvular-heart-disease",
+  "title": "Valvular heart disease",
+  "title_ru": "Клапанные пороки сердца",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 120,
+  "tone": "blue"
+}

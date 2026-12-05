@@ -1,3 +1,73 @@
+components:
+  evidence_id:
+    type: string
+    label: Permanent ID
+    required: true
+    pattern:
+      regex: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      message: Use lowercase English letters, numbers and single hyphens.
+    description: Keep this unchanged after saving so links and references continue to work.
+  evidence_status:
+    type: select
+    label: Editorial status
+    required: true
+    default: draft
+    options:
+      values:
+        - name: draft
+          label: Draft
+        - name: published
+          label: Published
+        - name: archived
+          label: Archived
+    description: Save as Draft while editing. Draft and archived records remain visible in the repository.
+  evidence_date:
+    type: date
+    options:
+      format: yyyy-MM-dd
+  evidence_order:
+    type: number
+    label: Display order
+    options:
+      min: 0
+    description: Lower values appear first where editorial order applies.
+  evidence_findings:
+    type: object
+    label: Key findings
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{fields.text}"
+    description: Add one finding or recommendation per item, in display order.
+    fields:
+      - name: text
+        label: Finding or recommendation
+        type: text
+        required: true
+      - name: highlight
+        label: Text to emphasize
+        type: string
+        description: Enter the exact words or numbers from the finding to display in bold.
+      - name: strength
+        label: Published strength or class
+        type: string
+        description: Enter the source’s class, evidence level or strength when given.
+  evidence_publication_links:
+    type: reference
+    options:
+      collection: evidence_publications
+      multiple: true
+      search: fields.title,fields.acronym,fields.doi,fields.pmid
+      value: "{fields.id}"
+      label: "{fields.title}"
+  evidence_collection_links:
+    type: reference
+    options:
+      collection: evidence_collections
+      multiple: true
+      search: fields.title,fields.title_ru,fields.id
+      value: "{fields.id}"
+      label: "{fields.title}"
 media:
   input: media/blog
   output: /media/blog
@@ -76,6 +146,10 @@ content:
         type: string
         list: true
         description: "Add keywords one per item, e.g. echocardiography, heart failure or ultrasound. Readers can click a tag or use the tag filter."
+      - name: related_evidence
+        label: Related Clinical Evidence records
+        component: evidence_publication_links
+        description: Select related trials, guidelines or publications. The original article and its translation share these records.
       - name: excerpt
         label: Short introduction
         type: rich-text
@@ -868,3 +942,443 @@ content:
                 pattern:
                   regex: "^#[a-fA-F0-9]{6}$"
                   message: Enter a six-digit hex color, such as #70a996.
+  - name: evidence_editor
+    label: Clinical Evidence
+    type: group
+    items:
+      - name: evidence_publications
+        label: Publications
+        type: collection
+        path: content/evidence/publications
+        format: json
+        filename: "{fields.id}.json"
+        subfolders: false
+        view:
+          primary: title
+          fields: [title, acronym, type, status, date, verification]
+          search: [title, acronym, authors, journal, doi, pmid, keywords]
+          default:
+            sort: date
+            order: desc
+        fields:
+          - name: id
+            component: evidence_id
+          - name: title
+            label: Original publication title
+            type: string
+            required: true
+          - name: acronym
+            label: Trial acronym
+            type: string
+          - name: short_title
+            label: Short display title
+            type: string
+          - name: authors
+            label: Authors in citation order
+            type: string
+            list: true
+          - name: journal
+            label: Journal or publisher
+            type: string
+          - name: date
+            label: Publication date
+            component: evidence_date
+          - name: doi
+            label: DOI
+            type: string
+            description: Enter the DOI identifier, for example 10.1056/NEJMoa1911303.
+          - name: pmid
+            label: PubMed ID
+            type: string
+            pattern:
+              regex: "^[1-9][0-9]*$"
+              message: Enter a numeric PubMed ID.
+          - name: url
+            label: Original publication URL
+            type: string
+            description: Use an HTTPS link to the original paper or official document.
+          - name: full_text_url
+            label: Lawfully available full text URL
+            type: string
+          - name: type
+            label: Publication type
+            type: select
+            default: other
+            options:
+              values:
+                - name: trial
+                  label: Clinical trial
+                - name: guideline
+                  label: Guideline
+                - name: review
+                  label: Review
+                - name: observational
+                  label: Observational study
+                - name: statement
+                  label: Scientific statement
+                - name: other
+                  label: Other
+          - name: design
+            label: Study design
+            type: string
+          - name: overview
+            label: Study overview
+            type: text
+            description: Summarize the population, setting, intervention and comparison in one or two sentences.
+          - name: findings
+            component: evidence_findings
+          - name: relevance
+            label: Clinical relevance
+            type: text
+            description: Enter your interpretation separately from the reported study findings.
+          - name: sample_size
+            label: Sample size
+            type: number
+            options:
+              min: 1
+          - name: population
+            label: Population and eligibility criteria
+            type: text
+          - name: intervention
+            label: Intervention
+            type: text
+          - name: comparator
+            label: Comparator
+            type: text
+          - name: follow_up
+            label: Follow-up
+            type: string
+          - name: primary_endpoint
+            label: Primary endpoint
+            type: text
+          - name: secondary_endpoints
+            label: Secondary endpoints
+            type: text
+          - name: details
+            label: Additional findings and methodological considerations
+            type: text
+          - name: specialties
+            label: Specialties
+            component: evidence_collection_links
+            description: Select one or more trial collections, such as Cardiology or Critical Care.
+          - name: topics
+            label: Clinical topics
+            type: reference
+            options:
+              collection: evidence_topics
+              multiple: true
+              search: fields.title,fields.title_ru,fields.id
+              value: "{fields.id}"
+              label: "{fields.title}"
+          - name: collections
+            label: Collection membership
+            component: evidence_collection_links
+            description: Select where this publication appears, such as a landmark trial collection or Clinical Guidelines. Add digest membership from the issue editor.
+          - name: keywords
+            label: Keywords
+            type: string
+            list: true
+          - name: related_publications
+            label: Related trials, guidelines and publications
+            component: evidence_publication_links
+          - name: related_posts
+            label: Related blog articles
+            type: reference
+            options:
+              collection: posts
+              multiple: true
+              search: fields.title,fields.slug
+              value: "{fields.slug}"
+              label: "{fields.title}"
+          - name: guideline
+            label: Guideline and statement details
+            type: object
+            description: Fill these fields for guidelines, statements, consensus documents and focused updates.
+            fields:
+              - name: organizations
+                label: Publishing organizations
+                type: string
+                list: true
+              - name: document_type
+                label: Document type (English)
+                type: string
+              - name: document_type_ru
+                label: Document type (Русский)
+                type: string
+              - name: version
+                label: Version or edition
+                type: string
+              - name: status
+                label: Guideline status
+                type: select
+                description: Leave blank if the current status has yet to be verified.
+                options:
+                  values:
+                    - name: current
+                      label: Current
+                    - name: updated
+                      label: Updated
+                    - name: superseded
+                      label: Superseded
+                    - name: historical
+                      label: Historical
+                    - name: unverified
+                      label: Status not yet verified
+              - name: reviewed
+                label: Status last reviewed
+                component: evidence_date
+                description: Enter the review date when you verify the status.
+              - name: superseded_by
+                label: Superseding document
+                type: reference
+                options:
+                  collection: evidence_publications
+                  search: fields.title,fields.doi
+                  value: "{fields.id}"
+                  label: "{fields.title}"
+          - name: ru
+            label: Russian editorial content
+            type: object
+            description: Translate the editorial content here. The original source details are shared.
+            fields:
+              - name: translation_status
+                label: Translation status
+                type: select
+                default: draft
+                options:
+                  values:
+                    - name: draft
+                      label: Draft
+                    - name: published
+                      label: Published
+              - name: short_title
+                label: Short display title
+                type: string
+              - name: design
+                label: Study design
+                type: string
+              - name: overview
+                label: Study overview
+                type: text
+              - name: findings
+                component: evidence_findings
+              - name: relevance
+                label: Clinical relevance
+                type: text
+              - name: population
+                label: Population and eligibility criteria
+                type: text
+              - name: intervention
+                label: Intervention
+                type: text
+              - name: comparator
+                label: Comparator
+                type: text
+              - name: follow_up
+                label: Follow-up
+                type: string
+              - name: primary_endpoint
+                label: Primary endpoint
+                type: text
+              - name: secondary_endpoints
+                label: Secondary endpoints
+                type: text
+              - name: details
+                label: Additional findings and methodological considerations
+                type: text
+          - name: status
+            component: evidence_status
+          - name: verification
+            label: Editorial verification
+            type: select
+            required: true
+            default: pending
+            options:
+              values:
+                - name: pending
+                  label: Pending review
+                - name: verified
+                  label: Verified against original sources
+            description: Verify the source, outcomes, numbers and interpretation before publishing.
+          - name: added
+            label: Date added
+            component: evidence_date
+          - name: updated
+            label: Date last updated
+            component: evidence_date
+          - name: reviewed
+            label: Date last reviewed
+            component: evidence_date
+          - name: editorial_notes
+            label: Editorial notes
+            type: text
+            description: Editorial notes stay out of the website and are visible in the repository.
+          - name: order
+            component: evidence_order
+          - name: demo
+            label: Demonstration record
+            type: boolean
+            default: false
+            description: Demonstration records are only included in local previews.
+      - name: evidence_topics
+        label: Clinical topics
+        type: collection
+        path: content/evidence/topics
+        format: json
+        filename: "{fields.id}.json"
+        subfolders: false
+        view:
+          primary: title
+          fields: [title, title_ru, collections, order]
+          search: [title, title_ru, id]
+          default:
+            sort: order
+            order: asc
+        fields:
+          - name: id
+            component: evidence_id
+          - name: title
+            label: Topic name (English)
+            type: string
+            required: true
+          - name: title_ru
+            label: Topic name (Русский)
+            type: string
+            required: true
+          - name: collections
+            label: Collections showing this topic
+            component: evidence_collection_links
+          - name: order
+            component: evidence_order
+          - name: tone
+            label: Topic header color
+            type: select
+            default: default
+            options:
+              values:
+                - name: default
+                  label: Site green
+                - name: blue
+                  label: Muted blue
+                - name: rose
+                  label: Muted rose
+                - name: teal
+                  label: Muted teal
+                - name: slate
+                  label: Muted slate
+      - name: evidence_collections
+        label: Collections and specialties
+        type: collection
+        path: content/evidence/collections
+        format: json
+        filename: "{fields.id}.json"
+        subfolders: false
+        view:
+          primary: title
+          fields: [title, title_ru, kind, order]
+          search: [title, title_ru, id]
+          default:
+            sort: order
+            order: asc
+        fields:
+          - name: id
+            component: evidence_id
+          - name: title
+            label: Collection title (English)
+            type: string
+            required: true
+          - name: title_ru
+            label: Collection title (Русский)
+            type: string
+            required: true
+          - name: description
+            label: Collection introduction (English)
+            type: text
+          - name: description_ru
+            label: Collection introduction (Русский)
+            type: text
+          - name: kind
+            label: Collection type
+            type: select
+            required: true
+            options:
+              values:
+                - name: trials
+                  label: Landmark trials
+                - name: guidelines
+                  label: Clinical guidelines
+                - name: digest
+                  label: Literature digest
+          - name: order
+            component: evidence_order
+      - name: evidence_issues
+        label: Weekly digest issues
+        type: collection
+        path: content/evidence/issues
+        format: json
+        filename: "{fields.id}.json"
+        subfolders: false
+        view:
+          primary: title
+          fields: [number, title, status, date]
+          search: [title, title_ru, number, id]
+          default:
+            sort: date
+            order: desc
+        fields:
+          - name: id
+            component: evidence_id
+          - name: number
+            label: Issue number
+            type: number
+            required: true
+            options:
+              min: 1
+          - name: title
+            label: Issue title (English)
+            type: string
+            required: true
+          - name: title_ru
+            label: Issue title (Русский)
+            type: string
+          - name: start
+            label: Date range starts
+            component: evidence_date
+          - name: end
+            label: Date range ends
+            component: evidence_date
+          - name: date
+            label: Publication date
+            component: evidence_date
+          - name: intro
+            label: Editorial introduction (English)
+            type: text
+          - name: intro_ru
+            label: Editorial introduction (Русский)
+            type: text
+          - name: sections
+            label: Issue sections
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            description: Select existing publications in the order they should appear. Drag whole sections to reorder them.
+            fields:
+              - name: title
+                label: Section title (English)
+                type: string
+                required: true
+              - name: title_ru
+                label: Section title (Русский)
+                type: string
+              - name: publications
+                label: Publications in this section
+                component: evidence_publication_links
+          - name: status
+            component: evidence_status
+          - name: demo
+            label: Demonstration issue
+            type: boolean
+            default: false
+            description: Demonstration issues are only included in local previews.

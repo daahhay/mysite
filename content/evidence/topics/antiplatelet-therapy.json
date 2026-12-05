@@ -1,0 +1,10 @@
+{
+  "id": "antiplatelet-therapy",
+  "title": "Antiplatelet therapy",
+  "title_ru": "Антиагрегантная терапия",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 100,
+  "tone": "blue"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "sedation-analgesia",
+  "title": "Sedation and analgesia",
+  "title_ru": "Седация и анальгезия",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 70,
+  "tone": "rose"
+}

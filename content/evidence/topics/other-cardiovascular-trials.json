@@ -1,0 +1,10 @@
+{
+  "id": "other-cardiovascular-trials",
+  "title": "Other cardiovascular trials",
+  "title_ru": "Другие исследования в кардиологии",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 170,
+  "tone": "blue"
+}

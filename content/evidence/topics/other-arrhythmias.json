@@ -1,0 +1,10 @@
+{
+  "id": "other-arrhythmias",
+  "title": "Other arrhythmias",
+  "title_ru": "Другие нарушения ритма",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 80,
+  "tone": "blue"
+}

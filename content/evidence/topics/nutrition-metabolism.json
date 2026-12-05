@@ -1,0 +1,10 @@
+{
+  "id": "nutrition-metabolism",
+  "title": "Nutrition and metabolism",
+  "title_ru": "Питание и обмен веществ",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 120,
+  "tone": "rose"
+}

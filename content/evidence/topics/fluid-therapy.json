@@ -1,0 +1,10 @@
+{
+  "id": "fluid-therapy",
+  "title": "Fluid therapy and resuscitation",
+  "title_ru": "Инфузионная терапия и восполнение объёма",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 30,
+  "tone": "rose"
+}

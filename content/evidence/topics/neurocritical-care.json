@@ -1,0 +1,10 @@
+{
+  "id": "neurocritical-care",
+  "title": "Neurocritical care",
+  "title_ru": "Нейрореанимация",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 170,
+  "tone": "rose"
+}

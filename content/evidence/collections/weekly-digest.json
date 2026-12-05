@@ -1,0 +1,9 @@
+{
+  "id": "weekly-digest",
+  "title": "Weekly Literature Digest",
+  "title_ru": "Еженедельный научный дайджест",
+  "description": "A curated selection of recent and clinically relevant scientific publications.",
+  "description_ru": "Подборка недавних научных публикаций, значимых для клинической практики.",
+  "kind": "digest",
+  "order": 40
+}

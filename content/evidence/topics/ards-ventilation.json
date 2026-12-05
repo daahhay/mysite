@@ -1,0 +1,11 @@
+{
+  "id": "ards-ventilation",
+  "title": "ARDS and mechanical ventilation",
+  "title_ru": "ОРДС и искусственная вентиляция лёгких",
+  "collections": [
+    "critical-care",
+    "guidelines"
+  ],
+  "order": 50,
+  "tone": "teal"
+}

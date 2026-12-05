@@ -1,0 +1,10 @@
+{
+  "id": "anticoagulation",
+  "title": "Anticoagulation",
+  "title_ru": "Антикоагулянтная терапия",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 110,
+  "tone": "blue"
+}

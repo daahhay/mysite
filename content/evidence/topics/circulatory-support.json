@@ -1,0 +1,10 @@
+{
+  "id": "circulatory-support",
+  "title": "Mechanical circulatory support",
+  "title_ru": "Механическая поддержка кровообращения",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 160,
+  "tone": "rose"
+}

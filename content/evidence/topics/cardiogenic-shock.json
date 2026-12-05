@@ -1,0 +1,11 @@
+{
+  "id": "cardiogenic-shock",
+  "title": "Cardiogenic shock",
+  "title_ru": "Кардиогенный шок",
+  "collections": [
+    "cardiology",
+    "critical-care"
+  ],
+  "order": 140,
+  "tone": "rose"
+}

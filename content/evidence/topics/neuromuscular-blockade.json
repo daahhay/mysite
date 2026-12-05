@@ -1,0 +1,10 @@
+{
+  "id": "neuromuscular-blockade",
+  "title": "Neuromuscular blockade",
+  "title_ru": "Нервно-мышечная блокада",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 80,
+  "tone": "rose"
+}

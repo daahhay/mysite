@@ -1,0 +1,10 @@
+{
+  "id": "structural-heart-disease",
+  "title": "Structural heart disease",
+  "title_ru": "Структурные заболевания сердца",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 130,
+  "tone": "blue"
+}

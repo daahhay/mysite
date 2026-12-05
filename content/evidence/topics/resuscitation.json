@@ -1,0 +1,10 @@
+{
+  "id": "resuscitation",
+  "title": "Cardiac arrest and resuscitation",
+  "title_ru": "Остановка кровообращения и реанимация",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 130,
+  "tone": "rose"
+}

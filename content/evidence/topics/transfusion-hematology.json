@@ -1,0 +1,10 @@
+{
+  "id": "transfusion-hematology",
+  "title": "Transfusion and hematology",
+  "title_ru": "Трансфузионная терапия и гематология",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 90,
+  "tone": "rose"
+}

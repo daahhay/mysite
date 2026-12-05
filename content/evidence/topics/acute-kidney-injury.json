@@ -1,0 +1,10 @@
+{
+  "id": "acute-kidney-injury",
+  "title": "Acute kidney injury",
+  "title_ru": "Острое повреждение почек",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 100,
+  "tone": "rose"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "cardiovascular-imaging",
+  "title": "Cardiovascular imaging",
+  "title_ru": "Сердечно-сосудистая визуализация",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 160,
+  "tone": "blue"
+}

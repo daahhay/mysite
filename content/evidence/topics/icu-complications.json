@@ -1,0 +1,10 @@
+{
+  "id": "icu-complications",
+  "title": "ICU-acquired complications",
+  "title_ru": "Осложнения пребывания в отделении интенсивной терапии",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 180,
+  "tone": "rose"
+}

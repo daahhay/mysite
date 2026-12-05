@@ -1,0 +1,9 @@
+{
+  "id": "guidelines",
+  "title": "Clinical Guidelines",
+  "title_ru": "Клинические рекомендации",
+  "description": "Clinical practice guidelines, focused updates, consensus documents and scientific statements.",
+  "description_ru": "Клинические рекомендации, тематические обновления, экспертные консенсусы и научные заявления.",
+  "kind": "guidelines",
+  "order": 30
+}

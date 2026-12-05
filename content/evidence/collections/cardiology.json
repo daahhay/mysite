@@ -1,0 +1,9 @@
+{
+  "id": "cardiology",
+  "title": "Landmark Trials in Cardiology",
+  "title_ru": "Ключевые исследования в кардиологии",
+  "description": "Practice-defining clinical trials in cardiovascular medicine.",
+  "description_ru": "Клинические исследования, изменившие практику лечения сердечно-сосудистых заболеваний.",
+  "kind": "trials",
+  "order": 10
+}

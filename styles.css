@@ -4,3 +4,7 @@
 
 /* Simplified profile and social links. */
 .intro>.button{margin-top:30px}.profile-links a{display:inline-flex;align-items:center;gap:10px}.profile-icon{display:block;width:21px;height:21px;flex-shrink:0}.article{grid-template-columns:1fr}.language-list{display:block;margin:0;padding:0;list-style:none}.language-list li{margin:0 0 8px;padding:0}.language-list li:last-child{margin-bottom:0}.contact{padding:48px 0}.intro h1{margin-top:0}@media(max-width:760px){.profile-links{gap:18px 22px}.profile-links a{gap:7px}.profile-icon{width:18px;height:18px}}
+.profile-evidence-link {white-space:nowrap}
+@media (max-width:760px) {
+  header > nav:has(.profile-evidence-link) {flex-wrap:wrap;justify-content:center;gap:0 18px}
+}

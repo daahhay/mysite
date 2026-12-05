@@ -1,0 +1,10 @@
+{
+  "id": "pulmonary-hypertension",
+  "title": "Pulmonary hypertension",
+  "title_ru": "Лёгочная гипертензия",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 150,
+  "tone": "blue"
+}

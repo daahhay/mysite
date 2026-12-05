@@ -1,0 +1,10 @@
+{
+  "id": "renal-replacement",
+  "title": "Renal replacement therapy",
+  "title_ru": "Заместительная почечная терапия",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 110,
+  "tone": "rose"
+}

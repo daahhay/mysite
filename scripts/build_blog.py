@@ -188,18 +188,32 @@ def video_block(url, caption=''):
 
 
 def frame(title, description, path, content, lang='en', noindex=False):
+    evidence = path.startswith('/evidence/')
+    russian = evidence and lang == 'ru'
+    evidence_home = '/evidence/ru/' if lang == 'ru' else '/evidence/'
+    links = (
+        ('/blog/', 'Блог' if russian else 'Blog'),
+        ('/calculators/', 'Калькуляторы' if russian else 'Calculators'),
+        ('/drugs/', 'Препараты' if russian else 'Drugs'),
+        (evidence_home, 'Клиническая доказательная база' if lang == 'ru' else 'Clinical Evidence'),
+    )
     section_link = ''.join(
         f'<a href="{ORIGIN}{url}"' + (' aria-current="location"' if path.startswith(url) else '') + f'>{label}</a>'
-        for url, label in (('/blog/', 'Blog'), ('/calculators/', 'Calculators'), ('/drugs/', 'Drugs'))
+        for url, label in links
     )
+    robots = '<meta name="robots" content="noindex">' if noindex or not evidence else ''
+    explore = 'Разделы сайта' if russian else 'Explore'
+    skip = 'К содержанию' if russian else 'Skip to content'
+    nested_evidence = evidence and '/' in path.removeprefix(evidence_home).strip('/')
+    social_type = 'article' if nested_evidence or (not evidence and path not in ('/blog/', '/blog/edit/')) else 'website'
     return f'''<!doctype html>
 <html lang="{esc(lang)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | Tamerlan Erdniev</title><meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{ORIGIN}{path}"><meta name="robots" content="noindex">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{ORIGIN}{path}"><meta property="og:type" content="{'article' if path not in ('/blog/', '/blog/edit/') else 'website'}">
+<link rel="canonical" href="{ORIGIN}{path}">{robots}
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{ORIGIN}{path}"><meta property="og:type" content="{social_type}">
 <link rel="shortcut icon" href="/blog/favicon.ico?v=20261104-3"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96" href="/blog/favicon.ico?v=20261104-3"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16.png?v=20261104-3"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32.png?v=20261104-3"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f7f6f0"><meta name="apple-mobile-web-app-title" content="Tamerlan"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/blog/blog.css">
-</head><body><a class="skip" href="#main">Skip to content</a>
-<header class="blog-header"><div class="wordmark" aria-label="Tamerlan Erdniev"><span class="brand"><img src="/logo.svg" alt="Tamerlan Erdniev logo" width="31.53515625" height="46" style="display:block"></span><span class="owner-name">Tamerlan Erdniev</span></div><nav class="section-navigation" aria-label="Explore">{section_link}</nav></header>
+</head><body><a class="skip" href="#main">{skip}</a>
+<header class="blog-header"><div class="wordmark" aria-label="Tamerlan Erdniev"><span class="brand"><img src="/logo.svg" alt="Tamerlan Erdniev logo" width="31.53515625" height="46" style="display:block"></span><span class="owner-name">Tamerlan Erdniev</span></div><nav class="section-navigation" aria-label="{explore}">{section_link}</nav></header>
 <main class="blog-main" id="main">{content}</main>
 <footer class="blog-footer"><span>Tamerlan Erdniev</span><a href="/blog/edit/">Manage blog</a></footer>
 </body></html>'''
@@ -248,7 +262,7 @@ def article_versions(root):
         if not isinstance(translation, dict):
             raise ValueError(f'{file.name}: Translation must be an object')
         language = 'ru' if original.get('language', 'en') == 'en' else 'en'
-        translated = {key: original.get(key) for key in ('date','category','topics','new_topics','tags','cover','cover_alt','cover_caption')}
+        translated = {key: original.get(key) for key in ('date','category','topics','new_topics','tags','cover','cover_alt','cover_caption','related_evidence')}
         translated.update(translation)
         translated.update(language=language, slug=translation.get('slug') or original['slug'] + '-' + language,
                           translation_of=original['slug'],
@@ -405,7 +419,7 @@ def attachment_links(items, is_ru):
     return f'<section class="attachments"><h2>{heading}</h2><ul>{"".join(links)}</ul></section>'
 
 
-def article_page(post, newer=None, older=None, preview=False, translation=None):
+def article_page(post, newer=None, older=None, preview=False, translation=None, evidence=()):
     is_ru = post['language'] == 'ru'
     toc_label = 'В ЭТОЙ СТАТЬЕ' if is_ru else 'IN THIS ARTICLE'
     refs_label = 'Источники и ссылки' if is_ru else 'References & further reading'
@@ -419,6 +433,16 @@ def article_page(post, newer=None, older=None, preview=False, translation=None):
     if post['references']:
         toc_links += f'<li class="toc-level-2"><a href="#references">{refs_label}</a></li>'
         references = f'<section class="references" id="references"><h2>{refs_label}</h2><ol>' + ''.join(f'<li><a href="{esc(safe_url(r["url"]))}">{esc(r["title"])}</a></li>' for r in post['references']) + '</ol></section>'
+    if evidence:
+        evidence_title = 'Связанные публикации' if is_ru else 'Related evidence'
+        evidence_root = '/evidence/ru/publications/' if is_ru else '/evidence/publications/'
+        toc_links += f'<li class="toc-level-2"><a href="#related-evidence">{evidence_title}</a></li>'
+        links = []
+        for record in evidence:
+            localized = (record.get('ru') or {}) if is_ru else {}
+            label = localized.get('short_title') or record.get('short_title') or record['title']
+            links.append(f'<li><a href="{evidence_root}{record["id"]}/">{esc(label)}</a></li>')
+        references += f'<section class="references" id="related-evidence"><h2>{evidence_title}</h2><ul>{"".join(links)}</ul></section>'
     toc = f'<aside class="article-toc" aria-label="Article contents"><h2>{toc_label}</h2><ol>{toc_links}</ol></aside>' if toc_links else '<div></div>'
     body = f'<div class="reading-layout">{toc}<article class="article-body">{post["body_html"]}{references}</article></div>'
     navigation = '<nav class="post-navigation" aria-label="More articles">'
@@ -526,6 +550,19 @@ def build(root, output, include_drafts=False):
         raise ValueError('Output must not overwrite source')
     posts = load_posts(root, include_drafts)
     translations = translation_pairs(posts)
+    evidence_by_post = {}
+    evidence_pages = {}
+    if (root / 'content/evidence/collections').is_dir():
+        import runpy
+        evidence_loader = runpy.run_path(str(root / 'scripts/evidence_data.py'))['load_evidence']
+        evidence_renderer = runpy.run_path(str(root / 'scripts/evidence_pages.py'))['render_evidence']
+        library = evidence_loader(root, posts, include_drafts)
+        evidence_pages = evidence_renderer(library, frame, include_drafts, ORIGIN)
+        for record in library['publications'].values():
+            for slug in record['related_posts']:
+                evidence_by_post.setdefault(slug, []).append(record)
+                if paired := translations.get(slug):
+                    evidence_by_post.setdefault(paired['slug'], []).append(record)
     if output.exists():
         if not (output / '.blog-generated').exists():
             raise ValueError('Refusing to replace a directory not created by this builder')
@@ -555,7 +592,11 @@ def build(root, output, include_drafts=False):
         target.mkdir()
         newer = posts[index - 1] if index else None
         older = posts[index + 1] if index + 1 < len(posts) else None
-        (target / 'index.html').write_text(article_page(post, newer, older, include_drafts, translations.get(post['slug'])), encoding='utf-8')
+        linked_records = {record['id']: record for record in evidence_by_post.get(post['slug'], [])}
+        (target / 'index.html').write_text(
+            article_page(post, newer, older, include_drafts, translations.get(post['slug']), linked_records.values()),
+            encoding='utf-8',
+        )
     if (root / 'calculators/data.json').exists():
         import runpy
         calculator_builder = runpy.run_path(str(root / 'scripts/build_calculators.py'))
@@ -564,6 +605,24 @@ def build(root, output, include_drafts=False):
         import runpy
         drug_builder = runpy.run_path(str(root / 'scripts/build_drugs.py'))
         drug_builder['build_drugs'](root, output, frame, ArticleHTML, safe_url, include_drafts)
+    evidence_urls = []
+    if evidence_pages:
+        shutil.copytree(root / 'evidence', output / 'evidence')
+        for name, content in evidence_pages.items():
+            path = output / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            if name.endswith('/index.html'):
+                if 'name="robots" content="noindex"' not in content:
+                    evidence_urls.append('/' + name.removesuffix('index.html'))
+                other = name.replace('evidence/ru/', 'evidence/', 1) if name.startswith('evidence/ru/') else name.replace('evidence/', 'evidence/ru/', 1)
+                if other in evidence_pages:
+                    english, russian = (other, name) if name.startswith('evidence/ru/') else (name, other)
+                    alternate = ''.join(
+                        f'<link rel="alternate" hreflang="{lang}" href="{ORIGIN}/{file.removesuffix("index.html")}">'
+                        for lang, file in (('en', english), ('ru', russian))
+                    )
+                    content = content.replace('</head>', alternate + '</head>', 1)
+            path.write_text(content, encoding='utf-8')
     # Change stylesheet URLs whenever their contents change, avoiding stale headers.
     css_versions = { '/' + p.relative_to(output).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()[:12]
                      for p in list(output.rglob('*.css')) + list(output.rglob('*.js')) }
@@ -581,8 +640,16 @@ def build(root, output, include_drafts=False):
             html = html.replace('</head>', '<link rel="shortcut icon" href="/favicon.ico?v=20261104-2"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96" href="/favicon.ico?v=20261104-2"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261104-2"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261104-2"></head>', 1)
         if page.relative_to(output).as_posix() in IMAGE_LOADER_PAGES:
             html = html.replace('<body>', '<body>' + IMAGE_LOADER, 1)
+        if include_drafts:
+            html = re.sub(
+                r'<header class="blog-header">.*?</header>',
+                lambda header: header[0].replace(f'href="{ORIGIN}/', 'href="/'),
+                html,
+                count=1,
+                flags=re.S,
+            )
         page.write_text(html, encoding='utf-8')
-    urls = ['/', '/main_ru.html']
+    urls = ['/', '/main_ru.html', *([] if include_drafts else sorted(evidence_urls))]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{ORIGIN}{u}</loc></url>' for u in urls) + '</urlset>'
     (output / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
     (output / '.nojekyll').touch()

@@ -1,0 +1,50 @@
+{
+  "id": "esc-af-2024",
+  "title": "2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS)",
+  "short_title": "2024 ESC atrial fibrillation guideline",
+  "authors": ["Van Gelder IC", "Rienstra M", "Bunting KV", "et al."],
+  "journal": "European Heart Journal",
+  "date": "2024-08-30",
+  "doi": "10.1093/eurheartj/ehae176",
+  "pmid": "39210723",
+  "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/atrial-fibrillation/",
+  "full_text_url": "https://doi.org/10.1093/eurheartj/ehae176",
+  "type": "guideline",
+  "overview": "The ESC and EACTS guideline organizes care for atrial fibrillation around AF-CARE, covering comorbidities, thromboembolism prevention, symptom control and reassessment.",
+  "findings": [
+    {"text": "Use a CHA₂DS₂-VA score of 2 or more as a marker of elevated thromboembolic risk when deciding whether to initiate oral anticoagulation.", "highlight": "2 or more", "strength": "Class I, level C"},
+    {"text": "At a CHA₂DS₂-VA score of 1, consider that score as a marker of elevated risk in the decision about oral anticoagulation.", "highlight": "score of 1", "strength": "Class IIa, level C"}
+  ],
+  "relevance": "The 2024 framework pairs assessment of thromboembolic risk with ongoing reassessment of risk factors, comorbidities and symptom control.",
+  "details": "The ESC lists this document on its atrial fibrillation guideline page. The risk thresholds are from Recommendation Table 6.",
+  "specialties": ["cardiology"],
+  "topics": ["atrial-fibrillation"],
+  "collections": ["guidelines"],
+  "keywords": ["AF", "ESC", "EACTS", "AF-CARE", "stroke prevention", "CHA2DS2-VA"],
+  "related_publications": [],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": true,
+  "guideline": {
+    "organizations": ["ESC", "EACTS"],
+    "document_type": "Clinical practice guideline",
+    "document_type_ru": "Клинические рекомендации",
+    "version": "2024",
+    "status": "current",
+    "reviewed": "2026-12-05"
+  },
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Рекомендации ESC по фибрилляции предсердий (2024)",
+    "overview": "Рекомендации ESC и EACTS по ведению пациентов с фибрилляцией предсердий основаны на подходе AF-CARE. Он включает лечение сопутствующих заболеваний, профилактику тромбоэмболии, контроль симптомов и повторную оценку.",
+    "findings": [
+      {"text": "При решении о начале пероральной антикоагуляции используйте ≥2 баллов по CHA₂DS₂-VA как признак повышенного риска тромбоэмболии.", "highlight": "≥2 баллов", "strength": "Класс I, уровень C"},
+      {"text": "При 1 балле по CHA₂DS₂-VA следует рассмотреть этот результат как признак повышенного риска при принятии решения об антикоагуляции.", "highlight": "1 балле", "strength": "Класс IIa, уровень C"}
+    ],
+    "relevance": "Оценка тромбоэмболического риска сочетается с регулярной переоценкой факторов риска, сопутствующих заболеваний и контроля симптомов.",
+    "details": "Документ указан на официальной странице рекомендаций ESC по фибрилляции предсердий. Пороговые значения приведены в таблице рекомендаций 6."
+  }
+}

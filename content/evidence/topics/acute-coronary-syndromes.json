@@ -1,0 +1,11 @@
+{
+  "id": "acute-coronary-syndromes",
+  "title": "Acute coronary syndromes",
+  "title_ru": "Острые коронарные синдромы",
+  "collections": [
+    "cardiology",
+    "guidelines"
+  ],
+  "order": 30,
+  "tone": "blue"
+}

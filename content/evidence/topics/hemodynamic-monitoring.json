@@ -1,0 +1,10 @@
+{
+  "id": "hemodynamic-monitoring",
+  "title": "Hemodynamic monitoring",
+  "title_ru": "Гемодинамический мониторинг",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 20,
+  "tone": "rose"
+}

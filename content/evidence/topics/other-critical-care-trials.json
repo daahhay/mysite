@@ -1,0 +1,10 @@
+{
+  "id": "other-critical-care-trials",
+  "title": "Other critical care trials",
+  "title_ru": "Другие исследования в интенсивной терапии",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 190,
+  "tone": "rose"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sepsis-septic-shock",
+  "title": "Sepsis and septic shock",
+  "title_ru": "Сепсис и септический шок",
+  "collections": [
+    "critical-care",
+    "guidelines"
+  ],
+  "order": 10,
+  "tone": "rose"
+}

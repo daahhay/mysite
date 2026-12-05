@@ -1,0 +1,9 @@
+{
+  "id": "critical-care",
+  "title": "Landmark Trials in Critical Care",
+  "title_ru": "Ключевые исследования в интенсивной терапии",
+  "description": "Pivotal clinical trials in intensive care, resuscitation and organ support.",
+  "description_ru": "Ключевые исследования в интенсивной терапии, реанимации и поддержке функций органов.",
+  "kind": "trials",
+  "order": 20
+}

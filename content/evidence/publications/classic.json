@@ -1,0 +1,53 @@
+{
+  "id": "classic",
+  "title": "Restriction of Intravenous Fluid in ICU Patients with Septic Shock",
+  "acronym": "CLASSIC",
+  "authors": ["Meyhoff TS", "Hjortrup PB", "Wetterslev J", "et al."],
+  "journal": "New England Journal of Medicine",
+  "date": "2022-06-30",
+  "doi": "10.1056/NEJMoa2202707",
+  "pmid": "35709019",
+  "url": "https://doi.org/10.1056/NEJMoa2202707",
+  "type": "trial",
+  "design": "Open-label randomized trial",
+  "sample_size": 1554,
+  "population": "Adults in the ICU with early septic shock who had received at least one liter of intravenous fluid.",
+  "intervention": "Restrictive intravenous fluid strategy in the ICU.",
+  "comparator": "Standard intravenous fluid strategy in the ICU.",
+  "follow_up": "90 days for the primary endpoint",
+  "primary_endpoint": "All-cause mortality at 90 days.",
+  "overview": "Compared restrictive and standard intravenous fluid strategies after initial resuscitation in 1,554 adults with septic shock in the ICU.",
+  "findings": [
+    {"text": "90-day mortality was 42.3% with fluid restriction and 42.1% with standard fluid therapy (adjusted absolute difference 0.1 percentage points, 95% CI −4.7 to 4.9).", "highlight": "0.1 percentage points"},
+    {"text": "Median fluid administered in the ICU was 1,798 mL and 3,811 mL, respectively.", "highlight": "1,798 mL"}
+  ],
+  "relevance": "Restriction reduced intravenous fluid exposure. The mortality comparison remained inconclusive for benefit, harm or equivalence and applies to fluid decisions after initial resuscitation.",
+  "details": "The trial evaluated fluid strategies after patients had already received at least one liter. The related VExUS article covers bedside venous congestion assessment as a separate clinical topic.",
+  "specialties": ["critical-care"],
+  "topics": ["sepsis-septic-shock", "fluid-therapy"],
+  "collections": ["critical-care"],
+  "keywords": ["septic shock", "intravenous fluid", "resuscitation", "fluid restriction"],
+  "related_publications": ["adrenal"],
+  "related_posts": ["vexus-ru"],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": true,
+  "ru": {
+    "translation_status": "published",
+    "design": "Открытое рандомизированное исследование",
+    "population": "Взрослые в ОРИТ с ранним септическим шоком, уже получившие не менее одного литра внутривенной жидкости.",
+    "intervention": "Ограничительная стратегия инфузионной терапии в ОРИТ.",
+    "comparator": "Стандартная инфузионная терапия в ОРИТ.",
+    "follow_up": "90 дней для оценки первичной конечной точки",
+    "primary_endpoint": "Смерть от любой причины за 90 дней.",
+    "overview": "У 1 554 взрослых с септическим шоком в ОРИТ сравнили ограничительную и стандартную инфузионную терапию после начальной ресусцитации.",
+    "findings": [
+      {"text": "90-дневная летальность: 42,3% при ограничении и 42,1% при стандартной терапии (скорректированная абсолютная разница 0,1 п.п., 95% ДИ от −4,7 до 4,9).", "highlight": "0,1 п.п."},
+      {"text": "Медиана объёма инфузии в ОРИТ составила 1 798 мл и 3 811 мл соответственно.", "highlight": "1 798 мл"}
+    ],
+    "relevance": "Ограничительная стратегия уменьшила объём инфузии. Сравнение летальности не позволяет установить преимущество, вред или эквивалентность стратегий. Результаты касаются периода после начальной ресусцитации.",
+    "details": "До включения пациенты уже получили не менее одного литра жидкости. Связанная статья о VExUS посвящена отдельной теме: прикроватной оценке венозного застоя."
+  }
+}

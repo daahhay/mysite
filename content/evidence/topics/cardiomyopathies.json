@@ -1,0 +1,10 @@
+{
+  "id": "cardiomyopathies",
+  "title": "Cardiomyopathies",
+  "title_ru": "Кардиомиопатии",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 20,
+  "tone": "blue"
+}

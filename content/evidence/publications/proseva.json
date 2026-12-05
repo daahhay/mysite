@@ -1,0 +1,51 @@
+{
+  "id": "proseva",
+  "title": "Prone Positioning in Severe Acute Respiratory Distress Syndrome",
+  "acronym": "PROSEVA",
+  "authors": ["Guérin C", "Reignier J", "Richard JC", "et al."],
+  "journal": "New England Journal of Medicine",
+  "date": "2013-06-06",
+  "doi": "10.1056/NEJMoa1214103",
+  "pmid": "23688302",
+  "url": "https://doi.org/10.1056/NEJMoa1214103",
+  "type": "trial",
+  "design": "Multicenter randomized trial",
+  "sample_size": 466,
+  "population": "Mechanically ventilated patients with early severe ARDS, defined by PaO₂/FiO₂ below 150 mmHg with FiO₂ at least 0.60 and PEEP at least 5 cm H₂O.",
+  "intervention": "Early prone positioning for sessions of at least 16 hours.",
+  "comparator": "Continued supine positioning.",
+  "follow_up": "90 days",
+  "primary_endpoint": "28-day all-cause mortality.",
+  "overview": "Randomized 466 patients with severe ARDS on invasive ventilation to early prone positioning for at least 16 hours per session or supine positioning.",
+  "findings": [
+    {"text": "28-day mortality was 16.0% with prone positioning and 32.8% with supine positioning (HR 0.39, 95% CI 0.25–0.63).", "highlight": "16.0%"},
+    {"text": "90-day mortality was 23.6% and 41.0%, respectively (HR 0.44, 95% CI 0.29–0.67).", "highlight": "HR 0.44"}
+  ],
+  "relevance": "Supported early, prolonged prone positioning in severe ARDS when delivered by teams trained in the procedure alongside lung-protective ventilation.",
+  "specialties": ["critical-care"],
+  "topics": ["ards-ventilation"],
+  "collections": ["critical-care"],
+  "keywords": ["ARDS", "prone ventilation", "proning", "mechanical ventilation"],
+  "related_publications": ["ats-ards-2024"],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": true,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое рандомизированное исследование",
+    "population": "Пациенты на ИВЛ с ранним тяжёлым ОРДС: PaO₂/FiO₂ менее 150 мм рт. ст. при FiO₂ не менее 0,60 и ПДКВ не менее 5 см вод. ст.",
+    "intervention": "Ранний перевод в прон-позицию не менее чем на 16 часов за сеанс.",
+    "comparator": "Вентиляция в положении на спине.",
+    "follow_up": "90 дней",
+    "primary_endpoint": "28-дневная летальность от всех причин.",
+    "overview": "У 466 пациентов с тяжёлым ОРДС на инвазивной ИВЛ сравнили ранний перевод в прон-позицию не менее чем на 16 часов за сеанс и вентиляцию на спине.",
+    "findings": [
+      {"text": "28-дневная летальность: 16,0% в группе прон-позиции и 32,8% в группе вентиляции на спине (HR 0,39, 95% ДИ 0,25–0,63).", "highlight": "16,0%"},
+      {"text": "90-дневная летальность: 23,6% и 41,0% соответственно (HR 0,44, 95% ДИ 0,29–0,67).", "highlight": "HR 0,44"}
+    ],
+    "relevance": "Исследование обосновало раннюю длительную вентиляцию в прон-позиции при тяжёлом ОРДС в сочетании с протективной ИВЛ при наличии обученной команды."
+  }
+}

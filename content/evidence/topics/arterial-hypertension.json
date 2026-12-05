@@ -1,0 +1,10 @@
+{
+  "id": "arterial-hypertension",
+  "title": "Arterial hypertension",
+  "title_ru": "Артериальная гипертензия",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 60,
+  "tone": "blue"
+}

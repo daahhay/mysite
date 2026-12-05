@@ -1,0 +1,51 @@
+{
+  "id": "adrenal",
+  "title": "Adjunctive Glucocorticoid Therapy in Patients with Septic Shock",
+  "acronym": "ADRENAL",
+  "authors": ["Venkatesh B", "Finfer S", "Cohen J", "et al."],
+  "journal": "New England Journal of Medicine",
+  "date": "2018-03-01",
+  "doi": "10.1056/NEJMoa1705835",
+  "pmid": "29347874",
+  "url": "https://doi.org/10.1056/NEJMoa1705835",
+  "type": "trial",
+  "design": "Double-blind randomized trial",
+  "sample_size": 3800,
+  "population": "Mechanically ventilated adults with septic shock.",
+  "intervention": "Continuous intravenous hydrocortisone.",
+  "comparator": "Placebo.",
+  "follow_up": "90 days for the primary endpoint",
+  "primary_endpoint": "All-cause mortality at 90 days.",
+  "overview": "Compared adjunctive intravenous hydrocortisone with placebo in 3,800 adults receiving mechanical ventilation for septic shock.",
+  "findings": [
+    {"text": "90-day mortality was 27.9% with hydrocortisone and 28.8% with placebo (OR 0.95, 95% CI 0.82–1.10).", "highlight": "OR 0.95"},
+    {"text": "Shock resolved after a median of 3 days with hydrocortisone and 4 days with placebo.", "highlight": "3 days"}
+  ],
+  "relevance": "The trial showed faster shock resolution with hydrocortisone without a statistically significant reduction in the primary mortality endpoint.",
+  "specialties": ["critical-care"],
+  "topics": ["sepsis-septic-shock"],
+  "collections": ["critical-care"],
+  "keywords": ["sepsis", "septic shock", "steroids", "hydrocortisone"],
+  "related_publications": ["classic"],
+  "related_posts": [],
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": true,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое рандомизированное исследование",
+    "population": "Взрослые на ИВЛ с септическим шоком.",
+    "intervention": "Непрерывная внутривенная инфузия гидрокортизона.",
+    "comparator": "Плацебо.",
+    "follow_up": "90 дней для оценки первичной конечной точки",
+    "primary_endpoint": "Смерть от любой причины за 90 дней.",
+    "overview": "У 3 800 взрослых на ИВЛ с септическим шоком сравнили добавление внутривенного гидрокортизона и плацебо.",
+    "findings": [
+      {"text": "90-дневная летальность: 27,9% на гидрокортизоне и 28,8% на плацебо (ОШ 0,95, 95% ДИ 0,82–1,10).", "highlight": "ОШ 0,95"},
+      {"text": "Медиана времени до разрешения шока составила 3 дня на гидрокортизоне и 4 дня на плацебо.", "highlight": "3 дня"}
+    ],
+    "relevance": "На гидрокортизоне шок разрешался быстрее. Статистически значимого снижения летальности по первичной конечной точке не выявлено."
+  }
+}

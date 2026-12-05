@@ -1,0 +1,18 @@
+{
+  "id": "002",
+  "number": 2,
+  "title": "Archive example: shock and guideline updates",
+  "title_ru": "Пример архива: шок и обновление рекомендаций",
+  "start": "2024-08-26",
+  "end": "2024-09-01",
+  "date": "2024-09-01",
+  "intro": "Demonstration issue assembled from historical publications for the development preview. The date range illustrates the archive layout.",
+  "intro_ru": "Демонстрационный выпуск подготовлен для предварительного просмотра и включает исторические публикации. Диапазон дат показывает, как устроен архив.",
+  "sections": [
+    {"title": "Cardiology", "title_ru": "Кардиология", "publications": ["iabp-shock-ii"]},
+    {"title": "Critical care", "title_ru": "Интенсивная терапия", "publications": ["classic"]},
+    {"title": "Guidelines", "title_ru": "Клинические рекомендации", "publications": ["esc-af-2024", "ats-ards-2024"]}
+  ],
+  "status": "draft",
+  "demo": true
+}

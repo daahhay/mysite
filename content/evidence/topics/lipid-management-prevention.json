@@ -1,0 +1,10 @@
+{
+  "id": "lipid-management-prevention",
+  "title": "Lipid management and cardiovascular prevention",
+  "title_ru": "Коррекция липидов и сердечно-сосудистая профилактика",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 90,
+  "tone": "blue"
+}

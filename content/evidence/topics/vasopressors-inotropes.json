@@ -1,0 +1,10 @@
+{
+  "id": "vasopressors-inotropes",
+  "title": "Vasopressors and inotropes",
+  "title_ru": "Вазопрессоры и инотропные препараты",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 40,
+  "tone": "rose"
+}

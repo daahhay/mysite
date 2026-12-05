@@ -1,0 +1,11 @@
+{
+  "id": "heart-failure",
+  "title": "Heart failure",
+  "title_ru": "Сердечная недостаточность",
+  "collections": [
+    "cardiology",
+    "guidelines"
+  ],
+  "order": 10,
+  "tone": "blue"
+}

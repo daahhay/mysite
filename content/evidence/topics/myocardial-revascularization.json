@@ -1,0 +1,10 @@
+{
+  "id": "myocardial-revascularization",
+  "title": "Myocardial revascularization",
+  "title_ru": "Реваскуляризация миокарда",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 50,
+  "tone": "blue"
+}

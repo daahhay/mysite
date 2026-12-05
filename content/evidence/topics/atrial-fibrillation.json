@@ -1,0 +1,11 @@
+{
+  "id": "atrial-fibrillation",
+  "title": "Atrial fibrillation",
+  "title_ru": "Фибрилляция предсердий",
+  "collections": [
+    "cardiology",
+    "guidelines"
+  ],
+  "order": 70,
+  "tone": "blue"
+}

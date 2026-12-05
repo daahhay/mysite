@@ -1,0 +1,10 @@
+{
+  "id": "chronic-coronary-syndromes",
+  "title": "Chronic coronary syndromes",
+  "title_ru": "Хронические коронарные синдромы",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 40,
+  "tone": "blue"
+}

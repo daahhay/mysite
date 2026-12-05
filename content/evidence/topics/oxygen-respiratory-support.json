@@ -1,0 +1,10 @@
+{
+  "id": "oxygen-respiratory-support",
+  "title": "Oxygen therapy and respiratory support",
+  "title_ru": "Кислородотерапия и респираторная поддержка",
+  "collections": [
+    "critical-care"
+  ],
+  "order": 60,
+  "tone": "teal"
+}
