@@ -98,6 +98,11 @@ class EvidenceTests(unittest.TestCase):
         self.publication('guideline', type='guideline', guideline={**guideline, 'status': 'unverified'})
         self.assertIn('guideline', load_evidence(self.root)['publications'])
 
+    def test_trial_ignores_unused_guideline_date_from_pages_cms(self):
+        self.publication('trial', guideline={'reviewed': '2026-12-05'})
+        record = load_evidence(self.root)['publications']['trial']
+        self.assertNotIn('guideline', record)
+
     def test_evidence_public_pages_and_preview_indexing_are_distinct(self):
         self.assertNotIn('content="noindex"', frame('Trial', '', '/evidence/publications/trial/', ''))
         self.assertIn('content="noindex"', frame('Trial', '', '/evidence/publications/trial/', '', noindex=True))

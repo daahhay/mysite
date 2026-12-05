@@ -152,7 +152,9 @@ def _publication(record, complete):
     guideline = record.get('guideline') or {}
     if not isinstance(guideline, dict):
         raise ValueError('Guideline metadata must be an object')
-    if guideline or publication_type in {'guideline', 'statement'}:
+    # Pages CMS can serialize a date for an otherwise unused guideline form.
+    guideline_fields = ('organizations', 'document_type', 'document_type_ru', 'version', 'status', 'superseded_by')
+    if publication_type in {'guideline', 'statement'} or any(guideline.get(field) for field in guideline_fields):
         _strings(guideline, 'organizations', complete)
         _string(guideline, 'document_type', complete)
         for field in ('document_type_ru', 'version', 'superseded_by'):
@@ -161,6 +163,8 @@ def _publication(record, complete):
         _date(guideline, 'reviewed', complete and status != 'unverified')
         if guideline:
             guideline['status'] = status
+    else:
+        record.pop('guideline', None)
 
 
 def _issue(issue, complete):

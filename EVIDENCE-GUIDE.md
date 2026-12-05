@@ -75,6 +75,6 @@ python3 scripts/build_blog.py
 python3 scripts/build_blog.py --preview
 ```
 
-The review passed 35 Python tests, the calculator and drug dose suites, and Pages CMS configuration validation. Browser checks covered desktop, 768 px tablet and 390 px mobile layouts, DOI search, filters and sorting after reload, keyboard expansion, language switching, issue navigation, and the links between CLASSIC and the VExUS article. Hosted CMS sign-in and saving through the live editor require testing with an authorized account.
+The review passed 36 Python tests, the calculator and drug dose suites, and Pages CMS configuration validation. Browser checks covered desktop, 768 px tablet and 390 px mobile layouts, DOI search, filters and sorting after reload, keyboard expansion, language switching, issue navigation, and the links between CLASSIC and the VExUS article. The hosted Pages CMS review branch displayed the four collections and resolved existing publication references. A keyword edit to the DAPA-HF demonstration draft saved and persisted after a reload.
 
 The weekly digest is editorially maintained. Imported bibliographic data enters the workflow as drafts. For a substantially larger catalog, measure search-index transfer size on mobile and split the index by collection if needed. A private hosted editorial preview would let editors review their draft changes without building a local checkout.
