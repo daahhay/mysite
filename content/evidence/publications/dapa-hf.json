@@ -2,7 +2,12 @@
   "id": "dapa-hf",
   "title": "Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction",
   "acronym": "DAPA-HF",
-  "authors": ["McMurray JJV", "Solomon SD", "Inzucchi SE", "et al."],
+  "authors": [
+    "McMurray JJV",
+    "Solomon SD",
+    "Inzucchi SE",
+    "et al."
+  ],
   "journal": "New England Journal of Medicine",
   "date": "2019-11-21",
   "doi": "10.1056/NEJMoa1911303",
@@ -10,42 +15,69 @@
   "url": "https://doi.org/10.1056/NEJMoa1911303",
   "type": "trial",
   "design": "Double-blind randomized trial",
+  "overview": "Dapagliflozin or placebo was added to recommended therapy in 4,744 adults with heart failure and left ventricular ejection fraction of 40% or less.",
+  "findings": [
+    {
+      "text": "Worsening heart failure or cardiovascular death affected 16.3% on dapagliflozin and 21.2% on placebo (HR 0.74, 95% CI 0.65–0.85).",
+      "highlight": "HR 0.74"
+    },
+    {
+      "text": "The treatment effect on the primary outcome was similar in participants with and without diabetes."
+    }
+  ],
+  "relevance": "Helped establish SGLT2 inhibition as a disease-modifying treatment for HFrEF beyond its role in diabetes care.",
   "sample_size": 4744,
   "population": "Adults with NYHA class II–IV heart failure and left ventricular ejection fraction of 40% or less.",
   "intervention": "Dapagliflozin added to recommended heart failure therapy.",
   "comparator": "Placebo added to recommended heart failure therapy.",
   "follow_up": "Median 18.2 months",
   "primary_endpoint": "Worsening heart failure or cardiovascular death. Worsening heart failure included hospitalization or an urgent visit requiring intravenous therapy.",
-  "overview": "Dapagliflozin or placebo was added to recommended therapy in 4,744 adults with heart failure and left ventricular ejection fraction of 40% or less.",
-  "findings": [
-    {"text": "Worsening heart failure or cardiovascular death affected 16.3% on dapagliflozin and 21.2% on placebo (HR 0.74, 95% CI 0.65–0.85).", "highlight": "HR 0.74"},
-    {"text": "The treatment effect on the primary outcome was similar in participants with and without diabetes."}
+  "specialties": [
+    "cardiology"
   ],
-  "relevance": "Helped establish SGLT2 inhibition as a disease-modifying treatment for HFrEF beyond its role in diabetes care.",
-  "specialties": ["cardiology"],
-  "topics": ["heart-failure"],
-  "collections": ["cardiology"],
-  "keywords": ["HFrEF", "SGLT2", "dapagliflozin", "diabetes"],
-  "related_publications": ["paradigm-hf"],
-  "related_posts": [],
-  "status": "draft",
-  "verification": "verified",
-  "added": "2026-12-05",
-  "reviewed": "2026-12-05",
-  "demo": true,
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "cardiology"
+  ],
+  "keywords": [
+    "HFrEF",
+    "SGLT2 inhibitors",
+    "dapagliflozin",
+    "diabetes"
+  ],
+  "related_publications": [
+    "paradigm-hf"
+  ],
+  "guideline": {
+    "reviewed": "2026-12-05"
+  },
   "ru": {
     "translation_status": "published",
     "design": "Двойное слепое рандомизированное исследование",
+    "overview": "Дапаглифлозин или плацебо добавляли к рекомендованной терапии у 4 744 взрослых с сердечной недостаточностью и фракцией выброса левого желудочка не более 40%.",
+    "findings": [
+      {
+        "text": "Ухудшение сердечной недостаточности или сердечно-сосудистая смерть: 16,3% на дапаглифлозине и 21,2% на плацебо (HR 0,74, 95% ДИ 0,65–0,85).",
+        "highlight": "HR 0,74"
+      },
+      {
+        "text": "Эффект в отношении первичной конечной точки был сопоставим у участников с сахарным диабетом и без него."
+      }
+    ],
+    "relevance": "Исследование обосновало применение ингибиторов SGLT2 при СНнФВ независимо от наличия сахарного диабета.",
     "population": "Взрослые с сердечной недостаточностью II–IV ФК по NYHA и фракцией выброса левого желудочка не более 40%.",
     "intervention": "Дапаглифлозин в дополнение к рекомендованной терапии сердечной недостаточности.",
     "comparator": "Плацебо в дополнение к рекомендованной терапии сердечной недостаточности.",
     "follow_up": "Медиана 18,2 месяца",
-    "primary_endpoint": "Ухудшение сердечной недостаточности или сердечно-сосудистая смерть. Ухудшение определяли как госпитализацию или неотложный визит, потребовавший внутривенной терапии.",
-    "overview": "Дапаглифлозин или плацебо добавляли к рекомендованной терапии у 4 744 взрослых с сердечной недостаточностью и фракцией выброса левого желудочка не более 40%.",
-    "findings": [
-      {"text": "Ухудшение сердечной недостаточности или сердечно-сосудистая смерть: 16,3% на дапаглифлозине и 21,2% на плацебо (HR 0,74, 95% ДИ 0,65–0,85).", "highlight": "HR 0,74"},
-      {"text": "Эффект в отношении первичной конечной точки был сопоставим у участников с сахарным диабетом и без него."}
-    ],
-    "relevance": "Исследование обосновало применение ингибиторов SGLT2 при СНнФВ независимо от наличия сахарного диабета."
-  }
+    "primary_endpoint": "Ухудшение сердечной недостаточности или сердечно-сосудистая смерть. Ухудшение определяли как госпитализацию или неотложный визит, потребовавший внутривенной терапии."
+  },
+  "status": "draft",
+  "verification": "verified",
+  "added": "2026-12-05",
+  "updated": "2026-12-05",
+  "reviewed": "2026-12-05",
+  "demo": true,
+  "related_posts": []
 }
