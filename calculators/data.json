@@ -3558,18 +3558,18 @@
       }
     ],
     "note": "For primary prevention risk estimation in patients aged 16 or older with HCM. Avoid extrapolating to extreme hypertrophy or populations outside the model.",
-    "method": "Applies the published HCM Risk-SCD equation to seven variables. The 4% and 6% bands provide context for ESC shared decision-making.",
+    "method": "Applies the published HCM Risk-SCD equation to seven variables. The unrounded five-year estimate determines the primary prevention ICD interpretation from Recommendation Table 23 of the 2023 ESC guideline.",
     "references": [
       {
         "label": "O’Mahony et al., original HCM Risk-SCD model",
         "url": "https://doi.org/10.1093/eurheartj/eht439"
       },
       {
-        "label": "2023 ESC cardiomyopathy guideline",
+        "label": "2023 ESC cardiomyopathy guideline, recommendation table 23",
         "url": "https://doi.org/10.1093/eurheartj/ehad194"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "5 December 2026"
   },
   {
     "slug": "madrid-dcm",

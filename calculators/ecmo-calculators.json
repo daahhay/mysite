@@ -1,0 +1,323 @@
+[
+  {
+    "slug": "vasoactive-inotropic-score",
+    "title": "Vasoactive-Inotropic Score (VIS)",
+    "category": "Hemodynamics",
+    "summary": "Quantify simultaneous vasoactive and inotropic infusion support with the original Gaies formula.",
+    "note": "Enter doses from the same time. Leave an agent blank if it is not running. Vasopressin uses units/kg/min.",
+    "method": "Add dopamine and dobutamine, 100 × epinephrine, 10 × milrinone, 10,000 × vasopressin, and 100 × norepinephrine.",
+    "fields": [
+      {"id": "dopamine", "label": "Dopamine", "type": "number", "unit": "µg/kg/min", "min": 0, "max": 50, "step": "any", "optional": true, "help": "Leave blank when the agent is not running."},
+      {"id": "dobutamine", "label": "Dobutamine", "type": "number", "unit": "µg/kg/min", "min": 0, "max": 50, "step": "any", "optional": true, "help": "Leave blank when the agent is not running."},
+      {"id": "epinephrine", "label": "Epinephrine", "type": "number", "unit": "µg/kg/min", "min": 0, "max": 10, "step": "any", "optional": true, "help": "Leave blank when the agent is not running."},
+      {"id": "milrinone", "label": "Milrinone", "type": "number", "unit": "µg/kg/min", "min": 0, "max": 10, "step": "any", "optional": true, "help": "Leave blank when the agent is not running."},
+      {"id": "vasopressin", "label": "Vasopressin", "type": "number", "unit": "units/kg/min", "min": 0, "max": 1, "step": "any", "optional": true, "help": "Leave blank when the agent is not running."},
+      {"id": "norepinephrine", "label": "Norepinephrine", "type": "number", "unit": "µg/kg/min", "min": 0, "max": 20, "step": "any", "optional": true, "help": "Leave blank when the agent is not running."}
+    ],
+    "references": [
+      {"label": "Gaies et al., original Vasoactive-Inotropic Score", "url": "https://pubmed.ncbi.nlm.nih.gov/19794327/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "save-score",
+    "title": "SAVE Score",
+    "category": "ECMO",
+    "summary": "Estimate survival to hospital discharge among adults receiving VA-ECMO for refractory cardiogenic shock.",
+    "note": "Use findings before cannulation. The original population consisted of adults with refractory cardiogenic shock. Apply the result to that setting.",
+    "method": "Combines shock diagnoses, age, body weight, organ failure, ventilator variables, cardiac arrest and hemodynamic and biochemical values. The published model includes a −6 intercept.",
+    "fields": [
+      {"id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120, "step": 1},
+      {"id": "weight", "label": "Weight", "type": "number", "unit": "kg", "min": 20, "max": 500, "step": "any"},
+      {"id": "myocarditis", "label": "Acute myocarditis", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "vtvf", "label": "Refractory ventricular tachycardia or fibrillation", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "transplant", "label": "Cardiogenic shock after heart or lung transplantation", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "congenital", "label": "Congenital heart disease", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "liver", "label": "Acute liver failure", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "Bilirubin ≥33 µmol/L or ALT or AST >70 U/L.", "default": 0},
+      {"id": "cns", "label": "Acute central nervous system dysfunction", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "Examples include stroke, cerebral embolism, encephalopathy, seizures or neurotrauma.", "default": 0},
+      {"id": "renal", "label": "Acute renal failure", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "Acute renal insufficiency such as creatinine >1.5 mg/dL, with or without renal replacement therapy.", "default": 0},
+      {"id": "chronic_renal", "label": "Chronic renal failure", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "Kidney damage or GFR <60 mL/min/1.73 m² for at least three months.", "default": 0},
+      {"id": "ventilated", "label": "Intubated before cannulation", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 1},
+      {"id": "intubation", "label": "Time intubated before ECMO", "type": "number", "unit": "h", "min": 0, "max": 2000, "step": "any", "when": {"ventilated": [1]}},
+      {"id": "pip", "label": "Peak inspiratory pressure", "type": "number", "unit": "cmH₂O", "min": 1, "max": 100, "step": "any", "when": {"ventilated": [1]}},
+      {"id": "arrest", "label": "Cardiac arrest before ECMO", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "dbp", "label": "Diastolic pressure", "type": "number", "unit": "mmHg", "min": 0, "max": 200, "step": "any", "help": "Use the lowest value in the six hours before cannulation."},
+      {"id": "pp", "label": "Pulse pressure", "type": "number", "unit": "mmHg", "min": 0, "max": 200, "step": "any", "help": "Use the lowest value in the six hours before cannulation."},
+      {"id": "hco3", "label": "Serum bicarbonate", "type": "number", "unit": "mmol/L", "min": 0.1, "max": 70, "step": "any", "help": "Use the lowest value in the six hours before cannulation."}
+    ],
+    "references": [
+      {"label": "Schmidt et al., original SAVE score", "url": "https://pubmed.ncbi.nlm.nih.gov/26033984/"},
+      {"label": "ELSO adult VA-ECMO guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/34339398/"},
+      {"label": "Amin et al., Toronto validation study", "url": "https://pubmed.ncbi.nlm.nih.gov/33458635/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "encourage-score",
+    "title": "ENCOURAGE Score",
+    "category": "ECMO",
+    "summary": "Estimate six-month survival following VA-ECMO for infarct-related cardiogenic shock.",
+    "note": "Use pre-ECMO measurements. Obtain Glasgow Coma Scale from an assessable time before sedation. Use Quick prothrombin activity as a percentage.",
+    "method": "Seven weighted features produce a score from 0 to 45. The result shows observed survival in the corresponding derivation stratum.",
+    "fields": [
+      {"id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120, "step": 1},
+      {"id": "female", "label": "Sex", "type": "radio", "options": [{"label": "Male", "value": 0}, {"label": "Female", "value": 1}]},
+      {"id": "bmi", "label": "Body mass index", "type": "number", "unit": "kg/m²", "min": 8, "max": 120, "step": "any"},
+      {"id": "gcs", "label": "Glasgow Coma Scale", "type": "number", "unit": "points", "min": 3, "max": 15, "step": 1},
+      {"id": "creatinine", "label": "Serum creatinine", "type": "number", "unit": "", "min": 0.01, "max": 4000, "step": "any"},
+      {"id": "creatinine_unit", "label": "Serum creatinine unit", "type": "select", "options": [{"label": "µmol/L", "value": 0}, {"label": "mg/dL", "value": 1}], "inline_with": "creatinine"},
+      {"id": "lactate", "label": "Arterial lactate", "type": "number", "unit": "", "min": 0, "max": 500, "step": "any"},
+      {"id": "lactate_unit", "label": "Arterial lactate unit", "type": "select", "options": [{"label": "mmol/L", "value": 0}, {"label": "mg/dL", "value": 1}], "inline_with": "lactate"},
+      {"id": "quick", "label": "Prothrombin activity (Quick)", "type": "number", "unit": "%", "min": 0, "max": 200, "step": "any"}
+    ],
+    "references": [
+      {"label": "Muller et al., original ENCOURAGE score", "url": "https://pubmed.ncbi.nlm.nih.gov/26825953/"},
+      {"label": "Semaan et al., validation and scoring table", "url": "https://pubmed.ncbi.nlm.nih.gov/33804450/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "ecmo-oxygen-delivery",
+    "title": "ECMO Oxygen Delivery Calculator",
+    "category": "ECMO",
+    "summary": "Calculate systemic oxygen delivery and oxygen transfer across the membrane lung on VV- or VA-ECMO.",
+    "note": "Use paired samples and flows from the same support settings. For VA-ECMO, enter native cardiac output and a sample representative of native arterial blood.",
+    "method": "Oxygen content is 1.34 × hemoglobin × fractional saturation + 0.003 × PO₂ in mmHg. VV delivery uses total cardiac output. VA delivery adds native and circuit contributions. The oxygenator contribution is flow × the difference in pre- and post-oxygenator oxygen content. Indexed values use Mosteller body surface area.",
+    "fields": [
+      {"id": "mode", "label": "ECMO mode", "type": "radio", "options": [{"label": "VV-ECMO", "value": 0}, {"label": "VA-ECMO", "value": 1}], "default": 0},
+      {"id": "hb", "label": "Hemoglobin", "type": "number", "unit": "", "min": 0.1, "max": 350, "step": "any"},
+      {"id": "hb_unit", "label": "Hemoglobin unit", "type": "select", "options": [{"label": "g/dL", "value": 0}, {"label": "g/L", "value": 1}], "inline_with": "hb"},
+      {"id": "output", "label": "Cardiac output", "type": "number", "unit": "L/min", "min": 0, "max": 45, "step": "any", "help": "Enter total output for VV-ECMO or native output for VA-ECMO."},
+      {"id": "sao2", "label": "Arterial oxygen saturation", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any"},
+      {"id": "pao2", "label": "Arterial oxygen tension", "type": "number", "unit": "", "min": 0, "max": 800, "step": "any"},
+      {"id": "pao2_unit", "label": "Arterial oxygen tension unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "pao2"},
+      {"id": "flow", "label": "ECMO blood flow", "type": "number", "unit": "L/min", "min": 0.01, "max": 20, "step": "any"},
+      {"id": "pre_sat", "label": "Pre-oxygenator oxygen saturation", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any"},
+      {"id": "pre_po2", "label": "Pre-oxygenator oxygen tension", "type": "number", "unit": "", "min": 0, "max": 800, "step": "any"},
+      {"id": "pre_po2_unit", "label": "Pre-oxygenator oxygen tension unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "pre_po2"},
+      {"id": "post_sat", "label": "Post-oxygenator oxygen saturation", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any"},
+      {"id": "post_po2", "label": "Post-oxygenator oxygen tension", "type": "number", "unit": "", "min": 0, "max": 800, "step": "any"},
+      {"id": "post_po2_unit", "label": "Post-oxygenator oxygen tension unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "post_po2"},
+      {"id": "height", "label": "Height", "type": "number", "unit": "", "min": 30, "max": 250, "step": "any", "optional": true},
+      {"id": "height_unit", "label": "Height unit", "type": "select", "options": [{"label": "cm", "value": 0}, {"label": "in", "value": 1}], "inline_with": "height"},
+      {"id": "weight", "label": "Weight", "type": "number", "unit": "", "min": 20, "max": 1103, "step": "any", "optional": true},
+      {"id": "weight_unit", "label": "Weight unit", "type": "select", "options": [{"label": "kg", "value": 0}, {"label": "lb", "value": 1}], "inline_with": "weight"}
+    ],
+    "references": [
+      {"label": "ELSO adult VV-ECMO guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/"},
+      {"label": "ELSO adult VA-ECMO guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/34339398/"},
+      {"label": "Schmidt et al., oxygenation determinants during VV-ECMO", "url": "https://pubmed.ncbi.nlm.nih.gov/23291732/"},
+      {"label": "Mosteller body surface area formula", "url": "https://pubmed.ncbi.nlm.nih.gov/3657876/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "recirculation-fraction",
+    "title": "Recirculation Fraction Calculator",
+    "category": "ECMO",
+    "summary": "Estimate the fraction of VV-ECMO return blood recaptured by circuit drainage.",
+    "note": "Use simultaneously obtained samples. The venous saturation should represent systemic venous blood without contribution from circuit return.",
+    "method": "Subtract venous saturation from both circuit saturations. Divide the adjusted pre-oxygenator value by the adjusted post-oxygenator value and multiply by 100.",
+    "fields": [
+      {"id": "pre_sat", "label": "Pre-oxygenator saturation", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any"},
+      {"id": "post_sat", "label": "Post-oxygenator saturation", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any"},
+      {"id": "venous_sat", "label": "Patient venous saturation", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any"}
+    ],
+    "references": [
+      {"label": "Abrams et al., Recirculation in VV-ECMO", "url": "https://pubmed.ncbi.nlm.nih.gov/25423117/"},
+      {"label": "ELSO adult VV-ECMO guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "goal-ecmo-flow",
+    "title": "Goal ECMO Flow Calculator",
+    "category": "ECMO",
+    "summary": "Estimate adult ECMO flow from body surface area and a specified flow index of 2.4 L/min/m².",
+    "note": "Use the estimate as a starting reference, with actual support guided by clinical perfusion and the ECMO configuration.",
+    "method": "Calculate Du Bois body surface area from height in centimeters and weight in kilograms. Round to two decimals, then multiply by 2.4. The result also shows 70% of the calculated flow.",
+    "fields": [
+      {"id": "height", "label": "Height", "type": "number", "unit": "", "min": 30, "max": 250, "step": "any"},
+      {"id": "height_unit", "label": "Height unit", "type": "select", "options": [{"label": "cm", "value": 0}, {"label": "in", "value": 1}], "inline_with": "height"},
+      {"id": "weight", "label": "Weight", "type": "number", "unit": "", "min": 20, "max": 1103, "step": "any"},
+      {"id": "weight_unit", "label": "Weight unit", "type": "select", "options": [{"label": "kg", "value": 0}, {"label": "lb", "value": 1}], "inline_with": "weight"}
+    ],
+    "references": [
+      {"label": "Du Bois and Du Bois, original body surface area formula", "url": "https://doi.org/10.1001/archinte.1916.00080130010002"},
+      {"label": "Reference indexed flow convention", "url": "https://ecmoflow.com/"},
+      {"label": "ELSO adult VA-ECMO guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/34339398/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "vv-ecmo-criteria",
+    "title": "VV-ECMO Criteria Calculator",
+    "category": "ECMO",
+    "summary": "Compare adult severe respiratory failure findings with the EOLIA and ELSO VV-ECMO frameworks.",
+    "note": "Document values despite optimized care. EOLIA research entry and ELSO referral criteria have separate purposes.",
+    "method": "The EOLIA physiology screen combines impairment severity, its duration, ventilation parameters and duration of intubation. The ELSO screen checks refractory hypoxemia, persistent hypercapnic acidemia, or a lung transplant indication, and lists documented contraindications separately.",
+    "fields": [
+      {"id": "pao2", "label": "Arterial oxygen tension", "type": "number", "unit": "", "min": 0.1, "max": 800, "step": "any"},
+      {"id": "pao2_unit", "label": "Arterial oxygen tension unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "pao2"},
+      {"id": "fio2", "label": "Inspired oxygen fraction", "type": "number", "unit": "%", "min": 21, "max": 100, "step": "any"},
+      {"id": "ph", "label": "Arterial pH", "type": "number", "unit": "", "min": 6.5, "max": 8, "step": "any"},
+      {"id": "paco2", "label": "Arterial carbon dioxide tension", "type": "number", "unit": "", "min": 0.1, "max": 300, "step": "any"},
+      {"id": "paco2_unit", "label": "Arterial carbon dioxide tension unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "paco2"},
+      {"id": "vent_days", "label": "Days of invasive ventilation", "type": "number", "unit": "days", "min": 0, "max": 120, "step": "any"},
+      {"id": "below_50_hours", "label": "Continuous time with P/F <50 mmHg", "type": "number", "unit": "h", "min": 0, "max": 168, "step": "any", "help": "Enter 0 if the ratio did not remain below the threshold."},
+      {"id": "below_80_hours", "label": "Continuous time with P/F <80 mmHg", "type": "number", "unit": "h", "min": 0, "max": 168, "step": "any", "help": "Include time spent below 50 mmHg. Enter 0 if the ratio did not remain below 80 mmHg."},
+      {"id": "acidosis_hours", "label": "Continuous time with pH <7.25 and PaCO₂ ≥60 mmHg", "type": "number", "unit": "h", "min": 0, "max": 168, "step": "any", "help": "If the combined finding did not persist, enter 0."},
+      {"id": "low_tv", "label": "Low tidal volume ventilation", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "Document roughly 6 mL/kg predicted body weight when checking the EOLIA oxygenation criteria.", "default": 0},
+      {"id": "peep", "label": "PEEP ≥10 cmH₂O was tried", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "prone", "label": "Prone positioning tried or contraindicated", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "max_rr", "label": "Ventilation optimized with a respiratory rate of 35/min", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "plateau", "label": "Plateau pressure during optimized ventilation", "type": "number", "unit": "cmH₂O", "min": 0, "max": 100, "step": "any"},
+      {"id": "transplant", "label": "Lung transplant bridge or primary graft dysfunction", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "no_exit", "label": "Expected non-recovery without a viable decannulation plan", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "cns_bleed", "label": "CNS hemorrhage", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "cns_injury", "label": "Significant CNS injury", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "cns_disease", "label": "Irreversible incapacitating CNS disease", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "bleeding", "label": "Systemic bleeding", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "no_anticoag", "label": "Contraindication to anticoagulation", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "immunosuppressed", "label": "Immunosuppression", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "older", "label": "Older age considered a relative contraindication", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "ELSO specifies no age cutoff.", "default": 0},
+      {"id": "prolonged_high", "label": "Over 7 days of ventilation with plateau pressure >30 cmH₂O and FiO₂ >90%", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0}
+    ],
+    "references": [
+      {"label": "Combes et al., EOLIA trial", "url": "https://pubmed.ncbi.nlm.nih.gov/29791822/"},
+      {"label": "EOLIA protocol entry criteria", "url": "https://clinicaltrials.gov/study/NCT01470703"},
+      {"label": "ELSO adult VV-ECMO guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/"},
+      {"label": "2023 ESICM ARDS guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/37326646/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "vv-ecmo-weaning",
+    "title": "VV-ECMO Weaning Calculator",
+    "category": "ECMO",
+    "summary": "Review ELSO readiness for a VV-ECMO weaning trial and document an off-sweep challenge.",
+    "note": "Use the appropriate airway branch and record an off-sweep result only after supervised assessment.",
+    "method": "Trial readiness uses oxygenation, ventilation and chest imaging. Intubated patients are assessed against predicted-body-weight ventilation thresholds. The separate off-sweep check uses challenge duration, PaO₂ and clinical tolerance.",
+    "fields": [
+      {"id": "intubated", "label": "Airway", "type": "radio", "options": [{"label": "Not intubated", "value": 0}, {"label": "Intubated", "value": 1}], "default": 1},
+      {"id": "pao2", "label": "Arterial oxygen tension", "type": "number", "unit": "", "min": 0.1, "max": 800, "step": "any"},
+      {"id": "pao2_unit", "label": "Arterial oxygen tension unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "pao2"},
+      {"id": "fio2", "label": "Fraction of inspired oxygen", "type": "number", "unit": "%", "min": 21, "max": 100, "step": "any", "when": {"intubated": [1]}},
+      {"id": "peep", "label": "PEEP", "type": "number", "unit": "cmH₂O", "min": 0, "max": 40, "step": "any", "when": {"intubated": [1]}},
+      {"id": "rr", "label": "Respiratory rate", "type": "number", "unit": "breaths/min", "min": 1, "max": 150, "step": "any", "when": {"intubated": [1]}},
+      {"id": "tv", "label": "Tidal volume", "type": "number", "unit": "mL", "min": 1, "max": 2000, "step": "any", "when": {"intubated": [1]}},
+      {"id": "plateau", "label": "Plateau pressure", "type": "number", "unit": "cmH₂O", "min": 1, "max": 100, "step": "any", "when": {"intubated": [1]}},
+      {"id": "height", "label": "Height for predicted body weight", "type": "number", "unit": "", "min": 30, "max": 250, "step": "any", "when": {"intubated": [1]}},
+      {"id": "height_unit", "label": "Height for predicted body weight unit", "type": "select", "options": [{"label": "cm", "value": 0}, {"label": "in", "value": 1}], "inline_with": "height", "when": {"intubated": [1]}},
+      {"id": "female", "label": "Sex for predicted body weight", "type": "radio", "options": [{"label": "Male", "value": 0}, {"label": "Female", "value": 1}], "when": {"intubated": [1]}},
+      {"id": "o2_mode", "label": "Supplemental oxygen interface", "type": "radio", "options": [{"label": "None", "value": 0}, {"label": "Nasal cannula or mask", "value": 1}, {"label": "High-flow nasal cannula", "value": 2}, {"label": "Other support", "value": 3}], "when": {"intubated": [0]}},
+      {"id": "o2_flow", "label": "Supplemental oxygen flow", "type": "number", "unit": "L/min", "min": 0, "max": 90, "step": "any", "when": {"intubated": [0], "o2_mode": [1, 2]}},
+      {"id": "o2_fio2", "label": "High-flow set FiO₂", "type": "number", "unit": "%", "min": 21, "max": 100, "step": "any", "when": {"intubated": [0], "o2_mode": [2]}},
+      {"id": "gas_ok", "label": "Acceptable gas exchange and work of breathing", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "Assess pH and clinical tolerance. In intubated patients, confirm PaCO₂ is acceptable.", "default": 0},
+      {"id": "imaging", "label": "Improving chest radiograph", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "challenge", "label": "Off-sweep challenge completed", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "trial_hours", "label": "Duration off sweep gas", "type": "number", "unit": "h", "min": 0, "max": 168, "step": "any", "when": {"challenge": [1]}},
+      {"id": "trial_pao2", "label": "PaO₂ at end of off-sweep challenge", "type": "number", "unit": "", "min": 0.1, "max": 800, "step": "any", "when": {"challenge": [1]}},
+      {"id": "trial_pao2_unit", "label": "PaO₂ at end of off-sweep challenge unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "trial_pao2", "when": {"challenge": [1]}},
+      {"id": "trial_ph", "label": "Acceptable pH and breathing off sweep", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"challenge": [1]}, "default": 0}
+    ],
+    "references": [
+      {"label": "ELSO adult VV-ECMO guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/"},
+      {"label": "ARDS Network low-tidal-volume trial", "url": "https://pubmed.ncbi.nlm.nih.gov/10793162/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "va-ecmo-weaning",
+    "title": "VA-ECMO Weaning Calculator",
+    "category": "ECMO",
+    "summary": "Review hemodynamics and echocardiography during a supervised low-flow VA-ECMO trial.",
+    "note": "Enter measurements obtained together at minimal flow. Interpret alongside ventricular function, vasoactive support and an ECMO team assessment.",
+    "method": "Reports the Aissaoui observational markers and selected ELSO text thresholds separately. The study observed successful weaning at VTI ≥10 cm, LVEF above the 20–25% range and lateral S′ ≥6 cm/s in patients tolerating the full trial.",
+    "fields": [
+      {"id": "flow", "label": "ECMO trial blood flow", "type": "number", "unit": "L/min", "min": 0.01, "max": 20, "step": "any"},
+      {"id": "map", "label": "Mean arterial pressure", "type": "number", "unit": "mmHg", "min": 0, "max": 300, "step": "any"},
+      {"id": "pp", "label": "Arterial pulse pressure", "type": "number", "unit": "mmHg", "min": 0, "max": 200, "step": "any"},
+      {"id": "vti", "label": "LVOT velocity–time integral", "type": "number", "unit": "cm", "min": 0, "max": 80, "step": "any"},
+      {"id": "ef", "label": "Left ventricular ejection fraction", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any"},
+      {"id": "sprime", "label": "Lateral mitral annulus S′ velocity", "type": "number", "unit": "cm/s", "min": 0, "max": 40, "step": "any"},
+      {"id": "low_drugs", "label": "No vasoactive support or low doses of one or two agents", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "Use the low-dose definitions in the local ECMO protocol and ELSO references.", "default": 0}
+    ],
+    "references": [
+      {"label": "Aissaoui et al., predictors of successful weaning", "url": "https://pubmed.ncbi.nlm.nih.gov/21965097/"},
+      {"label": "ELSO adult VA-ECMO guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/34339398/"},
+      {"label": "ELSO clarification of VTI thresholds", "url": "https://pubmed.ncbi.nlm.nih.gov/35649227/"},
+      {"label": "ELSO guideline erratum", "url": "https://pubmed.ncbi.nlm.nih.gov/35763786/"}
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "ecpr-candidacy",
+    "title": "eCPR Candidacy Checklist",
+    "category": "ECMO",
+    "summary": "Compare cases of adult refractory cardiac arrest with the ELSO example and three out-of-hospital trials.",
+    "note": "Review local inclusion criteria and available resources. For core temperature below 30 °C, use the accidental hypothermia pathway.",
+    "method": "Shows ELSO 2021 alongside the assessed ARREST, Prague OHCA and INCEPTION criteria. Each panel uses its own time endpoints, exclusions and physiologic or logistical checks.",
+    "fields": [
+      {"id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120, "step": 1},
+      {"id": "setting", "label": "Arrest setting", "type": "radio", "options": [{"label": "Out of hospital", "value": 0}, {"label": "In hospital", "value": 1}]},
+      {"id": "witnessed", "label": "Witnessed cardiac arrest", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}]},
+      {"id": "rhythm", "label": "Initial cardiac rhythm", "type": "radio", "options": [{"label": "Ventricular fibrillation", "value": 0}, {"label": "Pulseless ventricular tachycardia", "value": 1}, {"label": "Pulseless electrical activity", "value": 2}, {"label": "Asystole", "value": 3}]},
+      {"id": "cause", "label": "Presumed cause", "type": "radio", "options": [{"label": "Cardiac", "value": 0}, {"label": "Multiple trauma (ISS >15)", "value": 1}, {"label": "Other trauma, burns or electrocution", "value": 2}, {"label": "Drowning", "value": 3}, {"label": "Known overdose", "value": 4}, {"label": "Other noncardiac cause", "value": 5}], "when": {"setting": [0]}},
+      {"id": "no_flow", "label": "Time from collapse to first CPR", "type": "number", "unit": "min", "min": 0, "max": 240, "step": "any"},
+      {"id": "cpr_minutes", "label": "CPR so far without sustained ROSC", "type": "number", "unit": "min", "min": 0, "max": 300, "step": "any"},
+      {"id": "flow_minutes", "label": "Expected total time from collapse to ECMO flow", "type": "number", "unit": "min", "min": 0, "max": 360, "step": "any"},
+      {"id": "etco2", "label": "End-tidal CO₂ during CPR", "type": "number", "unit": "", "min": 0, "max": 150, "step": "any", "optional": true},
+      {"id": "etco2_unit", "label": "End-tidal CO₂ during CPR unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "etco2"},
+      {"id": "temperature", "label": "Core temperature", "type": "number", "unit": "", "min": 10, "max": 120, "step": "any", "optional": true},
+      {"id": "temperature_unit", "label": "Core temperature unit", "type": "select", "options": [{"label": "°C", "value": 0}, {"label": "°F", "value": 1}], "inline_with": "temperature"},
+      {"id": "signs", "label": "Signs of life during CPR", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "intermittent_rosc", "label": "Intermittent ROSC", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "recurrent_vf", "label": "Recurrent ventricular fibrillation", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "prearrest_hypothermia", "label": "Hypothermia before the arrest", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "young", "label": "Young age considered a favorable factor", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "ELSO specifies no numerical cutoff for this exception.", "default": 0},
+      {"id": "dnr", "label": "Advance directive or other limit on treatment", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "default": 0},
+      {"id": "elso_comorbidity", "label": "Known life-limiting comorbidity", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "help": "For ELSO, examples include terminal illness or end-stage heart, lung, renal or liver disease.", "default": 0},
+      {"id": "aortic_regurgitation", "label": "Aortic valve insufficiency", "type": "radio", "options": [{"label": "None known", "value": 0}, {"label": "Mild or uncertain", "value": 1}, {"label": "More than mild", "value": 2}], "default": 1},
+      {"id": "shocks", "label": "Number of shocks delivered", "type": "number", "unit": "shocks", "min": 0, "max": 40, "step": 1, "optional": true, "when": {"setting": [0]}},
+      {"id": "arrest_transport", "label": "ARREST: estimated scene transport time", "type": "number", "unit": "min", "min": 0, "max": 180, "step": "any", "optional": true, "when": {"setting": [0]}},
+      {"id": "pao2", "label": "Arterial oxygen tension during CPR", "type": "number", "unit": "", "min": 0, "max": 800, "step": "any", "optional": true, "when": {"setting": [0]}},
+      {"id": "pao2_unit", "label": "Arterial oxygen tension during CPR unit", "type": "select", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "inline_with": "pao2", "when": {"setting": [0]}},
+      {"id": "sao2", "label": "Arterial oxygen saturation if PaO₂ unavailable", "type": "number", "unit": "%", "min": 0, "max": 100, "step": "any", "optional": true, "when": {"setting": [0]}},
+      {"id": "lactate", "label": "Lactate during CPR", "type": "number", "unit": "", "min": 0, "max": 500, "step": "any", "optional": true, "when": {"setting": [0]}},
+      {"id": "lactate_unit", "label": "Lactate during CPR unit", "type": "select", "options": [{"label": "mmol/L", "value": 0}, {"label": "mg/dL", "value": 1}], "inline_with": "lactate", "when": {"setting": [0]}},
+      {"id": "arrest_comorbidity", "label": "ARREST: illness drastically shortening life expectancy", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "nursing_home", "label": "Nursing home resident", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "active_bleeding", "label": "Active GI or internal bleeding", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "arrest_resources", "label": "ARREST: mechanical CPR device fit and cath lab available", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}, {"label": "Uncertain", "value": 2}], "default": 2, "when": {"setting": [0]}},
+      {"id": "ems_als", "label": "Prague: EMS advanced life support without sustained ROSC", "type": "number", "unit": "min", "min": 0, "max": 300, "step": "any", "optional": true, "when": {"setting": [0]}},
+      {"id": "prague_arrival", "label": "Prague: collapse to cath lab arrival", "type": "number", "unit": "min", "min": 0, "max": 360, "step": "any", "optional": true, "when": {"setting": [0]}},
+      {"id": "prague_comorbidity", "label": "Prague: severe chronic organ dysfunction", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "bleeding_disorder", "label": "Known bleeding disorder", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "stroke", "label": "Suspected acute stroke or intracranial bleeding", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "no_access", "label": "Femoral access for ECMO is unsuitable", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "irreversible_damage", "label": "Signs of death or irreversible organ damage", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "prague_resources", "label": "Prague: ECPR team and ICU bed available", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}, {"label": "Uncertain", "value": 2}], "default": 2, "when": {"setting": [0]}},
+      {"id": "bystander", "label": "Bystander CPR", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "aed", "label": "AED shock delivered", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "inception_start", "label": "INCEPTION: expected time from arrest to start of cannulation", "type": "number", "unit": "min", "min": 0, "max": 360, "step": "any", "optional": true, "when": {"setting": [0]}},
+      {"id": "inception_hf", "label": "INCEPTION: heart failure NYHA class III or IV", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "inception_copd", "label": "INCEPTION: COPD GOLD stage III or IV", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "inception_cancer", "label": "INCEPTION: disseminated cancer", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "bypass_grafts", "label": "Bilateral femoral bypass grafts", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "pregnancy", "label": "Known or suspected pregnancy", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0},
+      {"id": "cpc", "label": "Pre-arrest severe disability (CPC 3–4)", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}], "when": {"setting": [0]}, "default": 0}
+    ],
+    "references": [
+      {"label": "ELSO adult ECPR consensus, Table 1", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7984716/"},
+      {"label": "Yannopoulos et al., ARREST trial", "url": "https://pubmed.ncbi.nlm.nih.gov/33197396/"},
+      {"label": "Belohlavek et al., Prague OHCA trial", "url": "https://pubmed.ncbi.nlm.nih.gov/35191923/"},
+      {"label": "Prague OHCA trial protocol", "url": "https://pubmed.ncbi.nlm.nih.gov/22883307/"},
+      {"label": "Suverein et al., INCEPTION trial", "url": "https://pubmed.ncbi.nlm.nih.gov/36720132/"},
+      {"label": "INCEPTION trial protocol", "url": "https://pubmed.ncbi.nlm.nih.gov/30738245/"},
+      {"label": "2025 AHA systems of care guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/41122886/"},
+      {"label": "2025 ELSO accidental hypothermia guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/41128452/"}
+    ],
+    "reviewed": "5 December 2026"
+  }
+]

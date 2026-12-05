@@ -6,12 +6,14 @@ import shutil
 
 CALCULATOR_DEFINITIONS = (
     'data.json', 'echo-hemodynamics.json', 'pressure-hemodynamics.json',
-    'ecg-syncope.json', 'risk-models.json',
+    'ecg-syncope.json', 'risk-models.json', 'clinical-tools-2026.json',
+    'acute-2026.json', 'cardio-2026.json', 'ecmo-calculators.json',
 )
 CALCULATOR_ASSETS = (
     'app.js', 'engine.mjs', 'clinical-scores.mjs', 'calculators.css',
     'echo-hemodynamics.mjs', 'pressure-hemodynamics.mjs', 'ecg-syncope.mjs',
-    'risk-models.mjs',
+    'risk-models.mjs', 'clinical-tools-2026.mjs', 'acute-2026.mjs',
+    'cardio-2026.mjs', 'ecmo-calculators.mjs',
 )
 
 def build_calculators(root, output, frame):
@@ -30,11 +32,17 @@ def build_calculators(root, output, frame):
     def esc(value):
         return html.escape(str(value),quote=True)
     def select(field, attributes=''):
+        required = '' if field.get('optional') else ' required'
+        empty_option = ''
+        if field.get('placeholder') or field.get('optional'):
+            selected = '' if 'default' in field else ' selected'
+            empty_option = f'<option value=""{selected}>Choose an option</option>'
         options = ''.join(
-            f'<option value="{option["value"]}">{esc(option["label"])}</option>'
+            f'<option value="{option["value"]}"'
+            f'{" selected" if option["value"] == field.get("default") else ""}>{esc(option["label"])}</option>'
             for option in field['options']
         )
-        return f'<select id="field-{field["id"]}" name="{field["id"]}" required{attributes}>{options}</select>'
+        return f'<select id="field-{field["id"]}" name="{field["id"]}"{required}{attributes}>{empty_option}{options}</select>'
     def page(title, slug, body):
         url = '/calculators/' + (slug + '/' if slug else '')
         rendered = frame(title, 'Clinical calculators and decision tools.',url,body)
@@ -84,7 +92,7 @@ def build_calculators(root, output, frame):
 <button id="close-calculator-folder" type="button">Back to folders</button><h2 id="calculator-folder-title" tabindex="-1"></h2>
 </div>
 <ol class="calculator-list" id="calculator-list">{"".join(rows)}</ol><p id="library-empty" hidden>No matching calculators. Try another name or clinical area.</p>
-<p class="clinical-note">For clinical decision support in adults. Interpret results alongside the full clinical assessment and the cited sources.</p>'''
+<p class="clinical-note">Interpret results within each tool’s intended population and alongside the clinical assessment and cited sources.</p>'''
     (target/'index.html').write_text(page('Medical calculators','',body))
     for d in definitions:
         fields=[]
@@ -110,12 +118,13 @@ def build_calculators(root, output, frame):
                 fields.append(f'<div class="field" data-field="{f["id"]}"><label for="field-{f["id"]}">{esc(f["label"])}</label>{hint}{select(f, described)}</div>')
             else:
                 options = []
+                required = '' if f.get('optional') else ' required'
                 for o in f['options']:
                     label = esc(o['label'])
                     if o.get('alternate'):
                         label += f'<small>({esc(o["alternate"])})</small>'
                     checked = ' checked' if o['value'] == f.get('default') else ''
-                    options.append(f'<label class="choice"><input type="radio" name="{f["id"]}" value="{o["value"]}"{checked} required{described}><span>{label}</span></label>')
+                    options.append(f'<label class="choice"><input type="radio" name="{f["id"]}" value="{o["value"]}"{checked}{required}{described}><span>{label}</span></label>')
                 group = 'choices lab-ranges' if f.get('display') == 'lab-ranges' else 'choices'
                 fields.append(f'<fieldset class="field" data-field="{f["id"]}"><legend>{esc(f["label"])}</legend>{hint}<div class="{group}">{"".join(options)}</div></fieldset>')
         refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])}</a></li>' for r in d['references'])

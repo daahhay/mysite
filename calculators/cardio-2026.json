@@ -1,0 +1,1425 @@
+[
+  {
+    "slug": "score2",
+    "title": "SCORE2",
+    "category": "Cardiovascular prevention",
+    "summary": "Estimate 10-year risk of first fatal or nonfatal cardiovascular disease in European adults aged 40–69.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 40,
+        "max": 69,
+        "step": 1
+      },
+      {
+        "id": "female",
+        "label": "Sex used by the source model",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Male",
+            "value": 0
+          },
+          {
+            "label": "Female",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "smoking",
+        "label": "Current tobacco smoking",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 50,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "tc",
+        "label": "Total cholesterol",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "chol_unit",
+        "label": "Units for total and HDL cholesterol",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmol/L",
+            "value": 0
+          },
+          {
+            "label": "mg/dL",
+            "value": 1
+          }
+        ],
+        "inline_with": "tc"
+      },
+      {
+        "id": "hdl",
+        "label": "HDL cholesterol",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 500,
+        "step": "any",
+        "help": "Use the units chosen for total cholesterol."
+      },
+      {
+        "id": "region",
+        "label": "European calibration region",
+        "type": "select",
+        "options": [
+          {
+            "label": "Low",
+            "value": 0
+          },
+          {
+            "label": "Moderate",
+            "value": 1
+          },
+          {
+            "label": "High",
+            "value": 2
+          },
+          {
+            "label": "Very high",
+            "value": 3
+          }
+        ],
+        "placeholder": true,
+        "help": "Choose the ESC region for the country where the patient is assessed. See the regional groups in the guideline."
+      }
+    ],
+    "note": "Use for apparently healthy adults without established cardiovascular disease or diabetes. Conditions such as chronic kidney disease or familial hypercholesterolemia require separate assessment.",
+    "method": "Applies the published Fine–Gray model with sex-specific coefficients and the selected country risk region. Non-HDL is calculated from total and HDL cholesterol.",
+    "references": [
+      {
+        "label": "SCORE2 Working Group, original SCORE2 model and supplement",
+        "url": "https://doi.org/10.1093/eurheartj/ehab309"
+      },
+      {
+        "label": "2021 ESC cardiovascular prevention guideline and regional groups",
+        "url": "https://doi.org/10.1093/eurheartj/ehab484"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "score2-diabetes",
+    "title": "SCORE2-Diabetes",
+    "category": "Cardiovascular prevention",
+    "summary": "Estimate 10-year cardiovascular risk in European adults aged 40–69 with type 2 diabetes.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 40,
+        "max": 69,
+        "step": 1
+      },
+      {
+        "id": "female",
+        "label": "Sex used by the source model",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Male",
+            "value": 0
+          },
+          {
+            "label": "Female",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "smoking",
+        "label": "Current tobacco smoking",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 50,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "tc",
+        "label": "Total cholesterol",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "chol_unit",
+        "label": "Units for total and HDL cholesterol",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmol/L",
+            "value": 0
+          },
+          {
+            "label": "mg/dL",
+            "value": 1
+          }
+        ],
+        "inline_with": "tc"
+      },
+      {
+        "id": "hdl",
+        "label": "HDL cholesterol",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 500,
+        "step": "any",
+        "help": "Use the units chosen for total cholesterol."
+      },
+      {
+        "id": "region",
+        "label": "European calibration region",
+        "type": "select",
+        "options": [
+          {
+            "label": "Low",
+            "value": 0
+          },
+          {
+            "label": "Moderate",
+            "value": 1
+          },
+          {
+            "label": "High",
+            "value": 2
+          },
+          {
+            "label": "Very high",
+            "value": 3
+          }
+        ],
+        "placeholder": true,
+        "help": "Choose the ESC region for the country where the patient is assessed. See the regional groups in the guideline."
+      },
+      {
+        "id": "diagnosis_age",
+        "label": "Age when type 2 diabetes was diagnosed",
+        "type": "number",
+        "unit": "years",
+        "min": 1,
+        "max": 69,
+        "step": 1
+      },
+      {
+        "id": "hba1c",
+        "label": "HbA1c",
+        "type": "number",
+        "unit": "",
+        "min": 1,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "hba1c_unit",
+        "label": "HbA1c unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmol/mol",
+            "value": 0
+          },
+          {
+            "label": "%",
+            "value": 1
+          }
+        ],
+        "inline_with": "hba1c"
+      },
+      {
+        "id": "egfr",
+        "label": "Estimated glomerular filtration rate",
+        "type": "number",
+        "unit": "mL/min/1.73 m²",
+        "min": 1,
+        "max": 200,
+        "step": "any"
+      }
+    ],
+    "note": "Use for type 2 diabetes without established atherosclerotic cardiovascular disease or severe target-organ damage. Apply the guideline’s separate pathway when either is present.",
+    "method": "Adds diabetes diagnosis age, HbA1c and eGFR to the conventional predictors. The model uses the published sex-specific coefficients and regional calibration. HbA1c entered in percent is converted to mmol/mol.",
+    "references": [
+      {
+        "label": "SCORE2-Diabetes Working Group, original model and Supplementary Methods Table 1",
+        "url": "https://doi.org/10.1093/eurheartj/ehad260"
+      },
+      {
+        "label": "2023 ESC cardiovascular disease in diabetes guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehad192"
+      },
+      {
+        "label": "2021 ESC cardiovascular prevention guideline and regional groups",
+        "url": "https://doi.org/10.1093/eurheartj/ehab484"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "score2-op",
+    "title": "SCORE2-OP",
+    "category": "Cardiovascular prevention",
+    "summary": "Estimate 10-year risk of first fatal or nonfatal cardiovascular disease in European adults aged 70–89.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 70,
+        "max": 89,
+        "step": 1
+      },
+      {
+        "id": "female",
+        "label": "Sex used by the source model",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Male",
+            "value": 0
+          },
+          {
+            "label": "Female",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "smoking",
+        "label": "Current tobacco smoking",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 50,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "tc",
+        "label": "Total cholesterol",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "chol_unit",
+        "label": "Units for total and HDL cholesterol",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmol/L",
+            "value": 0
+          },
+          {
+            "label": "mg/dL",
+            "value": 1
+          }
+        ],
+        "inline_with": "tc"
+      },
+      {
+        "id": "hdl",
+        "label": "HDL cholesterol",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 500,
+        "step": "any",
+        "help": "Use the units chosen for total cholesterol."
+      },
+      {
+        "id": "region",
+        "label": "European calibration region",
+        "type": "select",
+        "options": [
+          {
+            "label": "Low",
+            "value": 0
+          },
+          {
+            "label": "Moderate",
+            "value": 1
+          },
+          {
+            "label": "High",
+            "value": 2
+          },
+          {
+            "label": "Very high",
+            "value": 3
+          }
+        ],
+        "placeholder": true,
+        "help": "Choose the ESC region for the country where the patient is assessed. See the regional groups in the guideline."
+      },
+      {
+        "id": "diabetes",
+        "label": "History of diabetes",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Diabetes status is a predictor in the published older-persons model."
+      }
+    ],
+    "note": "For older adults without established cardiovascular disease. When diabetes, significant kidney disease or other high-risk conditions are present, apply current disease-specific ESC guidance.",
+    "method": "Applies the original SCORE2-OP model and the sex-specific regional calibration. The model accounts for competing risk from noncardiovascular death.",
+    "references": [
+      {
+        "label": "SCORE2-OP Working Group, original older-persons model and supplement",
+        "url": "https://doi.org/10.1093/eurheartj/ehab312"
+      },
+      {
+        "label": "2021 ESC cardiovascular prevention guideline and regional groups",
+        "url": "https://doi.org/10.1093/eurheartj/ehab484"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "padua-criteria",
+    "title": "Padua Criteria for Arrhythmogenic Cardiomyopathy",
+    "category": "Cardiomyopathy",
+    "summary": "Review the 2020 Padua criteria and classify an arrhythmogenic cardiomyopathy phenotype.",
+    "fields": [
+      {
+        "id": "rv_morphology",
+        "label": "I · Right ventricular morphology and function",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · Regional motion abnormality of the RV free wall",
+            "value": 1
+          },
+          {
+            "label": "Major · Regional abnormality plus global RV dilation or systolic dysfunction",
+            "value": 2
+          }
+        ],
+        "placeholder": true,
+        "help": "Regional findings include akinesis, dyskinesis or bulging. Assess global measurements against age-, sex- and size-appropriate reference values."
+      },
+      {
+        "id": "lv_morphology",
+        "label": "I · Left ventricular morphology and function",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · Regional akinesis or hypokinesis, or global LV systolic dysfunction",
+            "value": 1
+          }
+        ],
+        "placeholder": true,
+        "help": "Global dysfunction can be reduced ejection fraction or strain, with or without LV enlargement."
+      },
+      {
+        "id": "rv_tissue",
+        "label": "II · Right ventricular tissue characterization",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Major · Characteristic RV late enhancement or fibrous replacement on biopsy",
+            "value": 2
+          }
+        ],
+        "placeholder": true,
+        "help": "MRI criterion is transmural stria-pattern late gadolinium enhancement in at least one RV region in two orthogonal planes. Biopsy can show myocardial fibrous replacement with or without fat."
+      },
+      {
+        "id": "lv_tissue",
+        "label": "II · Left ventricular tissue characterization",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Major · Characteristic nonischemic LV late gadolinium enhancement",
+            "value": 2
+          }
+        ],
+        "placeholder": true,
+        "help": "Look for a stria pattern in at least one LV segment in subepicardial or midwall distribution, seen in two orthogonal planes. Exclude junctional septal enhancement."
+      },
+      {
+        "id": "rv_repolarization",
+        "label": "III · Right ventricular repolarization",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · T inversion in V1–V2 without complete RBBB, or V1–V4 with complete RBBB",
+            "value": 1
+          },
+          {
+            "label": "Major · T inversion through V3 or beyond without complete RBBB",
+            "value": 2
+          }
+        ],
+        "placeholder": true,
+        "help": "Apply the right-precordial criteria after complete pubertal development."
+      },
+      {
+        "id": "lv_repolarization",
+        "label": "III · Left ventricular repolarization",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · T inversion in V4–V6 without complete LBBB",
+            "value": 1
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "rv_depolarization",
+        "label": "IV · Right ventricular depolarization",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · Epsilon wave or terminal activation duration ≥55 ms",
+            "value": 1
+          }
+        ],
+        "placeholder": true,
+        "help": "Use leads V1–V3. The duration criterion applies in the absence of complete RBBB."
+      },
+      {
+        "id": "lv_depolarization",
+        "label": "IV · Left ventricular depolarization",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · Limb-lead QRS voltage <0.5 mV",
+            "value": 1
+          }
+        ],
+        "placeholder": true,
+        "help": "Exclude low voltage explained by obesity, emphysema or pericardial effusion."
+      },
+      {
+        "id": "rv_arrhythmia",
+        "label": "V · Right ventricular arrhythmia",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · LBBB morphology with an inferior-axis RV outflow tract pattern",
+            "value": 1
+          },
+          {
+            "label": "Major · LBBB morphology with a non-outflow-tract pattern",
+            "value": 2
+          }
+        ],
+        "placeholder": true,
+        "help": "Use nonsustained or sustained ventricular tachycardia, or >500 ventricular extrasystoles in 24 h, with the specified morphology."
+      },
+      {
+        "id": "lv_arrhythmia",
+        "label": "V · Left ventricular arrhythmia",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · RBBB-morphology ventricular tachycardia or >500 ventricular extrasystoles in 24 h",
+            "value": 1
+          }
+        ],
+        "placeholder": true,
+        "help": "Exclude a fascicular pattern."
+      },
+      {
+        "id": "family",
+        "label": "VI · Family history and genetics",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Minor · Qualifying family history",
+            "value": 1
+          },
+          {
+            "label": "Major · Definite disease in a first-degree relative",
+            "value": 2
+          },
+          {
+            "label": "Major · Pathogenic or likely pathogenic ACM-associated variant",
+            "value": 3
+          }
+        ],
+        "placeholder": true,
+        "help": "Major also includes a first-degree relative with confirmation at surgery or autopsy. Minor includes suspected ACM-related sudden death before age 35 in a first-degree relative, clinically suspected ACM in a first-degree relative when full assessment is impractical, or confirmed ACM in a second-degree relative."
+      }
+    ],
+    "note": "Select the strongest verified finding for each ventricular component. Review the source criteria for measurement details and phenocopies.",
+    "method": "A morpho-functional or tissue criterion is required. The right-dominant and biventricular assessments use the strongest finding per category and classify the combination of major and minor categories. In isolated left-sided disease, characteristic LV late enhancement and an ACM-associated pathogenic or likely pathogenic variant are required.",
+    "references": [
+      {
+        "label": "Corrado et al., original Padua criteria",
+        "url": "https://doi.org/10.1016/j.ijcard.2020.06.005"
+      },
+      {
+        "label": "Graziano et al., authors’ clinical explanation and Table 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8746198/"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "arvc-risk",
+    "title": "ARVC Risk Calculator (ESC 2022)",
+    "category": "Cardiomyopathy",
+    "summary": "Estimate five-year risk of a first sustained ventricular arrhythmia in definite ARVC.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age at ARVC diagnosis",
+        "type": "number",
+        "unit": "years",
+        "min": 14,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "female",
+        "label": "Sex used by the source model",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Male",
+            "value": 0
+          },
+          {
+            "label": "Female",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "syncope",
+        "label": "Recent cardiac syncope",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Document likely arrhythmic syncope in the six months before diagnosis."
+      },
+      {
+        "id": "nsvt",
+        "label": "Nonsustained ventricular tachycardia",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "pvc",
+        "label": "Premature ventricular complexes on a 24-hour Holter",
+        "type": "number",
+        "unit": "PVCs",
+        "min": 0,
+        "max": 200000,
+        "step": 1,
+        "help": "The published equation uses the logarithm of the 24-hour PVC count. Zero PVCs contribute zero to the equation."
+      },
+      {
+        "id": "twi",
+        "label": "Anterior or inferior ECG leads with T-wave inversion",
+        "type": "number",
+        "unit": "leads",
+        "min": 0,
+        "max": 9,
+        "step": 1,
+        "help": "Count inversions of at least 1 mm in V1–V6, II, III and aVF."
+      },
+      {
+        "id": "rvef",
+        "label": "Right ventricular ejection fraction",
+        "type": "number",
+        "unit": "%",
+        "min": 1,
+        "max": 90,
+        "step": "any"
+      }
+    ],
+    "note": "Use in definite ARVC diagnosed by the 2010 Task Force Criteria, without prior sustained ventricular arrhythmia. Interpret cautiously outside the validated population.",
+    "method": "Uses the seven source variables and the corrected five-year baseline survival of 0.8396. The outcome is sustained ventricular arrhythmia, which includes events other than sudden cardiac death.",
+    "references": [
+      {
+        "label": "Cadrin-Tourigny et al., arrhythmia prediction model",
+        "url": "https://doi.org/10.1093/eurheartj/ehac180"
+      },
+      {
+        "label": "Jordà et al., external validation and corrected formula",
+        "url": "https://doi.org/10.1093/eurheartj/ehac289"
+      },
+      {
+        "label": "2022 ESC ventricular arrhythmia and sudden cardiac death guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehac262"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "esc-rf-cl",
+    "title": "2024 ESC RF-CL Calculator",
+    "category": "Chronic coronary syndromes",
+    "summary": "Estimate the clinical likelihood of obstructive coronary artery disease from symptom features and risk factors.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 30,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "id": "female",
+        "label": "Sex used by the source model",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Male",
+            "value": 0
+          },
+          {
+            "label": "Female",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "dyspnea",
+        "label": "Exertional dyspnea is the main symptom",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "discomfort",
+        "label": "Constricting discomfort in the chest, neck, jaw, shoulder or arm",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "when": {
+          "dyspnea": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "stress",
+        "label": "Discomfort provoked by physical exertion or emotional stress",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "when": {
+          "dyspnea": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "relief",
+        "label": "Discomfort relieved by rest or nitrates within five minutes",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "when": {
+          "dyspnea": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "family",
+        "label": "Family history of premature coronary disease",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "First-degree relative with coronary disease before age 55 in a man or before age 65 in a woman."
+      },
+      {
+        "id": "smoking",
+        "label": "Current or previous smoking",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "lipids",
+        "label": "Dyslipidemia",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "hypertension",
+        "label": "Hypertension",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "diabetes",
+        "label": "Diabetes",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "note": "Use in suspected chronic coronary syndrome. The model estimates likelihood before additional clinical adjustments and is separate from acute coronary syndrome pathways.",
+    "method": "Looks up the published RF-CL matrix using age, sex, symptom score and the number of coronary risk factors. Exertional dyspnea as the main symptom receives two symptom points.",
+    "references": [
+      {
+        "label": "2024 ESC chronic coronary syndrome guideline, Figure 4",
+        "url": "https://doi.org/10.1093/eurheartj/ehae177"
+      },
+      {
+        "label": "Winther et al., RF-CL development study",
+        "url": "https://doi.org/10.1016/j.jacc.2020.09.585"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "abcd-gene",
+    "title": "ABCD-GENE Score",
+    "category": "Acute coronary syndrome",
+    "summary": "Estimate the likelihood of high on-treatment platelet reactivity during clopidogrel therapy.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 120,
+        "step": 1
+      },
+      {
+        "id": "bmi",
+        "label": "Body mass index",
+        "type": "number",
+        "unit": "kg/m²",
+        "min": 8,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "egfr",
+        "label": "Estimated glomerular filtration rate",
+        "type": "number",
+        "unit": "mL/min/1.73 m²",
+        "min": 1,
+        "max": 200,
+        "step": "any"
+      },
+      {
+        "id": "diabetes",
+        "label": "Diabetes mellitus",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "lof",
+        "label": "CYP2C19 loss-of-function alleles",
+        "type": "select",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "One",
+            "value": 1
+          },
+          {
+            "label": "Two",
+            "value": 2
+          },
+          {
+            "label": "Unknown",
+            "value": 3
+          }
+        ],
+        "placeholder": true
+      }
+    ],
+    "note": "Intended for patients treated with clopidogrel. Select Unknown if genotype data are unavailable to see the documented clinical subtotal.",
+    "method": "Adds weighted contributions from age, obesity, kidney function, diabetes and the number of CYP2C19 loss-of-function alleles. The original study used a threshold of 10 points.",
+    "references": [
+      {
+        "label": "Angiolillo et al., ABCD-GENE derivation and validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32139218/"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "acs-high-risk",
+    "title": "ACS High Risk Feature Identification Tool",
+    "category": "Acute coronary syndrome",
+    "summary": "Identify features associated with immediate or early invasive assessment in the ESC acute coronary syndrome guideline.",
+    "fields": [
+      {
+        "id": "stemi",
+        "label": "Persistent ST elevation or equivalent suggesting acute coronary occlusion",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "hemodynamic",
+        "label": "Hemodynamic instability",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "shock",
+        "label": "Cardiogenic shock",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "pain",
+        "label": "Ongoing or recurrent ischemic pain despite medical treatment",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "hf",
+        "label": "Acute heart failure related to ongoing ischemia",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "arrhythmia",
+        "label": "Life-threatening arrhythmia or cardiac arrest after presentation",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "mechanical",
+        "label": "Mechanical complication of myocardial infarction",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "recurrent_ecg",
+        "label": "Recurrent dynamic ischemic ECG changes",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "nstemi",
+        "label": "NSTEMI confirmed using a recommended high-sensitivity troponin algorithm",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "dynamic_ecg",
+        "label": "Dynamic ST-segment or T-wave changes",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "transient_elevation",
+        "label": "Transient ST-segment elevation",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "grace",
+        "label": "GRACE score >140",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "troponin_rise",
+        "label": "Marked troponin rise",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "note": "Use in the assessment of suspected acute coronary syndrome. Cardiac arrest, ongoing ischemia and acute coronary occlusion require immediate evaluation.",
+    "method": "Checks for persistent ST elevation or equivalent first, then for very high-risk and high-risk NSTE-ACS features. A marked troponin rise is documented as an additional finding and requires clinical and ECG correlation.",
+    "references": [
+      {
+        "label": "2023 ESC acute coronary syndrome guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehad191"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "delta-troponin",
+    "title": "Delta Troponin Change-Based Acute MI Algorithm Tool",
+    "category": "Acute coronary syndrome",
+    "summary": "Calculate the signed absolute and relative change between two troponin measurements.",
+    "fields": [
+      {
+        "id": "initial",
+        "label": "Initial troponin",
+        "type": "number",
+        "unit": "",
+        "min": 0,
+        "max": 10000000,
+        "step": "any"
+      },
+      {
+        "id": "unit",
+        "label": "Troponin unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "ng/L",
+            "value": 0
+          },
+          {
+            "label": "ng/mL",
+            "value": 1
+          }
+        ],
+        "inline_with": "initial"
+      },
+      {
+        "id": "repeat",
+        "label": "Repeat troponin",
+        "type": "number",
+        "unit": "",
+        "min": 0,
+        "max": 10000000,
+        "step": "any",
+        "help": "Use the same assay and units as for the initial sample."
+      },
+      {
+        "id": "cutoff",
+        "label": "Assay-specific 99th percentile upper reference limit",
+        "type": "number",
+        "unit": "",
+        "min": 0.0001,
+        "max": 10000000,
+        "step": "any",
+        "help": "Use the relevant sex-specific threshold when available and reported for the assay."
+      },
+      {
+        "id": "hours",
+        "label": "Time between samples",
+        "type": "number",
+        "unit": "hours",
+        "min": 0.1,
+        "max": 72,
+        "step": "any"
+      },
+      {
+        "id": "delta_cutoff",
+        "label": "Absolute change threshold for your assay and time interval",
+        "type": "number",
+        "unit": "",
+        "min": 0.0001,
+        "max": 10000000,
+        "step": "any",
+        "optional": true,
+        "help": "Optional. Use the same concentration units and the threshold from the applicable serial testing protocol."
+      }
+    ],
+    "note": "Use the same assay and units for both measurements and for the upper reference limit. For suspected acute coronary syndrome, apply the validated serial protocol for that assay.",
+    "method": "Subtracts the initial concentration from the repeat concentration. Relative change is the signed difference divided by the initial concentration. The assay-specific 99th percentile threshold identifies evidence of myocardial injury and does not by itself diagnose myocardial infarction.",
+    "references": [
+      {
+        "label": "Fifth Universal Definition of Myocardial Infarction (2026), Section 14.1",
+        "url": "https://doi.org/10.1093/eurheartj/ehag101"
+      },
+      {
+        "label": "2023 ESC acute coronary syndrome guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehad191"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "nt-probnp",
+    "title": "NT-proBNP Heart Failure Interpreter",
+    "category": "Heart failure",
+    "summary": "Interpret NT-proBNP against acute or nonacute heart failure thresholds.",
+    "fields": [
+      {
+        "id": "setting",
+        "label": "Assessment setting",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Nonacute assessment",
+            "value": 0
+          },
+          {
+            "label": "Acute dyspnea assessment",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 120,
+        "step": 1,
+        "when": {
+          "setting": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "nt",
+        "label": "NT-proBNP concentration",
+        "type": "number",
+        "unit": "pg/mL",
+        "min": 0,
+        "max": 500000,
+        "step": "any",
+        "help": "pg/mL and ng/L have the same numerical value."
+      }
+    ],
+    "note": "Use in adults with suspected heart failure. Reconcile the result with age, rhythm, body size, kidney function and imaging.",
+    "method": "Acute assessment uses an NT-proBNP rule-out threshold below 300 pg/mL and age-specific high thresholds of 450, 900 and 1,800 pg/mL. Nonacute assessment uses the ESC threshold below 125 pg/mL.",
+    "references": [
+      {
+        "label": "ESC Heart Failure Association consensus on NT-proBNP algorithms",
+        "url": "https://academic.oup.com/eurjhf/article/25/11/1891/8342908"
+      },
+      {
+        "label": "2021 ESC heart failure guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehab368"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  }
+]

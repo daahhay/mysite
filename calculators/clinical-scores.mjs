@@ -266,9 +266,15 @@ function hcm(v) {
     0.00446131*v.lvot + 0.4583082*v.family + 0.82639195*v.nsvt +
     0.71650361*v.syncope - 0.01799934*v.age;
   const risk = -100 * Math.expm1(Math.log(0.998) * Math.exp(index));
+  const [band, icd] = risk >= 6 ? ['≥6%', 'ICD should be considered (Class IIa, evidence B)']
+    : risk >= 4 ? ['4% to <6%', 'ICD may be considered (Class IIb, evidence B)']
+      : ['<4%', 'Low estimated risk. Discuss ICD if additional risk markers are present.'];
+  const modifiers = risk < 4
+    ? ' Extensive late gadolinium enhancement (≥15%) on cardiac MRI or LVEF <50% can inform shared decision-making (Class IIb, evidence C).'
+    : '';
   return {score:risk.toFixed(2)+'%',category:'Estimated five-year SCD risk',
-    detail:'Interpret with other clinical risk factors, the scope of the model and patient preferences.',
-    rows:[],metrics:[metric('ESC risk band',risk>=6?'≥6%':risk>=4?'4% to <6%':'<4%')]};
+    detail:'The 2023 ESC recommendations apply to primary prevention. Discuss competing risks, device complications and patient preferences.' + modifiers,
+    rows:[],metrics:[metric('ESC risk band',band),metric('Primary prevention ICD',icd)]};
 }
 
 function madrid(v) {

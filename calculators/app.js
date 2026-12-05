@@ -1,4 +1,4 @@
-import {calculate, fieldApplies, validate} from './engine.mjs?v=hemodynamics-risk-2';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=clinical-tools-2026-1';
 
 const normalize = text => text.normalize('NFKD').toLowerCase()
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
@@ -144,13 +144,15 @@ if (form) {
     }));
   }
   function syncFields() {
-    const values = readValues();
+    let values = readValues();
     for (const field of definition.fields) {
-      if (!field.when) continue;
+      if (!field.when || field.inline_with) continue;
       const wrapper = form.querySelector('[data-field="' + field.id + '"]');
       const visible = fieldApplies(field, values);
+      if (wrapper.hidden === !visible) continue;
       wrapper.hidden = !visible;
       wrapper.querySelectorAll('input, select').forEach(control => { control.disabled = !visible; });
+      values = readValues();
     }
     if (definition.slug === 'qtc') {
       form.querySelector('[data-field="qt"] .number-control span').textContent =

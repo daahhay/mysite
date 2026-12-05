@@ -1,0 +1,1536 @@
+[
+  {
+    "slug": "post-arrest-neuroprognostication",
+    "title": "Post-Arrest Neuroprognostication Checklist (ERC–ESICM 2025)",
+    "category": "Critical care",
+    "summary": "Review multimodal findings in adults who remain unconscious after cardiac arrest.",
+    "fields": [
+      {
+        "id": "eligible",
+        "label": "Remains unconscious ≥72 hours after ROSC and major confounders have been excluded",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No or uncertain",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Confirm the patient does not follow commands. Consider sedatives, neuromuscular blockade, hypothermia, severe hypotension, hypoglycemia, sepsis and metabolic or respiratory derangements."
+      },
+      {
+        "id": "reflexes",
+        "label": "Bilateral loss of both pupillary and corneal reflexes at ≥72 hours",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Use automated pupillometry when available to assess the pupillary light reflex.",
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "n20",
+        "label": "Bilateral loss of the SSEP N20 response at ≥24 hours",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Verify technically adequate cortical responses and intact peripheral or cervical responses before marking this criterion present.",
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "eeg",
+        "label": "Highly malignant EEG after 24 hours",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Suppressed background with or without periodic discharges, or burst suppression, interpreted after excluding sedation and other confounders.",
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "nse",
+        "label": "Neuron-specific enolase >60 μg/L at 48 or 72 hours",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Review serial measurements, hemolysis and potential extracerebral sources.",
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "myoclonus",
+        "label": "Status myoclonus within 72 hours",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Sustained, generalized myoclonus for at least 30 minutes. Review EEG alongside this finding.",
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "imaging",
+        "label": "Diffuse, extensive hypoxic–ischemic injury on CT or MRI",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Use expert neuroradiology interpretation. For MRI, assess after day 2. Repeat a nondiagnostic initial CT at 72–96 hours if unconsciousness persists.",
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "motor_good",
+        "label": "Motor GCS 4 or 5 at 72–96 hours after ROSC",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "eligible": [
+            1
+          ]
+        },
+        "help": "The patient withdraws from or localizes a painful stimulus."
+      },
+      {
+        "id": "eeg_good",
+        "label": "Continuous, normal-voltage EEG background within 72 hours",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "eligible": [
+            1
+          ]
+        },
+        "help": "Confirm the recording has no epileptiform discharges or seizures."
+      },
+      {
+        "id": "nse_good",
+        "label": "NSE ≤17 μg/L within 72 hours",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "mri_good",
+        "label": "No diffusion changes on brain MRI at 2–7 days after ROSC",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not evaluated or uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "eligible": [
+            1
+          ]
+        }
+      }
+    ],
+    "note": "Use the checklist after excluding major confounders. Prognosis is a separate assessment from decisions about life-sustaining treatment.",
+    "method": "At least two concordant unfavorable predictors without conflicting evidence support a likely poor neurological outcome. The 2025 algorithm also checks for favorable signs and calls for observation and reassessment when the results are indeterminate.",
+    "references": [
+      {
+        "label": "ERC–ESICM 2025 Post-Resuscitation Care Guideline, Figure 5",
+        "url": "https://www.erc.edu/media/atqopqm4/gl2025-07-post-resus-e.pdf"
+      },
+      {
+        "label": "Dr. Zad reference checklist",
+        "url": "https://drzad.com/calculators/post-arrest-neuroprognostication"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "miracle2",
+    "title": "MIRACLE₂ Score",
+    "category": "Critical care",
+    "summary": "Estimate the risk group for poor neurological outcome six months after out-of-hospital cardiac arrest.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 130,
+        "step": 1
+      },
+      {
+        "id": "unwitnessed",
+        "label": "Unwitnessed cardiac arrest",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "nonshockable",
+        "label": "Initial nonshockable rhythm",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "rhythms",
+        "label": "Changing arrest rhythms",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "At least two of ventricular fibrillation, pulseless electrical activity and asystole in a single resuscitation cycle."
+      },
+      {
+        "id": "epinephrine",
+        "label": "Any epinephrine (adrenaline) during the arrest",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "pupil",
+        "label": "Absent pupillary light response at ROSC",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "ph",
+        "label": "Initial blood pH",
+        "type": "number",
+        "unit": "",
+        "min": 6.3,
+        "max": 8.3,
+        "step": "any"
+      }
+    ],
+    "note": "Developed for adults after presumed cardiac out-of-hospital arrest. Use alongside subsequent clinical findings and delayed multimodal prognostication.",
+    "method": "Age below 60 adds 0 points, ages 60–80 add 1 and age >80 adds 3. Epinephrine adds 2. Each other positive criterion adds 1. The original risk groups are 0–2, 3–4 and 5–10 points.",
+    "references": [
+      {
+        "label": "Pareek et al., original MIRACLE₂ derivation and validation",
+        "url": "https://doi.org/10.1093/eurheartj/ehaa570"
+      },
+      {
+        "label": "MIRACLE₂ study team calculator",
+        "url": "https://miracle2score.com/"
+      },
+      {
+        "label": "Dr. Zad reference calculator",
+        "url": "https://drzad.com/calculators/miracle2-score"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "go-far",
+    "title": "Good Outcome Following Attempted Resuscitation (GO-FAR) Score",
+    "category": "Critical care",
+    "summary": "Use prearrest information to estimate survival to discharge with CPC 1 after adult in-hospital CPR.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 130,
+        "step": 1
+      },
+      {
+        "id": "intact",
+        "label": "Neurologically intact or minimal deficits on admission",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Cerebral Performance Category 1 at admission."
+      },
+      {
+        "id": "trauma",
+        "label": "Major trauma",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "stroke",
+        "label": "Acute stroke",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "cancer",
+        "label": "Metastatic cancer or hematologic malignancy",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "sepsis",
+        "label": "Septicemia",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "noncardiac",
+        "label": "Medical noncardiac admission diagnosis",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "hepatic",
+        "label": "Hepatic insufficiency",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "nursing",
+        "label": "Admitted from a skilled nursing facility",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "hypotension",
+        "label": "Hypotension or hypoperfusion",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "renal",
+        "label": "Renal insufficiency or dialysis",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "respiratory",
+        "label": "Respiratory insufficiency",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "pneumonia",
+        "label": "Pneumonia",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "note": "For adults at risk of in-hospital cardiac arrest. Interpret cohort estimates during individualized discussions about resuscitation preferences.",
+    "method": "This is the original GO-FAR score. It sums 13 prearrest predictors and maps the total to the study’s four categories for survival to discharge with good cerebral performance.",
+    "references": [
+      {
+        "label": "Ebell et al., original GO-FAR derivation and validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24018585/"
+      },
+      {
+        "label": "Alao et al., external validation with the point table",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11494778/#Tab1"
+      },
+      {
+        "label": "Dr. Zad reference calculator",
+        "url": "https://drzad.com/calculators/go-far-score"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "pe-risk-class",
+    "title": "Pulmonary Embolism Risk Class (ESC and AHA/ACC)",
+    "category": "Pulmonary embolism",
+    "summary": "Classify confirmed acute pulmonary embolism using the ESC 2019 and AHA/ACC 2026 guidelines.",
+    "fields": [
+      {
+        "id": "esc_instability",
+        "label": "ESC hemodynamic instability",
+        "type": "select",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Any of cardiac arrest, obstructive shock, or persistent hypotension. Obstructive shock involves SBP <90 mmHg or vasopressors despite adequate filling plus end-organ hypoperfusion. Persistent hypotension means SBP <90 or a drop ≥40 mmHg for >15 minutes, excluding arrhythmia, hypovolemia or sepsis.",
+        "placeholder": true
+      },
+      {
+        "id": "esc_severity",
+        "label": "ESC PESI category",
+        "type": "select",
+        "options": [
+          {
+            "label": "PESI I–II or sPESI 0",
+            "value": 0
+          },
+          {
+            "label": "PESI III–V or sPESI ≥1",
+            "value": 1
+          },
+          {
+            "label": "Unavailable",
+            "value": 2
+          }
+        ],
+        "when": {
+          "esc_instability": [
+            0
+          ]
+        },
+        "placeholder": true
+      },
+      {
+        "id": "rv",
+        "label": "Right ventricular dysfunction on echo or CT",
+        "type": "select",
+        "options": [
+          {
+            "label": "Absent",
+            "value": 0
+          },
+          {
+            "label": "Present",
+            "value": 1
+          },
+          {
+            "label": "Not assessed or uncertain",
+            "value": 2
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "troponin",
+        "label": "Cardiac troponin",
+        "type": "select",
+        "options": [
+          {
+            "label": "Within assay reference range",
+            "value": 0
+          },
+          {
+            "label": "Above assay reference range",
+            "value": 1
+          },
+          {
+            "label": "Not assessed or uncertain",
+            "value": 2
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "aha_circulation",
+        "label": "AHA/ACC circulatory status",
+        "type": "select",
+        "options": [
+          {
+            "label": "No incipient or established circulatory failure",
+            "value": 0
+          },
+          {
+            "label": "Transient hypotension without hypoperfusion",
+            "value": 1
+          },
+          {
+            "label": "Normotensive shock or transient hypotension with hypoperfusion",
+            "value": 2
+          },
+          {
+            "label": "Recurrent or persistent hypotension with cardiogenic shock",
+            "value": 3
+          },
+          {
+            "label": "Refractory cardiogenic shock or arrest without ROSC at 30 min",
+            "value": 4
+          },
+          {
+            "label": "Uncertain",
+            "value": 5
+          }
+        ],
+        "help": "Transient hypotension means SBP <90 mmHg or a drop >40 mmHg lasting <15 minutes or responsive to IV fluids. Hypoperfusion markers include lactate >2 mmol/L, acute kidney injury, oliguria, altered mentation, cardiac index <2.2 L/min/m² or MAP <60 mmHg.",
+        "placeholder": true
+      },
+      {
+        "id": "aha_symptoms",
+        "label": "Symptoms attributable to acute PE",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No, incidental PE",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "aha_circulation": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "aha_severity",
+        "label": "AHA/ACC clinical severity score",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Low",
+            "value": 0
+          },
+          {
+            "label": "Elevated",
+            "value": 1
+          },
+          {
+            "label": "Unavailable",
+            "value": 2
+          }
+        ],
+        "help": "Apply a validated instrument. Examples of low severity include PESI ≤85, sPESI 0 or Bova ≤4. The guideline also discusses Hestia for disposition assessment.",
+        "when": {
+          "aha_circulation": [
+            0
+          ],
+          "aha_symptoms": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "clot",
+        "label": "Most proximal embolus",
+        "type": "select",
+        "options": [
+          {
+            "label": "Subsegmental only",
+            "value": 0
+          },
+          {
+            "label": "Segmental or more proximal",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "aha_circulation": [
+            0
+          ],
+          "aha_symptoms": [
+            1
+          ],
+          "aha_severity": [
+            0
+          ]
+        },
+        "placeholder": true
+      },
+      {
+        "id": "natriuretic",
+        "label": "BNP or NT-proBNP",
+        "type": "select",
+        "options": [
+          {
+            "label": "Within reference range",
+            "value": 0
+          },
+          {
+            "label": "Elevated",
+            "value": 1
+          },
+          {
+            "label": "Not assessed or uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "aha_circulation": [
+            0
+          ],
+          "aha_symptoms": [
+            1
+          ],
+          "aha_severity": [
+            1
+          ]
+        },
+        "placeholder": true
+      },
+      {
+        "id": "c_resp",
+        "label": "SpO₂ <90%, respiratory rate ≥30/min or supplemental oxygen needed",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "aha_circulation": [
+            0
+          ],
+          "aha_symptoms": [
+            1
+          ],
+          "aha_severity": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "d_resp",
+        "label": "Oxygen requirement >6 L/min by nasal cannula or non-rebreather mask",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "aha_circulation": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": "e_resp",
+        "label": "Hypoxemic or ventilatory failure requiring positive-pressure ventilation",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "aha_circulation": [
+            3,
+            4
+          ]
+        }
+      }
+    ],
+    "note": "Use in adults with confirmed acute PE. The two guidelines classify different aspects of risk. Use the actual vital signs, imaging and assay results.",
+    "method": "ESC Table 8 combines hemodynamic stability, PESI or sPESI, RV dysfunction and troponin. The 2026 AHA/ACC Figure 2 combines symptoms, clinical severity, clot location, RV imaging and biomarkers, and cardiopulmonary failure. Categories C, D and E can carry a respiratory modifier.",
+    "references": [
+      {
+        "label": "2019 ESC pulmonary embolism guideline, Tables 4 and 8",
+        "url": "https://doi.org/10.1093/eurheartj/ehz405"
+      },
+      {
+        "label": "2026 AHA/ACC multisociety acute pulmonary embolism guideline, Figure 2",
+        "url": "https://doi.org/10.1161/CIR.0000000000001415"
+      },
+      {
+        "label": "Dr. Zad reference calculator",
+        "url": "https://drzad.com/calculators/pe-risk-class"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "abg-analyzer",
+    "title": "Arterial Blood Gas (ABG) Analyzer",
+    "category": "Acid–base and electrolytes",
+    "summary": "Review an adult arterial blood gas and estimate expected compensation, with an optional serum anion gap.",
+    "fields": [
+      {
+        "id": "ph",
+        "label": "Arterial pH",
+        "type": "number",
+        "unit": "",
+        "min": 6.3,
+        "max": 8.3,
+        "step": "any"
+      },
+      {
+        "id": "paco2",
+        "label": "Arterial carbon dioxide pressure (PaCO₂)",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0.1,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "paco2_unit",
+        "label": "PaCO₂ unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmHg",
+            "value": 0
+          },
+          {
+            "label": "kPa",
+            "value": 1
+          }
+        ],
+        "inline_with": "paco2",
+        "default": 0
+      },
+      {
+        "id": "hco3",
+        "label": "Bicarbonate (HCO₃⁻)",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 1,
+        "max": 80,
+        "step": "any"
+      },
+      {
+        "id": "chronicity",
+        "label": "Timing if a primary respiratory disorder is present",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Acute",
+            "value": 0
+          },
+          {
+            "label": "Chronic",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "default": 2
+      },
+      {
+        "id": "sodium",
+        "label": "Serum sodium",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 70,
+        "max": 220,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "chloride",
+        "label": "Serum chloride",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 40,
+        "max": 190,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "albumin",
+        "label": "Serum albumin",
+        "type": "number",
+        "unit": "g/dL",
+        "min": 0,
+        "max": 80,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "albumin_unit",
+        "label": "Albumin unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "g/dL",
+            "value": 0
+          },
+          {
+            "label": "g/L",
+            "value": 1
+          }
+        ],
+        "inline_with": "albumin",
+        "default": 0
+      },
+      {
+        "id": "gap_upper",
+        "label": "Upper limit of the laboratory anion gap reference interval",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 1,
+        "max": 30,
+        "step": "any",
+        "optional": true,
+        "help": "Optional. Use the laboratory limit for the anion gap calculated without potassium."
+      }
+    ],
+    "note": "Use pH, PaCO₂ and bicarbonate from the same arterial sample. Check contemporaneous serum electrolytes before using the anion gap.",
+    "method": "Compares pH with 7.35–7.45, PaCO₂ with 35–45 mmHg and bicarbonate with 22–26 mEq/L. Uses compensation estimates from the ATS reference and Winter’s formula in metabolic acidosis. The anion gap excludes potassium and can adjust for albumin.",
+    "references": [
+      {
+        "label": "American Thoracic Society, acid–base and compensation equations",
+        "url": "https://site.thoracic.org/assemblies/cc/clinical-education/interpretation-of-abgs"
+      },
+      {
+        "label": "Figge et al., original albumin correction study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9824071/"
+      },
+      {
+        "label": "MDCalc reference analyzer",
+        "url": "https://www.mdcalc.com/calc/1741/arterial-blood-gas-abg-analyzer"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "winters-formula",
+    "title": "Winter’s Formula for Metabolic Acidosis Compensation",
+    "category": "Acid–base and electrolytes",
+    "summary": "Estimate expected PaCO₂ and compare it with the measured PaCO₂ in primary metabolic acidosis.",
+    "fields": [
+      {
+        "id": "hco3",
+        "label": "Arterial bicarbonate (HCO₃⁻)",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 1,
+        "max": 40,
+        "step": "any"
+      },
+      {
+        "id": "paco2",
+        "label": "Measured arterial PaCO₂",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0.1,
+        "max": 250,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "paco2_unit",
+        "label": "PaCO₂ unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmHg",
+            "value": 0
+          },
+          {
+            "label": "kPa",
+            "value": 1
+          }
+        ],
+        "inline_with": "paco2",
+        "default": 0
+      }
+    ],
+    "note": "Use when a primary metabolic acidosis is established. Use arterial PaCO₂ for comparison.",
+    "method": "Expected PaCO₂ = 1.5 × bicarbonate + 8, with a ±2 mmHg range. A measured value beyond that range suggests an additional respiratory disorder.",
+    "references": [
+      {
+        "label": "American Thoracic Society, acid–base and compensation equations",
+        "url": "https://site.thoracic.org/assemblies/cc/clinical-education/interpretation-of-abgs"
+      },
+      {
+        "label": "MDCalc reference calculator",
+        "url": "https://www.mdcalc.com/calc/117/winters-formula-metabolic-acidosis-compensation"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "serum-anion-gap",
+    "title": "Serum Anion Gap",
+    "category": "Acid–base and electrolytes",
+    "summary": "Calculate the serum anion gap with optional correction for albumin.",
+    "fields": [
+      {
+        "id": "sodium",
+        "label": "Serum sodium",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 70,
+        "max": 220,
+        "step": "any"
+      },
+      {
+        "id": "chloride",
+        "label": "Serum chloride",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 40,
+        "max": 190,
+        "step": "any"
+      },
+      {
+        "id": "hco3",
+        "label": "Bicarbonate (HCO₃⁻)",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 1,
+        "max": 80,
+        "step": "any"
+      },
+      {
+        "id": "albumin",
+        "label": "Serum albumin",
+        "type": "number",
+        "unit": "g/dL",
+        "min": 0,
+        "max": 80,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "albumin_unit",
+        "label": "Albumin unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "g/dL",
+            "value": 0
+          },
+          {
+            "label": "g/L",
+            "value": 1
+          }
+        ],
+        "inline_with": "albumin",
+        "default": 0
+      },
+      {
+        "id": "gap_upper",
+        "label": "Upper limit of the laboratory anion gap reference interval",
+        "type": "number",
+        "unit": "mEq/L",
+        "min": 1,
+        "max": 30,
+        "step": "any",
+        "optional": true,
+        "help": "Optional. Use the laboratory limit for the anion gap calculated without potassium."
+      }
+    ],
+    "note": "Use measurements from the same collection. The reference interval depends on your laboratory’s assay.",
+    "method": "Anion gap = sodium − chloride − bicarbonate. Albumin-adjusted gap = measured gap + 2.5 × (4.0 − albumin in g/dL).",
+    "references": [
+      {
+        "label": "Figge et al., original albumin correction study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9824071/"
+      },
+      {
+        "label": "MDCalc reference calculator",
+        "url": "https://www.mdcalc.com/calc/1669/anion-gap"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "gorlin-valve-area",
+    "title": "Gorlin Valve Area",
+    "category": "Hemodynamics",
+    "summary": "Estimate aortic or mitral valve area from cardiac catheterization measurements.",
+    "fields": [
+      {
+        "id": "valve",
+        "label": "Valve",
+        "type": "radio",
+        "options": [
+          {
+            "label": "Aortic",
+            "value": 0
+          },
+          {
+            "label": "Mitral",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "co",
+        "label": "Cardiac output",
+        "type": "number",
+        "unit": "L/min",
+        "min": 0.1,
+        "max": 30,
+        "step": "any"
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate during measurement",
+        "type": "number",
+        "unit": "bpm",
+        "min": 10,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "systolic_period",
+        "label": "Systolic ejection period per beat",
+        "type": "number",
+        "unit": "seconds",
+        "min": 0.01,
+        "max": 3,
+        "step": "any",
+        "when": {
+          "valve": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "diastolic_period",
+        "label": "Diastolic filling period per beat",
+        "type": "number",
+        "unit": "seconds",
+        "min": 0.01,
+        "max": 3,
+        "step": "any",
+        "when": {
+          "valve": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "gradient",
+        "label": "Mean transvalvular pressure gradient",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0.1,
+        "max": 250,
+        "step": "any",
+        "help": "Use the mean simultaneous catheter gradient over the valve flow period."
+      }
+    ],
+    "note": "Use measurements from the same catheterization assessment. Low flow and significant regurgitation can reduce the measured area.",
+    "method": "Valve area = (cardiac output in mL/min ÷ heart rate ÷ flow time per beat) ÷ (44.3 × C × √mean gradient). C is 1.00 for the aortic valve and 0.85 for the mitral valve.",
+    "references": [
+      {
+        "label": "Gorlin and Gorlin, original hydraulic valve area formula",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14799435/"
+      },
+      {
+        "label": "Hakki et al., catheter valve area comparison and Gorlin formula",
+        "url": "https://doi.org/10.1161/01.CIR.63.5.1050"
+      },
+      {
+        "label": "CalcEngines reference calculator",
+        "url": "https://calcengines.com/medical/haemodynamics/gorlin-valve-area-calculator/"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "scap",
+    "title": "Severe Community-Acquired Pneumonia (SCAP) Score",
+    "category": "Critical care",
+    "summary": "Identify adults in the emergency department at higher risk of severe community-acquired pneumonia.",
+    "fields": [
+      {
+        "id": "acidemia",
+        "label": "Arterial pH <7.30",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "hypotension",
+        "label": "Systolic blood pressure <90 mmHg",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "tachypnea",
+        "label": "Respiratory rate >30 breaths/min",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "bun",
+        "label": "BUN >30 mg/dL (urea >10.7 mmol/L)",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "mental",
+        "label": "Altered mental status",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "oxygen",
+        "label": "PaO₂ <54 mmHg or PaO₂/FiO₂ <250 mmHg",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "The oxygenation criterion contributes points once if either threshold is met."
+      },
+      {
+        "id": "age",
+        "label": "Age ≥80 years",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "imaging",
+        "label": "Multilobar or bilateral involvement on chest X-ray",
+        "type": "radio",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "note": "Apply at the initial assessment of an adult with community-acquired pneumonia. Interpret in conjunction with clinical findings and trajectory.",
+    "method": "The weighted España rule adds eight criteria. A threshold of 10 points is equivalent to at least one major criterion or at least two minor criteria.",
+    "references": [
+      {
+        "label": "España et al., original derivation and validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16973986/"
+      },
+      {
+        "label": "MDCalc reference calculator",
+        "url": "https://www.mdcalc.com/calc/10280/severe-community-acquired-pneumonia-scap-score"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "sic",
+    "title": "Sepsis-Induced Coagulopathy (SIC) Score",
+    "category": "Critical care",
+    "summary": "Check the original SIC criteria using platelet count, PT-INR and the four-organ SOFA subtotal.",
+    "fields": [
+      {
+        "id": "platelets",
+        "label": "Platelet count",
+        "type": "number",
+        "unit": "×10⁹/L",
+        "min": 0,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "inr",
+        "label": "Prothrombin time INR",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 30,
+        "step": "any"
+      },
+      {
+        "id": "sofa",
+        "label": "Four-organ SOFA subtotal",
+        "type": "number",
+        "unit": "points",
+        "min": 0,
+        "max": 16,
+        "step": 1,
+        "help": "Sum only the respiratory, cardiovascular, hepatic and renal components of the original SOFA score. Exclude coagulation and neurologic points."
+      }
+    ],
+    "note": "Apply to patients with sepsis. Consider other explanations for thrombocytopenia or a prolonged PT-INR.",
+    "method": "Platelets ≥150 score 0, 100 to <150 score 1 and <100 score 2. INR ≤1.2 scores 0, >1.2 to 1.4 scores 1 and >1.4 scores 2. Four-organ SOFA contributes 0, 1 or 2 points. The original threshold is ≥4 total points with >2 points in the coagulation subtotal.",
+    "references": [
+      {
+        "label": "Iba et al., original Sepsis-Induced Coagulopathy criteria, Table 3",
+        "url": "https://bmjopen.bmj.com/content/7/9/e017046"
+      },
+      {
+        "label": "ISTH Scientific and Standardization Committee communication",
+        "url": "https://doi.org/10.1111/jth.14482"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  }
+]

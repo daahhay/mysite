@@ -1,0 +1,1765 @@
+[
+  {
+    "slug": "scai-shock-stage",
+    "title": "SCAI SHOCK Stage (2026)",
+    "category": "Cardiogenic shock",
+    "summary": "Stage cardiogenic shock using the 2026 SCAI bedside checklist and record the cardiac arrest modifier.",
+    "note": "Classify the patient at the time of this assessment. Reassess after interventions and when perfusion or support changes.",
+    "method": "The tool uses the clinical stage definitions in priority order, from circulatory collapse to the at-risk state. Supporting measurements flag findings from the checklist. Consider the cause, time course, exam and treatment response alongside measurements. The arrest modifier applies across all stages.",
+    "fields": [
+      {
+        "id": "collapse",
+        "label": "Actual or impending circulatory collapse",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Consider near-pulselessness, ongoing resuscitation, and profound hypotension despite maximal support. Markers can include lactate >8 mmol/L, pH <7.2 or multiorgan failure."
+      },
+      {
+        "id": "hypoperfusion",
+        "label": "Clinical evidence of hypoperfusion attributable to cardiac dysfunction",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "collapse": [
+            0
+          ]
+        },
+        "help": "Consider cool or clammy extremities, slow capillary refill, weak pulses, altered mentation or oliguria. Also consider lactate, kidney function relative to baseline, liver injury and cardiac index."
+      },
+      {
+        "id": "support",
+        "label": "Support needed and response to initial therapy",
+        "type": "choice",
+        "options": [
+          {
+            "label": "Need or response is unclear, or volume alone is sufficient",
+            "value": 0
+          },
+          {
+            "label": "Vasoactive medication or temporary mechanical support is needed for perfusion",
+            "value": 1
+          },
+          {
+            "label": "Hypoperfusion persists or worsens despite initial support",
+            "value": 2
+          }
+        ],
+        "when": {
+          "collapse": [
+            0
+          ],
+          "hypoperfusion": [
+            1
+          ]
+        },
+        "help": "Failure of initial support can accompany escalating vasoactive doses, additional agents or mechanical support."
+      },
+      {
+        "id": "instability",
+        "label": "Hemodynamic instability with preserved perfusion",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "collapse": [
+            0
+          ],
+          "hypoperfusion": [
+            0
+          ]
+        },
+        "help": "Consider low or falling blood pressure, tachycardia without tachyarrhythmia, a low cardiac index and congestion in the clinical context."
+      },
+      {
+        "id": "at_risk",
+        "label": "At risk for cardiogenic shock",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "when": {
+          "collapse": [
+            0
+          ],
+          "hypoperfusion": [
+            0
+          ],
+          "instability": [
+            0
+          ]
+        },
+        "help": "For example, acute myocardial infarction or acute heart failure with stable perfusion and hemodynamics."
+      },
+      {
+        "id": "arrest",
+        "label": "Cardiac arrest with suspected hypoxic–ischemic brain injury",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "help": "Consider the neurological exam, imaging and clinical context after arrest. Uncertainty can be recorded separately from the stage."
+      },
+      {
+        "id": "sbp",
+        "label": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0,
+        "max": 350,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "map",
+        "label": "Mean arterial pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0,
+        "max": 300,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "sbp_drop",
+        "label": "Systolic pressure drop from baseline",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0,
+        "max": 300,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 0,
+        "max": 350,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "tachyarrhythmia",
+        "label": "Tachyarrhythmia",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          },
+          {
+            "label": "Uncertain",
+            "value": 2
+          }
+        ],
+        "optional": true,
+        "help": "Answer to apply the checklist heart-rate marker."
+      },
+      {
+        "id": "lactate",
+        "label": "Lactate",
+        "type": "number",
+        "unit": "mmol/L",
+        "min": 0,
+        "max": 40,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "ph",
+        "label": "Blood pH",
+        "type": "number",
+        "unit": "",
+        "min": 6,
+        "max": 8.5,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "ci",
+        "label": "Cardiac index",
+        "type": "number",
+        "unit": "L/min/m²",
+        "min": 0,
+        "max": 20,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "cvp",
+        "label": "Central venous pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": -10,
+        "max": 80,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "pcwp",
+        "label": "Pulmonary capillary wedge pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": -10,
+        "max": 100,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "urine",
+        "label": "Urine output",
+        "type": "number",
+        "unit": "mL/kg/h",
+        "min": 0,
+        "max": 30,
+        "step": "any",
+        "optional": true
+      }
+    ],
+    "references": [
+      {
+        "label": "SCAI SHOCK 2026 Bedside Classification Checklist",
+        "url": "https://www.scai.org/sites/default/files/2026-11/SCAI_SHOCK_2026_Bedside_Checklist.pdf"
+      },
+      {
+        "label": "2026 SCAI SHOCK Classification Expert Consensus Update",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2772930326014833"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "orbi-risk-score",
+    "title": "ORBI Risk Score",
+    "category": "Cardiogenic shock",
+    "summary": "Estimate the risk of developing cardiogenic shock in hospital after STEMI treated by primary PCI.",
+    "note": "For patients without cardiogenic shock at admission. Use admission vitals and glucose, plus final TIMI flow after primary PCI.",
+    "method": "Sums the 11 predictors from the ORBI investigators. Scores 0–7, 8–10, 11–12 and ≥13 correspond to the four published risk groups.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 120,
+        "step": 1
+      },
+      {
+        "id": "stroke",
+        "label": "Previous stroke or TIA",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "arrest",
+        "label": "Cardiac arrest at presentation",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "anterior",
+        "label": "Anterior STEMI",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "delay",
+        "label": "Time from first medical contact to primary PCI",
+        "type": "number",
+        "unit": "min",
+        "min": 0,
+        "max": 1440,
+        "step": "any"
+      },
+      {
+        "id": "killip",
+        "label": "Killip class on admission",
+        "type": "choice",
+        "options": [
+          {
+            "label": "I",
+            "value": 0
+          },
+          {
+            "label": "II",
+            "value": 2
+          },
+          {
+            "label": "III",
+            "value": 6
+          }
+        ]
+      },
+      {
+        "id": "hr",
+        "label": "Admission heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 1,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "sbp",
+        "label": "Admission systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "dbp",
+        "label": "Admission diastolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "glucose",
+        "label": "Admission blood glucose",
+        "type": "number",
+        "unit": "",
+        "min": 0.1,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "glucose_unit",
+        "label": "Glucose unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmol/L",
+            "value": 0
+          },
+          {
+            "label": "mg/dL",
+            "value": 1
+          }
+        ],
+        "inline_with": "glucose"
+      },
+      {
+        "id": "left_main",
+        "label": "Left main artery is the culprit lesion",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "timi",
+        "label": "Final TIMI flow <3 after primary PCI",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Auffret et al., ORBI development and validation",
+        "url": "https://doi.org/10.1093/eurheartj/ehy127"
+      },
+      {
+        "label": "ORBI and RICO investigators’ calculator",
+        "url": "https://orbiriskscore.com/"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "pa-catheter-hemodynamics",
+    "title": "PA Catheter Hemodynamics Calculator",
+    "category": "Hemodynamics",
+    "summary": "Derive systemic, pulmonary and right ventricular indices from pulmonary artery catheter measurements.",
+    "note": "Enter measurements from the same time and support settings. For Fick cardiac output, a measured oxygen consumption is preferable when precision matters.",
+    "method": "Measured mean pressures take precedence over estimates from systolic and diastolic readings. The Fick calculation uses hemoglobin-bound oxygen and estimates oxygen consumption as 125 × body surface area when it is unavailable. Body surface area uses Mosteller’s formula. Units are shown for each derived index.",
+    "fields": [
+      {
+        "id": "hr",
+        "label": "Heart rate",
+        "type": "number",
+        "unit": "beats/min",
+        "min": 1,
+        "max": 350,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "map",
+        "label": "Measured mean arterial pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 250,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "sbp",
+        "label": "Systemic systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 350,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "dbp",
+        "label": "Systemic diastolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0,
+        "max": 250,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "rap",
+        "label": "Mean right atrial pressure (CVP)",
+        "type": "number",
+        "unit": "mmHg",
+        "min": -10,
+        "max": 80,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "pcwp",
+        "label": "Pulmonary capillary wedge pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": -10,
+        "max": 100,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "pasp",
+        "label": "Pulmonary artery systolic pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 250,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "padp",
+        "label": "Pulmonary artery diastolic pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0,
+        "max": 200,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "mpap",
+        "label": "Measured mean pulmonary artery pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 200,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "co_method",
+        "label": "Cardiac output method",
+        "type": "choice",
+        "options": [
+          {
+            "label": "Thermodilution",
+            "value": 0
+          },
+          {
+            "label": "Fick",
+            "value": 1
+          }
+        ],
+        "default": 0
+      },
+      {
+        "id": "co",
+        "label": "Measured thermodilution cardiac output",
+        "type": "number",
+        "unit": "L/min",
+        "min": 0.1,
+        "max": 40,
+        "step": "any",
+        "when": {
+          "co_method": [
+            0
+          ]
+        },
+        "optional": true
+      },
+      {
+        "id": "hb",
+        "label": "Hemoglobin",
+        "type": "number",
+        "unit": "g/dL",
+        "min": 1,
+        "max": 30,
+        "step": "any",
+        "when": {
+          "co_method": [
+            1
+          ]
+        },
+        "optional": true
+      },
+      {
+        "id": "sao2",
+        "label": "Arterial oxygen saturation",
+        "type": "number",
+        "unit": "%",
+        "min": 1,
+        "max": 100,
+        "step": "any",
+        "when": {
+          "co_method": [
+            1
+          ]
+        },
+        "optional": true
+      },
+      {
+        "id": "svo2",
+        "label": "Mixed venous oxygen saturation",
+        "type": "number",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "step": "any",
+        "when": {
+          "co_method": [
+            1
+          ]
+        },
+        "optional": true
+      },
+      {
+        "id": "vo2",
+        "label": "Measured oxygen consumption",
+        "type": "number",
+        "unit": "mL/min",
+        "min": 1,
+        "max": 2000,
+        "step": "any",
+        "when": {
+          "co_method": [
+            1
+          ]
+        },
+        "optional": true,
+        "help": "If blank, height and weight can be used to estimate oxygen consumption."
+      },
+      {
+        "id": "height",
+        "label": "Height",
+        "type": "number",
+        "unit": "",
+        "min": 15,
+        "max": 260,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "height_unit",
+        "label": "Height unit",
+        "type": "select",
+        "inline_with": "height",
+        "options": [
+          {
+            "label": "cm",
+            "value": 0
+          },
+          {
+            "label": "in",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "weight",
+        "label": "Weight",
+        "type": "number",
+        "unit": "",
+        "min": 10,
+        "max": 1103,
+        "step": "any",
+        "optional": true
+      },
+      {
+        "id": "weight_unit",
+        "label": "Weight unit",
+        "type": "select",
+        "inline_with": "weight",
+        "options": [
+          {
+            "label": "kg",
+            "value": 0
+          },
+          {
+            "label": "lb",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "2022 ESC/ERS guideline for pulmonary hypertension",
+        "url": "https://doi.org/10.1093/eurheartj/ehac237"
+      },
+      {
+        "label": "Forrester et al., hemodynamic subsets after acute MI",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/835473/"
+      },
+      {
+        "label": "Fincke et al., cardiac power in the SHOCK registry",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15261929/"
+      },
+      {
+        "label": "Narang et al., estimated versus measured oxygen uptake",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24077170/"
+      },
+      {
+        "label": "Mosteller body surface area",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3657876/"
+      },
+      {
+        "label": "Basir et al., National Cardiogenic Shock Initiative",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31025538/"
+      },
+      {
+        "label": "Morine et al., PAPi and post-LVAD right heart failure",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26564619/"
+      },
+      {
+        "label": "Korabathina et al., PAPi in acute inferior MI",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21954053/"
+      },
+      {
+        "label": "Kormos et al., right ventricular failure after HeartMate II implantation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20132950/"
+      },
+      {
+        "label": "Fitzpatrick et al., risk factors for biventricular support",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19059108/"
+      },
+      {
+        "label": "PA catheter reference calculator",
+        "url": "https://drzad.com/calculators/hemodynamics-calculator"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "apache-ii",
+    "title": "APACHE II Score",
+    "category": "Critical care",
+    "summary": "Quantify severity of illness from physiology, age and chronic health in adults in intensive care.",
+    "note": "Choose the worst qualifying values in the first 24 hours after ICU admission. Use assessable GCS, accounting for sedation and other confounders.",
+    "method": "Adds 12 acute physiology components, age points and chronic health points. Acute renal failure doubles the creatinine component. Use the specified oxygenation pathway by FiO₂ and use venous bicarbonate as the acid–base measure only when arterial blood gas results are unavailable.",
+    "fields": [
+      {
+        "id": "temperature",
+        "label": "Rectal temperature (°C)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<30",
+            "value": 4
+          },
+          {
+            "label": "30–31.9",
+            "value": 3
+          },
+          {
+            "label": "32–33.9",
+            "value": 2
+          },
+          {
+            "label": "34–35.9",
+            "value": 1
+          },
+          {
+            "label": "36–38.4",
+            "value": 0
+          },
+          {
+            "label": "38.5–38.9",
+            "value": 1
+          },
+          {
+            "label": "39–40.9",
+            "value": 3
+          },
+          {
+            "label": "≥41",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "map",
+        "label": "Mean arterial pressure (mmHg)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<50",
+            "value": 4
+          },
+          {
+            "label": "50–69",
+            "value": 2
+          },
+          {
+            "label": "70–109",
+            "value": 0
+          },
+          {
+            "label": "110–129",
+            "value": 2
+          },
+          {
+            "label": "130–159",
+            "value": 3
+          },
+          {
+            "label": "≥160",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "hr",
+        "label": "Heart rate (beats/min)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<40",
+            "value": 4
+          },
+          {
+            "label": "40–54",
+            "value": 3
+          },
+          {
+            "label": "55–69",
+            "value": 2
+          },
+          {
+            "label": "70–109",
+            "value": 0
+          },
+          {
+            "label": "110–139",
+            "value": 2
+          },
+          {
+            "label": "140–179",
+            "value": 3
+          },
+          {
+            "label": "≥180",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "rr",
+        "label": "Respiratory rate (breaths/min)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<6",
+            "value": 4
+          },
+          {
+            "label": "6–9",
+            "value": 2
+          },
+          {
+            "label": "10–11",
+            "value": 1
+          },
+          {
+            "label": "12–24",
+            "value": 0
+          },
+          {
+            "label": "25–34",
+            "value": 1
+          },
+          {
+            "label": "35–49",
+            "value": 3
+          },
+          {
+            "label": "≥50",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "oxygen_method",
+        "label": "FiO₂ at the oxygenation measurement",
+        "type": "choice",
+        "options": [
+          {
+            "label": "Below 0.50",
+            "value": 0
+          },
+          {
+            "label": "At least 0.50",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "pao2",
+        "label": "Arterial PaO₂ (mmHg)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<55",
+            "value": 4
+          },
+          {
+            "label": "55–60",
+            "value": 3
+          },
+          {
+            "label": "61–70",
+            "value": 1
+          },
+          {
+            "label": ">70",
+            "value": 0
+          }
+        ],
+        "placeholder": true,
+        "when": {
+          "oxygen_method": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "aado2",
+        "label": "Alveolar–arterial O₂ gradient (mmHg)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<200",
+            "value": 0
+          },
+          {
+            "label": "200–349",
+            "value": 2
+          },
+          {
+            "label": "350–499",
+            "value": 3
+          },
+          {
+            "label": "≥500",
+            "value": 4
+          }
+        ],
+        "placeholder": true,
+        "when": {
+          "oxygen_method": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "ph_method",
+        "label": "Acid–base measurement",
+        "type": "choice",
+        "options": [
+          {
+            "label": "Arterial pH",
+            "value": 0
+          },
+          {
+            "label": "Venous bicarbonate (no arterial blood gas)",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "ph",
+        "label": "Arterial pH",
+        "type": "select",
+        "options": [
+          {
+            "label": "<7.15",
+            "value": 4
+          },
+          {
+            "label": "7.15–7.24",
+            "value": 3
+          },
+          {
+            "label": "7.25–7.32",
+            "value": 2
+          },
+          {
+            "label": "7.33–7.49",
+            "value": 0
+          },
+          {
+            "label": "7.50–7.59",
+            "value": 1
+          },
+          {
+            "label": "7.60–7.69",
+            "value": 3
+          },
+          {
+            "label": "≥7.70",
+            "value": 4
+          }
+        ],
+        "placeholder": true,
+        "when": {
+          "ph_method": [
+            0
+          ]
+        }
+      },
+      {
+        "id": "hco3",
+        "label": "Venous bicarbonate (mmol/L)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<15",
+            "value": 4
+          },
+          {
+            "label": "15–17.9",
+            "value": 3
+          },
+          {
+            "label": "18–21.9",
+            "value": 2
+          },
+          {
+            "label": "22–31.9",
+            "value": 0
+          },
+          {
+            "label": "32–40.9",
+            "value": 1
+          },
+          {
+            "label": "41–51.9",
+            "value": 3
+          },
+          {
+            "label": "≥52",
+            "value": 4
+          }
+        ],
+        "placeholder": true,
+        "when": {
+          "ph_method": [
+            1
+          ]
+        }
+      },
+      {
+        "id": "sodium",
+        "label": "Serum sodium (mmol/L)",
+        "type": "select",
+        "options": [
+          {
+            "label": "≤110",
+            "value": 4
+          },
+          {
+            "label": "111–119",
+            "value": 3
+          },
+          {
+            "label": "120–129",
+            "value": 2
+          },
+          {
+            "label": "130–149",
+            "value": 0
+          },
+          {
+            "label": "150–154",
+            "value": 1
+          },
+          {
+            "label": "155–159",
+            "value": 2
+          },
+          {
+            "label": "160–179",
+            "value": 3
+          },
+          {
+            "label": "≥180",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "potassium",
+        "label": "Serum potassium (mmol/L)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<2.5",
+            "value": 4
+          },
+          {
+            "label": "2.5–2.9",
+            "value": 2
+          },
+          {
+            "label": "3.0–3.4",
+            "value": 1
+          },
+          {
+            "label": "3.5–5.4",
+            "value": 0
+          },
+          {
+            "label": "5.5–5.9",
+            "value": 1
+          },
+          {
+            "label": "6.0–6.9",
+            "value": 3
+          },
+          {
+            "label": "≥7.0",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "creatinine",
+        "label": "Serum creatinine (mg/dL)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<0.6",
+            "value": 2
+          },
+          {
+            "label": "0.6–1.4",
+            "value": 0
+          },
+          {
+            "label": "1.5–1.9",
+            "value": 2
+          },
+          {
+            "label": "2.0–3.4",
+            "value": 3
+          },
+          {
+            "label": "≥3.5",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "arf",
+        "label": "Acute renal failure",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "hct",
+        "label": "Hematocrit (%)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<20",
+            "value": 4
+          },
+          {
+            "label": "20–29.9",
+            "value": 2
+          },
+          {
+            "label": "30–45.9",
+            "value": 0
+          },
+          {
+            "label": "46–49.9",
+            "value": 1
+          },
+          {
+            "label": "50–59.9",
+            "value": 2
+          },
+          {
+            "label": "≥60",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "wbc",
+        "label": "White blood cell count (×10⁹/L)",
+        "type": "select",
+        "options": [
+          {
+            "label": "<1",
+            "value": 4
+          },
+          {
+            "label": "1–2.9",
+            "value": 2
+          },
+          {
+            "label": "3–14.9",
+            "value": 0
+          },
+          {
+            "label": "15–19.9",
+            "value": 1
+          },
+          {
+            "label": "20–39.9",
+            "value": 2
+          },
+          {
+            "label": "≥40",
+            "value": 4
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "gcs",
+        "label": "Glasgow Coma Scale",
+        "type": "number",
+        "unit": "points",
+        "min": 3,
+        "max": 15,
+        "step": 1
+      },
+      {
+        "id": "age",
+        "label": "Age (years)",
+        "type": "select",
+        "options": [
+          {
+            "label": "≤44",
+            "value": 0
+          },
+          {
+            "label": "45–54",
+            "value": 2
+          },
+          {
+            "label": "55–64",
+            "value": 3
+          },
+          {
+            "label": "65–74",
+            "value": 5
+          },
+          {
+            "label": "≥75",
+            "value": 6
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "chronic",
+        "label": "Severe pre-existing organ insufficiency or immunocompromise",
+        "type": "choice",
+        "options": [
+          {
+            "label": "None",
+            "value": 0
+          },
+          {
+            "label": "Present, after elective surgery",
+            "value": 2
+          },
+          {
+            "label": "Present, nonoperative admission or after emergency surgery",
+            "value": 5
+          }
+        ],
+        "help": "Use the baseline condition before this admission. Examples include cirrhosis with portal hypertension or prior hepatic failure, NYHA IV heart failure, severe chronic respiratory disease or ventilator dependence, chronic dialysis, and significant disease- or treatment-related immunosuppression."
+      }
+    ],
+    "references": [
+      {
+        "label": "Knaus et al., original APACHE II score",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3928249/"
+      },
+      {
+        "label": "APACHE II original scoring worksheet",
+        "url": "https://www.rivm.nl/bibliotheek/rapporten/212200008.pdf#page=55"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "rsbi",
+    "title": "Rapid Shallow Breathing Index (RSBI)",
+    "category": "Mechanical ventilation",
+    "summary": "Calculate respiratory frequency divided by tidal volume during spontaneous breathing.",
+    "note": "Use the respiratory rate and average expired tidal volume from the same measurement period. The original threshold was derived during one minute of unassisted breathing.",
+    "method": "RSBI = respiratory rate ÷ tidal volume in liters. The tool converts milliliters to liters and compares the unrounded index with 105.",
+    "fields": [
+      {
+        "id": "rr",
+        "label": "Spontaneous respiratory rate",
+        "type": "number",
+        "unit": "breaths/min",
+        "min": 1,
+        "max": 150,
+        "step": "any"
+      },
+      {
+        "id": "vt",
+        "label": "Mean expired tidal volume",
+        "type": "number",
+        "unit": "mL",
+        "min": 1,
+        "max": 3000,
+        "step": "any"
+      }
+    ],
+    "references": [
+      {
+        "label": "Yang and Tobin, original RSBI study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2023603/"
+      },
+      {
+        "label": "AARC guideline for adult spontaneous breathing trials",
+        "url": "https://doi.org/10.4187/respcare.11735"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "gcs",
+    "title": "Glasgow Coma Scale (GCS)",
+    "category": "Neurology",
+    "summary": "Record eye opening, verbal response and best motor response.",
+    "note": "Use the best observed response for each component. Select Not testable when an interfering factor prevents assessment.",
+    "method": "Adds the three independently documented responses when all are testable. The result always includes each component.",
+    "fields": [
+      {
+        "id": "eye",
+        "label": "Eye opening",
+        "type": "select",
+        "options": [
+          {
+            "label": "Spontaneous",
+            "value": 4
+          },
+          {
+            "label": "To sound",
+            "value": 3
+          },
+          {
+            "label": "To pressure",
+            "value": 2
+          },
+          {
+            "label": "None",
+            "value": 1
+          },
+          {
+            "label": "Not testable",
+            "value": 0
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "verbal",
+        "label": "Verbal response",
+        "type": "select",
+        "options": [
+          {
+            "label": "Orientated",
+            "value": 5
+          },
+          {
+            "label": "Confused",
+            "value": 4
+          },
+          {
+            "label": "Words",
+            "value": 3
+          },
+          {
+            "label": "Sounds",
+            "value": 2
+          },
+          {
+            "label": "None",
+            "value": 1
+          },
+          {
+            "label": "Not testable",
+            "value": 0
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "motor",
+        "label": "Best motor response",
+        "type": "select",
+        "options": [
+          {
+            "label": "Obeys commands",
+            "value": 6
+          },
+          {
+            "label": "Localizes stimulus",
+            "value": 5
+          },
+          {
+            "label": "Normal flexion",
+            "value": 4
+          },
+          {
+            "label": "Abnormal flexion",
+            "value": 3
+          },
+          {
+            "label": "Extension",
+            "value": 2
+          },
+          {
+            "label": "None",
+            "value": 1
+          },
+          {
+            "label": "Not testable",
+            "value": 0
+          }
+        ],
+        "placeholder": true
+      }
+    ],
+    "references": [
+      {
+        "label": "Glasgow Coma Scale structured assessment aid",
+        "url": "https://www.glasgowcomascale.org/downloads/GCS-Assessment-Aid-English.pdf"
+      },
+      {
+        "label": "Glasgow Coma Scale guidance on not-testable components",
+        "url": "https://www.glasgowcomascale.org/faq/"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "has-bled",
+    "title": "HAS-BLED Score",
+    "category": "Atrial fibrillation",
+    "summary": "Identify major bleeding risk factors in patients with atrial fibrillation.",
+    "note": "Review modifiable risks and reassess over time. In the 2024 ESC guideline, bleeding scores alone should not be used to decide whether to start or withdraw anticoagulation.",
+    "method": "Adds one point for each of nine factors in the original HAS-BLED score. Kidney and liver disease score independently, as do medications and alcohol.",
+    "fields": [
+      {
+        "id": "hypertension",
+        "label": "Uncontrolled systolic blood pressure >160 mmHg",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "renal",
+        "label": "Abnormal kidney function",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Chronic dialysis, kidney transplant or serum creatinine ≥200 µmol/L."
+      },
+      {
+        "id": "liver",
+        "label": "Abnormal liver function",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Chronic hepatic disease such as cirrhosis, or bilirubin >2× the upper limit of normal with AST, ALT or alkaline phosphatase >3× the upper limit of normal."
+      },
+      {
+        "id": "stroke",
+        "label": "Prior stroke",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "bleed",
+        "label": "Bleeding history or predisposition",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Prior major bleeding or a predisposition such as anemia."
+      },
+      {
+        "id": "inr",
+        "label": "Labile INR on a vitamin K antagonist",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Unstable or high INR values, or time in the therapeutic range <60%."
+      },
+      {
+        "id": "elderly",
+        "label": "Age >65 years",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "drugs",
+        "label": "Concomitant antiplatelet or NSAID use",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "alcohol",
+        "label": "Alcohol excess",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ],
+        "help": "Use the patient’s current intake and the original score definition of at least eight drinks per week."
+      }
+    ],
+    "references": [
+      {
+        "label": "Pisters et al., original HAS-BLED score",
+        "url": "https://doi.org/10.1378/chest.10-0134"
+      },
+      {
+        "label": "2024 ESC atrial fibrillation guideline",
+        "url": "https://doi.org/10.1093/eurheartj/ehae176"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  },
+  {
+    "slug": "centor-mcisaac",
+    "title": "Modified Centor (McIsaac) Score",
+    "category": "Infectious disease",
+    "summary": "Estimate the likelihood of group A streptococcal infection in patients presenting with sore throat.",
+    "note": "Use in patients aged 3 years or older with recent-onset acute pharyngitis. Apply current local guidance for testing and treatment.",
+    "method": "Four clinical features each contribute one point. Age contributes +1 at 3–14 years, 0 at 15–44 years and −1 at ≥45 years. Observed test positivity is shown for the exact scores reported in the cited validation.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age (years)",
+        "type": "select",
+        "options": [
+          {
+            "label": "3–14",
+            "value": 1
+          },
+          {
+            "label": "15–44",
+            "value": 0
+          },
+          {
+            "label": "≥45",
+            "value": -1
+          }
+        ],
+        "placeholder": true
+      },
+      {
+        "id": "fever",
+        "label": "Temperature >38 °C",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "no_cough",
+        "label": "No cough",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "nodes",
+        "label": "Tender anterior cervical lymph nodes",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "id": "tonsils",
+        "label": "Tonsillar swelling or exudate",
+        "type": "choice",
+        "options": [
+          {
+            "label": "No",
+            "value": 0
+          },
+          {
+            "label": "Yes",
+            "value": 1
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "McIsaac et al., empirical validation of pharyngitis guidelines",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15069046/"
+      },
+      {
+        "label": "Fine et al., large-scale score validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22566485/"
+      }
+    ],
+    "reviewed": "5 December 2026"
+  }
+]
