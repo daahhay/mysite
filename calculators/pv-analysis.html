@@ -1,55 +1,65 @@
-<details class="pv-analysis" id="pv-analysis" hidden>
-  <summary><h2>LV Pressure-Volume Analysis &amp; Ventriculoarterial Coupling</h2> <span class="muted">Optional</span></summary>
+<section class="pv-analysis" id="pv-analysis" aria-labelledby="pv-title" hidden>
+  <header class="pv-heading">
+    <h2 id="pv-title">LV Pressure-Volume Analysis &amp; Ventriculoarterial Coupling</h2>
+    <span class="muted">Optional</span>
+  </header>
   <div class="pv-content">
-    <h3 class="pv-section-heading no-print">Basic analysis</h3>
-    <form id="pv-loop-form" class="pv-fields no-print" novalidate>
-      <p class="pv-full muted">Enter echo volumes to start. The analysis uses blood pressure, heart rate, body surface area and Doppler measurements from the <a href="#calculator-form">patient inputs above</a> when available.</p>
-      <div class="field">
-        <label for="pv-edv">LV end-diastolic volume (LVEDV)</label>
-        <p class="field-help" id="pv-edv-help">Use biplane Simpson or 3D echo at end diastole. Avoid apical foreshortening.</p>
-        <div class="number-control"><input id="pv-edv" name="edv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-edv-help"><span>mL</span></div>
-      </div>
-      <div class="field">
-        <label for="pv-esv">LV end-systolic volume (LVESV)</label>
-        <p class="field-help" id="pv-esv-help">Use the smallest cavity volume. Match the imaging method and beat used for LVEDV.</p>
-        <div class="number-control"><input id="pv-esv" name="esv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-esv-help"><span>mL</span></div>
-      </div>
-      <div class="field">
-        <label for="pv-lvedp">LV end-diastolic pressure (LVEDP)</label>
-        <p class="field-help" id="pv-lvedp-help">Optional. Use LV pressure at end diastole from a catheter trace or enter an independently obtained estimate and identify its source.</p>
-        <div class="number-control"><input id="pv-lvedp" name="lvedp" type="number" min="0" max="150" step="any" inputmode="decimal" aria-describedby="pv-lvedp-help"><span>mmHg</span></div>
-      </div>
-      <div class="field">
-        <label for="pv-pressure-source">LVEDP source</label>
-        <select id="pv-pressure-source">
-          <option value="">Source unspecified</option>
-          <option value="measured">Catheter measurement</option>
-          <option value="estimated">Independent estimate</option>
-        </select>
-      </div>
-      <label class="pv-full pv-reference">
-        <input type="checkbox" id="pv-valve-limitation"> Significant valve disease or LV outflow obstruction
-      </label>
-      <details id="pv-advanced" class="pv-disclosure pv-full">
-        <summary>Advanced single-beat analysis</summary>
-        <div class="pv-fields">
-          <div class="field">
-            <label for="pv-pep">Pre-ejection period (PEP)</label>
-            <p class="field-help" id="pv-pep-help">On an ECG-gated LVOT pulsed-wave Doppler trace, measure from the ECG R wave to the onset of aortic flow.</p>
-            <div class="number-control"><input id="pv-pep" name="pep" type="number" min="1" max="400" step="any" inputmode="decimal" aria-describedby="pv-pep-help"><span>ms</span></div>
-          </div>
-          <div class="field">
-            <label for="pv-lvet">LV ejection time (LVET)</label>
-            <p class="field-help" id="pv-lvet-help">Measure from the onset to the end of aortic flow on the same Doppler beat.</p>
-            <div class="number-control"><input id="pv-lvet" name="lvet" type="number" min="1" max="700" step="any" inputmode="decimal" aria-describedby="pv-lvet-help"><span>ms</span></div>
-          </div>
+    <details id="pv-basic" class="pv-disclosure">
+      <summary>Basic analysis</summary>
+      <form id="pv-loop-form" class="pv-fields no-print" novalidate>
+        <p class="pv-full muted">Enter echo volumes to start. The analysis uses blood pressure, heart rate, body surface area and Doppler measurements from the <a href="#calculator-form">patient inputs above</a> when available.</p>
+        <div class="field">
+          <label for="pv-edv">LV end-diastolic volume (LVEDV)</label>
+          <p class="field-help" id="pv-edv-help">Use biplane Simpson or 3D echo at end diastole. Avoid apical foreshortening.</p>
+          <div class="number-control"><input id="pv-edv" name="edv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-edv-help"><span>mL</span></div>
         </div>
-      </details>
-    </form>
-    <p class="form-error" id="pv-loop-error" role="status"></p>
-    <p class="field-help" id="pv-status"></p>
-    <div id="pv-patient-view"></div>
-    <p id="pv-disclaimer" class="clinical-note">This pressure-volume analysis represents a noninvasive model-based estimation derived from echocardiographic and hemodynamic measurements. It is not equivalent to invasive conductance catheter pressure-volume analysis and should not be used as a standalone diagnostic or therapeutic decision-making tool.</p>
+        <div class="field">
+          <label for="pv-esv">LV end-systolic volume (LVESV)</label>
+          <p class="field-help" id="pv-esv-help">Use the smallest cavity volume. Match the imaging method and beat used for LVEDV.</p>
+          <div class="number-control"><input id="pv-esv" name="esv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-esv-help"><span>mL</span></div>
+        </div>
+        <div class="field">
+          <label for="pv-lvedp">LV end-diastolic pressure (LVEDP)</label>
+          <p class="field-help" id="pv-lvedp-help">Optional. Use LV pressure at end diastole from a catheter trace or enter an independently obtained estimate and identify its source.</p>
+          <div class="number-control"><input id="pv-lvedp" name="lvedp" type="number" min="0" max="150" step="any" inputmode="decimal" aria-describedby="pv-lvedp-help"><span>mmHg</span></div>
+        </div>
+        <div class="field">
+          <label for="pv-pressure-source">LVEDP source</label>
+          <select id="pv-pressure-source">
+            <option value="">Source unspecified</option>
+            <option value="measured">Catheter measurement</option>
+            <option value="estimated">Independent estimate</option>
+          </select>
+        </div>
+        <label class="pv-full pv-reference">
+          <input type="checkbox" id="pv-valve-limitation"> Significant valve disease or LV outflow obstruction
+        </label>
+      </form>
+      <p class="form-error" id="pv-loop-error" role="status"></p>
+      <p class="field-help pv-status" id="pv-status"></p>
+      <div id="pv-patient-view"></div>
+      <p id="pv-disclaimer" class="clinical-note">This pressure-volume analysis represents a noninvasive model-based estimation derived from echocardiographic and hemodynamic measurements. It is not equivalent to invasive conductance catheter pressure-volume analysis and should not be used as a standalone diagnostic or therapeutic decision-making tool.</p>
+    </details>
+    <details id="pv-advanced" class="pv-disclosure">
+      <summary>Advanced single-beat analysis</summary>
+      <form id="pv-advanced-form" class="pv-fields no-print" novalidate>
+        <p class="pv-full muted">This analysis uses LV volumes and filling pressure from Basic analysis, plus the patient blood pressure and Doppler measurements above.</p>
+        <div class="field">
+          <label for="pv-pep">Pre-ejection period (PEP)</label>
+          <p class="field-help" id="pv-pep-help">On an ECG-gated LVOT pulsed-wave Doppler trace, measure from the ECG R wave to the onset of aortic flow.</p>
+          <div class="number-control"><input id="pv-pep" name="pep" type="number" min="1" max="400" step="any" inputmode="decimal" aria-describedby="pv-pep-help"><span>ms</span></div>
+        </div>
+        <div class="field">
+          <label for="pv-lvet">LV ejection time (LVET)</label>
+          <p class="field-help" id="pv-lvet-help">Measure from the onset to the end of aortic flow on the same Doppler beat.</p>
+          <div class="number-control"><input id="pv-lvet" name="lvet" type="number" min="1" max="700" step="any" inputmode="decimal" aria-describedby="pv-lvet-help"><span>ms</span></div>
+        </div>
+      </form>
+      <p class="form-error" id="pv-advanced-error" role="status"></p>
+      <p class="field-help pv-status" id="pv-advanced-status"></p>
+      <div id="pv-advanced-view"></div>
+      <p class="clinical-note">These estimates are model-based. They should not be used as a standalone diagnostic or therapeutic decision-making tool.</p>
+    </details>
     <details id="pv-education" class="pv-disclosure">
       <summary>Educational simulation</summary>
       <form id="pv-simulation" class="pv-fields no-print">
@@ -100,5 +110,5 @@
       </ul>
     </details>
   </div>
-</details>
+</section>
 <script type="module" src="/calculators/pv-loop-ui.js"></script>

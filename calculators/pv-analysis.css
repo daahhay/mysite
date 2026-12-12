@@ -7,25 +7,28 @@
   border: 1px solid var(--line);
   border-radius: 8px;
 }
-.calculator-layout > .pv-analysis { grid-column: 1 / -1; margin: 0; }
+.calculator-layout:has(> .pv-analysis) { row-gap: 18px; }
+.calculator-layout > .pv-analysis,
+.calculator-layout > #echo-calculate { grid-column: 1 / -1; margin: 0; }
 @media (min-width: 851px) {
   .calculator-layout:has(> .pv-analysis) > .result-panel { grid-column: 2; grid-row: 1; }
 }
 .pv-analysis [hidden] { display: none !important; }
-.pv-analysis > summary {
-  padding: 19px clamp(14px, 3vw, 28px);
-  cursor: pointer;
+.pv-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 16px clamp(14px, 3vw, 28px) 12px;
 }
-.pv-analysis > summary h2 {
-  display: inline;
-  margin: 0 0 0 4px;
+.pv-heading h2 {
+  margin: 0;
   font: normal clamp(19px, 3vw, 27px)/1.3 Georgia, serif;
 }
-.pv-content { padding: 0 clamp(14px, 3vw, 28px) clamp(14px, 3vw, 28px); }
-.pv-analysis > summary > .muted { white-space: nowrap; }
-.pv-section-heading { margin: 0; font: normal 20px Georgia, serif; }
-.pv-disclosure { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; min-width: 0; }
-.pv-disclosure > summary { cursor: pointer; font-weight: 600; }
+.pv-content { padding: 0 clamp(14px, 3vw, 28px); }
+.pv-disclosure { border-top: 1px solid var(--line); min-width: 0; }
+.pv-disclosure[open] { padding-bottom: 16px; }
+.pv-disclosure > summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
 .pv-fields, .pv-sliders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; }
 .pv-full { grid-column: 1 / -1; }
 .pv-analysis a { text-decoration: underline; text-underline-offset: 3px; }
@@ -50,8 +53,8 @@
 .pv-analysis input { accent-color: var(--ink); }
 .pv-analysis :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pv-content .form-error { color: var(--pv-alert); }
-.pv-content .form-error:empty, #pv-status:empty, [data-pv-export-status]:empty { display: none; }
-#pv-status span { display: block; margin: 0 0 5px; }
+.pv-content .form-error:empty, .pv-status:empty, [data-pv-export-status]:empty { display: none; }
+.pv-status span { display: block; margin: 0 0 5px; }
 .pv-results { margin-top: 16px; }
 .pv-has-plot { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); align-items: start; gap: 16px; }
 [data-pv-metrics] { padding: 15px; background: var(--pv-tint); border-radius: 6px; min-width: 0; }
@@ -74,9 +77,9 @@
 .pv-actions button:disabled { opacity: 0.55; cursor: default; }
 .pv-actions p { flex: 0 0 100%; margin: 0; }
 .pv-chart-tooltip { font-size: 13px; margin: 8px 0; min-height: 3em; }
-.pv-analysis .clinical-note { background: var(--pv-tint); }
-.pv-method { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 14px; }
-.pv-method summary { cursor: pointer; font-weight: 600; }
+.pv-analysis .clinical-note { background: var(--pv-tint); margin-bottom: 0; }
+.pv-method { border-top: 1px solid var(--line); }
+.pv-method summary { cursor: pointer; font-size: 14px; padding: 12px 0; }
 .pv-method h3 { font: normal 20px Georgia, serif; margin-bottom: 8px; }
 .pv-method p, .pv-method li { font-size: 14px; line-height: 1.65; }
 @media (max-width: 850px) {

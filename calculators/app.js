@@ -238,6 +238,11 @@ if (form) {
     }
     result.tabIndex = -1;
     result.focus({preventScroll:true});
-    if (matchMedia('(max-width: 850px)').matches) result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+    const echoResultAboveViewport = definition.slug === 'echocardiography-hemodynamics' &&
+      result.getBoundingClientRect().top < 0;
+    if (matchMedia('(max-width: 850px)').matches || echoResultAboveViewport) {
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      result.scrollIntoView({behavior, block: 'start'});
+    }
   });
 }

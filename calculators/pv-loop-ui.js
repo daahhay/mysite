@@ -11,7 +11,9 @@ const simulation = byId('pv-simulation');
 const panel = byId('pv-analysis');
 const preset = byId('pv-preset');
 const overlay = byId('pv-reference');
+const basicPanel = byId('pv-basic');
 const advancedPanel = byId('pv-advanced');
+const advancedForm = byId('pv-advanced-form');
 const educationPanel = byId('pv-education');
 const simulationFields = new Map();
 const numberFormat = new Intl.NumberFormat('en', {maximumFractionDigits: 3});
@@ -107,16 +109,17 @@ function rowsFor(basic, input, source, chen, klotz, simulated = false) {
 
 function patientAnalysis(advanced) {
   const shared = entered(patientForm, ['sbp', 'dbp', 'hr', 'bsa', 'lvot_d', 'lvot_vti', 'e_lat', 'e_sep', 'e_vel']);
-  const input = {...shared, ...entered(pvForm, ['edv', 'esv', 'lvedp', 'pep', 'lvet'])};
+  const input = {...shared, ...entered(pvForm, ['edv', 'esv', 'lvedp'])};
+  if (advanced) Object.assign(input, entered(advancedForm, ['pep', 'lvet']));
   const limitations = byId('pv-valve-limitation').checked;
   const {basic, loop, error} = evaluatePvLoop(input);
   const statuses = [];
   const sharedFields = Object.keys(shared).map(name => patientForm.elements.namedItem(name));
-  const invalid = [...pvForm.querySelectorAll('input[type="number"]'), ...sharedFields].find(field =>
-    (advanced || !advancedPanel.contains(field)) && !field.validity.valueMissing && !field.validity.valid);
-  byId('pv-loop-error').textContent = invalid
-    ? invalid.labels[0].textContent + '. ' + invalid.validationMessage : error;
-  if (!basic) return {statuses: ['Enter both LV volumes to start.']};
+  const relevantFields = [...pvForm.querySelectorAll('input[type="number"]'), ...sharedFields];
+  if (advanced) relevantFields.push(...advancedForm.querySelectorAll('input[type="number"]'));
+  const invalid = relevantFields.find(field => !field.validity.valueMissing && !field.validity.valid);
+  const validationError = invalid ? invalid.labels[0].textContent + '. ' + invalid.validationMessage : error;
+  if (!basic) return {validationError, statuses: ['Enter both LV volumes in Basic analysis to start.']};
 
   const notes = [...patientNotes, disclaimer];
   const pressureSource = byId('pv-pressure-source').value;
@@ -152,7 +155,7 @@ function patientAnalysis(advanced) {
   if (edpvr && patientLoop) patientLoop.mvoPressure = edpvr.pressureAt(patientLoop.esv);
   const mode = advanced ? 'Advanced single-beat' : 'Basic patient analysis';
   return {
-    mode, notes, statuses, rows: rowsFor(basic, input, source, chen, klotz), loop: patientLoop,
+    mode, notes, statuses, validationError, rows: rowsFor(basic, input, source, chen, klotz), loop: patientLoop,
     options: {espvr: chen, edpvr, lvedpSource: source}
   };
 }
@@ -223,46 +226,53 @@ function mountResults(container, label) {
   };
 }
 
-const patientView = byId('pv-patient-view');
-const showPatient = mountResults(patientView, 'Calculated parameters');
-const showSimulation = mountResults(byId('pv-simulation-view'), 'Simulated parameters');
-const status = byId('pv-status');
+const basicView = byId('pv-patient-view');
+const advancedView = byId('pv-advanced-view');
+const basicResult = mountResults(basicView, 'Calculated parameters');
+const advancedResult = mountResults(advancedView, 'Single-beat analysis results');
+const simulationResult = mountResults(byId('pv-simulation-view'), 'Simulated parameters');
+const patientViews = [
+  {section: basicPanel, advanced: false, status: byId('pv-status'), error: byId('pv-loop-error'), render: basicResult},
+  {section: advancedPanel, advanced: true, status: byId('pv-advanced-status'), error: byId('pv-advanced-error'), render: advancedResult}
+];
 
 function updatePatient() {
-  if (!panel.open) return;
-  const analysis = patientAnalysis(advancedPanel.open);
-  status.replaceChildren();
-  for (const text of analysis.statuses) element(status, 'span', text);
-  showPatient(analysis);
+  for (const view of patientViews) {
+    if (!view.section.open) continue;
+    const analysis = patientAnalysis(view.advanced);
+    view.error.textContent = analysis.validationError;
+    view.status.replaceChildren();
+    for (const text of analysis.statuses) element(view.status, 'span', text);
+    view.render(analysis);
+  }
 }
 
 function updateSimulation() {
-  if (panel.open && educationPanel.open) showSimulation(simulationAnalysis());
+  if (educationPanel.open) simulationResult(simulationAnalysis());
 }
 
-for (const form of [patientForm, pvForm]) form.addEventListener('input', updatePatient);
+for (const form of [patientForm, pvForm, advancedForm]) form.addEventListener('input', updatePatient);
 simulation.addEventListener('input', updateSimulation);
-for (const form of [pvForm, simulation]) form.addEventListener('submit', event => event.preventDefault());
-panel.addEventListener('toggle', () => {
-  updatePatient();
-  updateSimulation();
-});
+for (const form of [pvForm, advancedForm, simulation]) form.addEventListener('submit', event => event.preventDefault());
+basicPanel.addEventListener('toggle', updatePatient);
 advancedPanel.addEventListener('toggle', updatePatient);
 educationPanel.addEventListener('toggle', updateSimulation);
 preset.addEventListener('input', selectPreset);
 for (const {slider} of simulationFields.values()) slider.addEventListener('input', () => { preset.value = 'custom'; });
 patientForm.addEventListener('reset', () => {
   pvForm.reset();
+  advancedForm.reset();
   simulation.reset();
-  advancedPanel.open = educationPanel.open = false;
+  basicPanel.open = advancedPanel.open = educationPanel.open = false;
   selectPreset();
-  requestAnimationFrame(updatePatient);
 });
 const methodology = panel.querySelector('.pv-method');
 let methodologyWasOpen = false;
 window.addEventListener('beforeprint', () => {
   methodologyWasOpen = methodology.open;
-  if (panel.open && (!patientView.querySelector('.pv-results').hidden || educationPanel.open)) methodology.open = true;
+  const showingPatientResults = (basicPanel.open && !basicView.querySelector('.pv-results').hidden)
+    || (advancedPanel.open && !advancedView.querySelector('.pv-results').hidden);
+  if (showingPatientResults || educationPanel.open) methodology.open = true;
 });
 window.addEventListener('afterprint', () => { methodology.open = methodologyWasOpen; });
 window.addEventListener('pageshow', () => {

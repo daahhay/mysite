@@ -18,11 +18,11 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag, items):
         attrs = dict(items)
         self.elements.append((tag, attrs, tuple(self.stack)))
-        if tag in ('form', 'details'):
+        if tag in ('form', 'details', 'section'):
             self.stack.append(attrs.get('id'))
 
     def handle_endtag(self, tag):
-        if tag in ('form', 'details'):
+        if tag in ('form', 'details', 'section'):
             self.stack.pop()
 
 
@@ -40,18 +40,26 @@ class PVIntegrationTests(unittest.TestCase):
             page = PageParser(route).elements
             by_id = {attrs['id']: (tag, attrs, parents) for tag, attrs, parents in page if 'id' in attrs}
             order = [attrs.get('id') for _, attrs, _ in page]
-            self.assertLess(order.index('echo-calculate'), order.index('pv-analysis'))
-            self.assertLess(order.index('pv-analysis'), order.index('calculator-result'))
-            self.assertLess(order.index('pv-lvedp'), order.index('pv-advanced'))
-            self.assertLess(order.index('pv-advanced'), order.index('pv-education'))
-            self.assertNotIn('open', by_id['pv-analysis'][1])
+            pv_sections = ('pv-basic', 'pv-advanced', 'pv-education')
+            self.assertEqual(
+                sorted(pv_sections, key=order.index), list(pv_sections),
+            )
+            for section in pv_sections:
+                tag, attrs, ancestors = by_id[section]
+                self.assertEqual(tag, 'details')
+                self.assertNotIn('open', attrs)
+                self.assertEqual(ancestors, ('pv-analysis',))
+                self.assertLess(order.index(section), order.index('echo-calculate'))
+            self.assertLess(order.index('echo-calculate'), order.index('calculator-result'))
+            self.assertEqual(by_id['echo-calculate'][1]['form'], 'calculator-form')
+            self.assertNotIn('calculator-form', by_id['echo-calculate'][2])
             self.assertEqual(by_id['pv-simulation'][2], ('pv-analysis', 'pv-education'))
             self.assertEqual(by_id['field-sbp'][2], ('calculator-form',))
             for key in ('edv', 'esv', 'lvedp', 'pep', 'lvet'):
                 _, attrs, parents = by_id['pv-' + key]
-                expected = ('pv-analysis', 'pv-loop-form')
+                expected = ('pv-analysis', 'pv-basic', 'pv-loop-form')
                 if key in ('pep', 'lvet'):
-                    expected += ('pv-advanced',)
+                    expected = ('pv-analysis', 'pv-advanced', 'pv-advanced-form')
                 self.assertEqual(parents, expected)
                 self.assertNotIn('required', attrs)
             outputs = [attrs for _, attrs, _ in page if attrs.get('class') == 'pv-results']

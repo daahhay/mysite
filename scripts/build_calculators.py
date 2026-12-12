@@ -134,13 +134,17 @@ def build_calculators(root, output, frame):
         refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])}</a></li>' for r in d['references'])
         payload=json.dumps(d,ensure_ascii=False).replace('<','\\u003c')
         analysis = pv_analysis if d['slug'] == 'echocardiography-hemodynamics' else ''
-        result_button = ' id="echo-calculate"' if analysis else ''
+        result_button = '<button type="submit" class="calculate-button">Calculate result</button>'
+        form_button = '' if analysis else result_button
+        external_button = result_button.replace(
+            '<button', '<button id="echo-calculate" form="calculator-form"', 1
+        ) if analysis else ''
         body=f'''<a class="back-link" href="/calculators/">← All calculators</a>
 <section class="calculator-heading"><div class="eyebrow">{esc(" · ".join(areas_by_slug[d["slug"]]))}</div><h1>{esc(d["title"])}</h1><p>{esc(d["summary"])}</p></section>
 <p class="clinical-note">{esc(d["note"])}</p>
 <div class="calculator-layout"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">Complete each required input. Results are calculated in this browser.</p>
-{''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p><button type="submit" class="calculate-button"{result_button}>Calculate result</button></form>
-{analysis}
+{''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p>{form_button}</form>
+{analysis}{external_button}
 <aside class="result-panel" aria-label="Calculator result"><div id="calculator-result" aria-live="polite"><span class="eyebrow">RESULT</span><h2>Ready when you are.</h2><p>Enter patient information and select Calculate result.</p></div></aside></div>
 <section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>
 <script type="application/json" id="calculator-definition">{payload}</script><noscript><p>Enable JavaScript to calculate results.</p></noscript>'''
