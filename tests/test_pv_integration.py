@@ -49,20 +49,18 @@ class PVIntegrationTests(unittest.TestCase):
                 self.assertEqual(tag, 'details')
                 self.assertNotIn('open', attrs)
                 self.assertEqual(ancestors, ('pv-analysis',))
-                self.assertLess(order.index(section), order.index('echo-calculate'))
-            calculate_index = order.index('echo-calculate')
-            above_button = page[order.index('pv-analysis') + 1:calculate_index]
-            self.assertEqual([attrs.get('id') for tag, attrs, _ in above_button if tag == 'details'],
-                             list(pv_sections))
-            self.assertLess(calculate_index, order.index('calculator-result'))
+                self.assertLess(order.index(section), order.index('calculator-result'))
+            self.assertEqual([attrs.get('id') for tag, attrs, parents in page
+                              if tag == 'details' and 'pv-analysis' in parents], list(pv_sections))
+            self.assertFalse(any(tag == 'button' and attrs.get('type') == 'submit' for tag, attrs, _ in page))
+            other_page = PageParser(root / 'pesi/index.html').elements
+            self.assertTrue(any(tag == 'button' and attrs.get('type') == 'submit' for tag, attrs, _ in other_page))
             methodology_index = next(index for index, (_, attrs, _) in enumerate(page) if attrs.get('class') == 'pv-method')
             for result in ('calculator-result', 'pv-patient-view', 'pv-simulation-view'):
                 self.assertEqual(by_id[result][2], ('Calculator result',))
                 self.assertLess(order.index(result), methodology_index)
             for result in ('pv-patient-view', 'pv-simulation-view'):
                 self.assertIn('hidden', by_id[result][1])
-            self.assertEqual(by_id['echo-calculate'][1]['form'], 'calculator-form')
-            self.assertNotIn('calculator-form', by_id['echo-calculate'][2])
             self.assertEqual(by_id['pv-simulation'][2], ('pv-analysis', 'pv-education'))
             self.assertEqual(by_id['field-sbp'][2], ('calculator-form',))
             for key in ('edv', 'esv', 'lvedp', 'pep', 'lvet'):

@@ -10,7 +10,6 @@
 }
 .pv-analysis, .pv-method { background: var(--pv-surface); }
 .calculator-layout--echo { row-gap: 18px; }
-.calculator-layout--echo > #echo-calculate { margin: 0; }
 .calculator-layout--echo > .result-panel { padding: clamp(16px, 2.5vw, 28px); }
 @media (min-width: 851px) {
   .calculator-layout--echo {
@@ -19,7 +18,7 @@
   }
   .calculator-layout--echo > .result-panel {
     grid-column: 2;
-    grid-row: 1 / 4;
+    grid-row: 1 / 3;
     max-height: calc(100dvh - 50px);
     overflow-y: auto;
     scrollbar-gutter: stable;

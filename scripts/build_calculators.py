@@ -135,11 +135,7 @@ def build_calculators(root, output, frame):
         refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])}</a></li>' for r in d['references'])
         payload=json.dumps(d,ensure_ascii=False).replace('<','\\u003c')
         analysis = pv_analysis if d['slug'] == 'echocardiography-hemodynamics' else ''
-        result_button = '<button type="submit" class="calculate-button">Calculate result</button>'
-        form_button = '' if analysis else result_button
-        external_button = result_button.replace(
-            '<button', '<button id="echo-calculate" form="calculator-form"', 1
-        ) if analysis else ''
+        form_button = '' if analysis else '<button type="submit" class="calculate-button">Calculate result</button>'
         layout_class = 'calculator-layout calculator-layout--echo' if analysis else 'calculator-layout'
         form_hint = ('Results update as you enter measurements in this browser.' if analysis else
                      'Complete each required input. Results are calculated in this browser.')
@@ -154,7 +150,7 @@ def build_calculators(root, output, frame):
 <p class="clinical-note">{esc(d["note"])}</p>
 <div class="{layout_class}"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">{form_hint}</p>
 {''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p>{form_button}</form>
-{analysis}{external_button}
+{analysis}
 <aside class="result-panel" aria-label="Calculator result"><div id="calculator-result" aria-live="polite"><span class="eyebrow">RESULT</span><h2>Ready when you are.</h2><p>{result_hint}</p></div>{pv_results}</aside></div>
 {methodology}<section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>
 <script type="application/json" id="calculator-definition">{payload}</script><noscript><p>Enable JavaScript to calculate results.</p></noscript>'''
