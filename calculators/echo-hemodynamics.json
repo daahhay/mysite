@@ -420,7 +420,7 @@
     "slug": "echocardiography-hemodynamics",
     "title": "Echocardiography Hemodynamics",
     "category": "Echocardiography",
-    "summary": "Calculate arterial pressure, forward flow, cardiac power, vascular resistance, IVC indices and filling pressure estimates. Add LV volumes and end-diastolic pressure for an optional pressure–volume (PV) loop.",
+    "summary": "Calculate arterial pressure, forward flow, cardiac power, vascular resistance, IVC indices and filling pressure estimates. Add LV volumes and end-diastolic pressure for an optional pressure-volume (PV) loop.",
     "fields": [
       {
         "id": "sbp",

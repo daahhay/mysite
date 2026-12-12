@@ -41,7 +41,7 @@ function lvMassGeometry(v) {
     indexed.toFixed(2), 'g/m² · LV mass index');
 }
 
-function lvotFlow(v) {
+export function lvotFlow(v) {
   const area = lvotArea(v.lvot_d);
   const strokeVolume = area * v.lvot_vti;
   const output = strokeVolume * v.hr / 1000;
@@ -62,6 +62,12 @@ function strokeVolume(v) {
     metrics, output.toFixed(2), 'L/min');
 }
 
+export function mitralFilling(v) {
+  const averageEPrime = (v.e_lat + v.e_sep) / 2;
+  const averageRatio = v.e_vel / averageEPrime;
+  return {averageEPrime, averageRatio, pcwp: 1.24 * averageRatio + 1.9};
+}
+
 function echoHemodynamicsSummary(v) {
   const {area, strokeVolume, output} = lvotFlow(v);
   const map = (v.sbp + 2 * v.dbp) / 3;
@@ -72,8 +78,7 @@ function echoHemodynamicsSummary(v) {
   const cardiacIndex = output / v.bsa;
   const referenceOutput = 2.2 * v.bsa;
   const pressureGradient = map - rap;
-  const averageEPrime = (v.e_lat + v.e_sep) / 2;
-  const averageRatio = v.e_vel / averageEPrime;
+  const {averageEPrime, averageRatio, pcwp} = mitralFilling(v);
   return result('Doppler hemodynamic summary',
     'The reference cardiac output is an illustrative comparison. Estimated filling pressures and resistance depend on the quality of the input measurements and the clinical context.',
     [
@@ -110,7 +115,7 @@ function echoHemodynamicsSummary(v) {
         measurement('E/e′ (septal)', v.e_vel / v.e_sep),
         measurement('E/e′ (lateral)', v.e_vel / v.e_lat),
         measurement('E/e′ (average)', averageRatio),
-        measurement('Estimated pulmonary capillary wedge pressure (PCWP)', 1.24 * averageRatio + 1.9, 'mmHg')
+        measurement('Estimated pulmonary capillary wedge pressure (PCWP)', pcwp, 'mmHg')
       ])
     ]);
 }

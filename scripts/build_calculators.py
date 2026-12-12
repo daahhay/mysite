@@ -14,6 +14,7 @@ CALCULATOR_ASSETS = (
     'echo-hemodynamics.mjs', 'pressure-hemodynamics.mjs', 'ecg-syncope.mjs',
     'risk-models.mjs', 'clinical-tools-2026.mjs', 'acute-2026.mjs',
     'cardio-2026.mjs', 'ecmo-calculators.mjs', 'pv-loop.mjs', 'pv-loop-ui.js', 'pv-loop-chart.mjs',
+    'pv-mechanics.mjs', 'pv-simulation.mjs', 'pv-exports.mjs', 'pv-analysis.css',
 )
 
 def build_calculators(root, output, frame):
@@ -31,22 +32,6 @@ def build_calculators(root, output, frame):
         shutil.copy2(source / name, target / name)
     def esc(value):
         return html.escape(str(value),quote=True)
-    def pv_loop_inputs():
-        controls = []
-        for name, label, unit, minimum, maximum in [
-            ('edv', 'LV end-diastolic volume', 'mL', 0.1, 1500),
-            ('esv', 'LV end-systolic volume', 'mL', 0.1, 1500),
-            ('lvedp', 'LV end-diastolic pressure', 'mmHg', 0, 150),
-        ]:
-            controls.append(f'''<div class="field"><label for="pv-{name}">{label}</label>
-<div class="number-control"><input id="pv-{name}" name="{name}" form="pv-loop-form" type="number"
- min="{minimum}" max="{maximum}" step="any" inputmode="decimal" aria-describedby="pv-guide pv-unit-{name}"><span id="pv-unit-{name}">{unit}</span></div></div>''')
-        return f'''<details class="pv-loop-inputs" id="pv-loop-inputs" hidden>
-<summary>LV pressure–volume loop <small>Optional</small></summary>
-<p class="field-help" id="pv-guide">Use the cuff pressures above and enter all three measurements to see the loop. Use LV volumes from the same beat and a measured or independently estimated LV end-diastolic pressure.</p>
-{''.join(controls)}
-<p class="form-error" id="pv-loop-error" role="status"></p>
-<div id="pv-loop-output" aria-live="polite" hidden></div></details>'''
     def select(field, attributes=''):
         required = '' if field.get('optional') else ' required'
         empty_option = ''
@@ -66,7 +51,10 @@ def build_calculators(root, output, frame):
         footer = ('<span>Clinical tools · References on each calculator</span>' if slug else
                   '<a href="https://app.pagescms.org/github/daahhay/mysite/main/collection/calculator_areas">Manage clinical areas</a>')
         rendered = rendered.replace('<a href="/blog/edit/">Manage blog</a>', footer)
+        if slug == 'echocardiography-hemodynamics':
+            rendered = rendered.replace('</head>', '<link rel="stylesheet" href="/calculators/pv-analysis.css"></head>')
         return rendered.replace('</body>','<script type="module" src="/calculators/app.js"></script></body>')
+    pv_analysis = (source / 'pv-analysis.html').read_text(encoding='utf-8')
     rows = []
     counts = {}
     for i, d in enumerate(definitions, start=1):
@@ -130,8 +118,6 @@ def build_calculators(root, output, frame):
                     suffix = f'<span>{esc(f["unit"])}</span>'
                 control=f'<label for="field-{f["id"]}">{esc(f["label"])}</label>{hint}<div class="number-control"><input id="field-{f["id"]}" name="{f["id"]}" type="number" min="{f["min"]}" max="{f["max"]}" step="{f["step"]}" inputmode="decimal"{required}{described}>{suffix}</div>'
                 fields.append(f'<div class="field" data-field="{f["id"]}">'+control+'</div>')
-                if d['slug'] == 'echocardiography-hemodynamics' and f['id'] == 'dbp':
-                    fields.append(pv_loop_inputs())
             elif f.get('type')=='select':
                 fields.append(f'<div class="field" data-field="{f["id"]}"><label for="field-{f["id"]}">{esc(f["label"])}</label>{hint}{select(f, described)}</div>')
             else:
@@ -147,16 +133,16 @@ def build_calculators(root, output, frame):
                 fields.append(f'<fieldset class="field" data-field="{f["id"]}"><legend>{esc(f["label"])}</legend>{hint}<div class="{group}">{"".join(options)}</div></fieldset>')
         refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])}</a></li>' for r in d['references'])
         payload=json.dumps(d,ensure_ascii=False).replace('<','\\u003c')
-        # Separate form ownership keeps optional loop measurements out of Doppler summary validation.
-        pv_form = '<form id="pv-loop-form" hidden novalidate></form>' if d['slug'] == 'echocardiography-hemodynamics' else ''
-        pv_script = '<script type="module" src="/calculators/pv-loop-ui.js"></script>' if pv_form else ''
+        analysis = pv_analysis if d['slug'] == 'echocardiography-hemodynamics' else ''
+        result_button = ' id="echo-calculate"' if analysis else ''
         body=f'''<a class="back-link" href="/calculators/">← All calculators</a>
 <section class="calculator-heading"><div class="eyebrow">{esc(" · ".join(areas_by_slug[d["slug"]]))}</div><h1>{esc(d["title"])}</h1><p>{esc(d["summary"])}</p></section>
-<p class="clinical-note">{esc(d["note"])}</p>{pv_form}
+<p class="clinical-note">{esc(d["note"])}</p>
 <div class="calculator-layout"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">Complete each required input. Results are calculated in this browser.</p>
-{''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p><button type="submit" class="calculate-button">Calculate result</button></form>
+{''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p><button type="submit" class="calculate-button"{result_button}>Calculate result</button></form>
+{analysis}
 <aside class="result-panel" aria-label="Calculator result"><div id="calculator-result" aria-live="polite"><span class="eyebrow">RESULT</span><h2>Ready when you are.</h2><p>Enter patient information and select Calculate result.</p></div></aside></div>
 <section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>
-<script type="application/json" id="calculator-definition">{payload}</script>{pv_script}<noscript><p>Enable JavaScript to calculate results.</p></noscript>'''
+<script type="application/json" id="calculator-definition">{payload}</script><noscript><p>Enable JavaScript to calculate results.</p></noscript>'''
         folder=target/d['slug'];folder.mkdir()
         (folder/'index.html').write_text(page(d['title'],d['slug'],body))

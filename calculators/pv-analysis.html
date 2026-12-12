@@ -1,0 +1,104 @@
+<details class="pv-analysis" id="pv-analysis" hidden>
+  <summary><h2>LV Pressure-Volume Analysis &amp; Ventriculoarterial Coupling</h2> <span class="muted">Optional</span></summary>
+  <div class="pv-content">
+    <h3 class="pv-section-heading no-print">Basic analysis</h3>
+    <form id="pv-loop-form" class="pv-fields no-print" novalidate>
+      <p class="pv-full muted">Enter echo volumes to start. The analysis uses blood pressure, heart rate, body surface area and Doppler measurements from the <a href="#calculator-form">patient inputs above</a> when available.</p>
+      <div class="field">
+        <label for="pv-edv">LV end-diastolic volume (LVEDV)</label>
+        <p class="field-help" id="pv-edv-help">Use biplane Simpson or 3D echo at end diastole. Avoid apical foreshortening.</p>
+        <div class="number-control"><input id="pv-edv" name="edv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-edv-help"><span>mL</span></div>
+      </div>
+      <div class="field">
+        <label for="pv-esv">LV end-systolic volume (LVESV)</label>
+        <p class="field-help" id="pv-esv-help">Use the smallest cavity volume. Match the imaging method and beat used for LVEDV.</p>
+        <div class="number-control"><input id="pv-esv" name="esv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-esv-help"><span>mL</span></div>
+      </div>
+      <div class="field">
+        <label for="pv-lvedp">LV end-diastolic pressure (LVEDP)</label>
+        <p class="field-help" id="pv-lvedp-help">Optional. Use LV pressure at end diastole from a catheter trace or enter an independently obtained estimate and identify its source.</p>
+        <div class="number-control"><input id="pv-lvedp" name="lvedp" type="number" min="0" max="150" step="any" inputmode="decimal" aria-describedby="pv-lvedp-help"><span>mmHg</span></div>
+      </div>
+      <div class="field">
+        <label for="pv-pressure-source">LVEDP source</label>
+        <select id="pv-pressure-source">
+          <option value="">Source unspecified</option>
+          <option value="measured">Catheter measurement</option>
+          <option value="estimated">Independent estimate</option>
+        </select>
+      </div>
+      <label class="pv-full pv-reference">
+        <input type="checkbox" id="pv-valve-limitation"> Significant valve disease or LV outflow obstruction
+      </label>
+      <details id="pv-advanced" class="pv-disclosure pv-full">
+        <summary>Advanced single-beat analysis</summary>
+        <div class="pv-fields">
+          <div class="field">
+            <label for="pv-pep">Pre-ejection period (PEP)</label>
+            <p class="field-help" id="pv-pep-help">On an ECG-gated LVOT pulsed-wave Doppler trace, measure from the ECG R wave to the onset of aortic flow.</p>
+            <div class="number-control"><input id="pv-pep" name="pep" type="number" min="1" max="400" step="any" inputmode="decimal" aria-describedby="pv-pep-help"><span>ms</span></div>
+          </div>
+          <div class="field">
+            <label for="pv-lvet">LV ejection time (LVET)</label>
+            <p class="field-help" id="pv-lvet-help">Measure from the onset to the end of aortic flow on the same Doppler beat.</p>
+            <div class="number-control"><input id="pv-lvet" name="lvet" type="number" min="1" max="700" step="any" inputmode="decimal" aria-describedby="pv-lvet-help"><span>ms</span></div>
+          </div>
+        </div>
+      </details>
+    </form>
+    <p class="form-error" id="pv-loop-error" role="status"></p>
+    <p class="field-help" id="pv-status"></p>
+    <div id="pv-patient-view"></div>
+    <p id="pv-disclaimer" class="clinical-note">This pressure-volume analysis represents a noninvasive model-based estimation derived from echocardiographic and hemodynamic measurements. It is not equivalent to invasive conductance catheter pressure-volume analysis and should not be used as a standalone diagnostic or therapeutic decision-making tool.</p>
+    <details id="pv-education" class="pv-disclosure">
+      <summary>Educational simulation</summary>
+      <form id="pv-simulation" class="pv-fields no-print">
+        <p class="pv-full muted">Illustrative physiology. Presets describe modeled changes in mechanics and do not define diagnostic criteria. Patient inputs are kept separate.</p>
+        <label for="pv-preset">Preset <select id="pv-preset"></select></label>
+        <label class="pv-reference"><input type="checkbox" id="pv-reference"> Overlay the normal LV reference</label>
+        <div id="pv-sliders" class="pv-sliders pv-full"></div>
+      </form>
+      <div id="pv-simulation-view"></div>
+    </details>
+    <template id="pv-result-template">
+      <div class="pv-results" hidden>
+        <div data-pv-metrics></div>
+        <div data-pv-plot></div>
+      </div>
+      <div class="pv-actions no-print" aria-label="Export analysis" hidden>
+        <button type="button" data-export="svg">Export SVG</button>
+        <button type="button" data-export="png">Export high-resolution PNG</button>
+        <button type="button" data-export="csv">Export CSV</button>
+        <button type="button" data-export="copy">Copy summary</button>
+        <button type="button" data-export="print">Print results</button>
+        <p class="field-help pv-full" data-pv-export-status role="status"></p>
+      </div>
+    </template>
+    <details class="pv-method">
+      <summary>Methodology, Equations &amp; References</summary>
+      <h3>Basic analysis</h3>
+      <p>SV = LVEDV − LVESV. LVEF = 100 × SV ÷ LVEDV. Estimated P<sub>es</sub> = 0.9 × SBP. The plotted effective arterial elastance is E<sub>a</sub> = P<sub>es</sub> ÷ volumetric SV. Its line connects the end-systolic point to zero pressure at LVEDV. Volumetric CO = SV × HR ÷ 1000. CI = CO ÷ BSA. Indexed LV volumes and SV are divided by BSA.</p>
+      <p>Forward Doppler SV uses LVOT area × VTI. The difference is volumetric SV minus forward Doppler SV. A large discrepancy can reflect regurgitation, differences in the beats sampled, or measurement variability. The 20% comparison flag is a prompt to check measurements. Estimated PCWP comes from the calculator’s average E/e′ and is displayed separately from LVEDP.</p>
+      <h3>Chen single-beat E<sub>es</sub></h3>
+      <p>t<sub>Nd</sub> = PEP ÷ (PEP + LVET). E<sub>Nd(avg)</sub> is the seventh-degree polynomial in t<sub>Nd</sub> from Chen et al., with coefficients in ascending order: 0.35695, −7.2266, 74.249, −307.39, 684.54, −856.92, 571.95, −159.1. E<sub>Nd(est)</sub> = 0.0275 − 0.165 × LVEF (fraction) + 0.3656 × DBP ÷ P<sub>es</sub> + 0.515 × E<sub>Nd(avg)</sub>.</p>
+      <p>E<sub>es</sub> = (DBP − E<sub>Nd(est)</sub> × P<sub>es</sub>) ÷ (E<sub>Nd(est)</sub> × forward Doppler SV). ESPVR is P = E<sub>es</sub> × (V − V<sub>0</sub>), with the intercept estimated from LVESV − P<sub>es</sub> ÷ E<sub>es</sub>. Both the Doppler and the volumetric E<sub>a</sub>/E<sub>es</sub> ratios are labeled by SV method.</p>
+      <h3>Klotz single-beat EDPVR</h3>
+      <p>The original single-point power law uses LVEDV and an explicitly sourced LVEDP. The zero-pressure volume estimate V<sub>0,d</sub> = LVEDV × (0.6 − 0.006 × LVEDP) is distinct from the systolic intercept. V<sub>30</sub> = V<sub>0,d</sub> + (LVEDV − V<sub>0,d</sub>) ÷ (LVEDP ÷ 28.2)<sup>1/2.79</sup>. β = ln(LVEDP ÷ 30) ÷ ln(LVEDV ÷ V<sub>30</sub>) and α = LVEDP ÷ LVEDV<sup>β</sup>. The curve is P = α × V<sup>β</sup>. The calculator draws the curve through the entered point and up to V₃₀. It limits LVEDP to above 0 and at or below 28 mmHg because the original fit becomes unstable near 30 mmHg.</p>
+      <h3>Loop and model limitations</h3>
+      <p>The patient plot uses DBP at approximate aortic opening, SBP as peak pressure, and estimated P<sub>es</sub> at aortic closure. The model illustrates pressure between these points and assumes constant volume during the isovolumetric phases. Significant aortic stenosis or LV outflow obstruction invalidates cuff-based LV pressure estimates. Significant regurgitation can eliminate isovolumetric phases. In mitral stenosis and other conditions that alter filling, LVEDP and PCWP can differ substantially. Arrhythmias, beat-to-beat variability, and discordant measurements limit both single-beat models.</p>
+      <p>Stroke work, potential energy, pressure-volume area, SW/PVA and external mechanical power are unavailable from these schematic curves. Waveform-based studies use information across the cardiac cycle. SW/PVA describes a mechanical energy ratio, whereas metabolic efficiency requires an estimate of energy consumed by the myocardium.</p>
+      <h3>Educational model</h3>
+      <p>The educational model solves the intersection of a linear ESPVR and the arterial elastance line. It uses a fixed systolic intercept of 10 mL and a passive cubic pressure-volume curve with adjustable compliance at 120 mL. Simulated heart rate changes output without changing the modeled beat. The model places peak pressure at P<sub>es</sub> ÷ 0.9 and aortic opening at 0.7 × P<sub>es</sub> + 0.3 × LVEDP. These pressure landmarks are illustrative.</p>
+      <ul>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/11738311/">Chen et al. Noninvasive single-beat determination of LV end-systolic elastance. JACC, 2001.</a></li>
+        <li><a href="https://journals.physiology.org/doi/full/10.1152/ajpheart.01240.2005">Klotz et al. Single-beat estimation of the end-diastolic pressure-volume relationship. Am J Physiol Heart Circ Physiol, 2006.</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2001291/">Lam et al. Appendix on the Klotz fit near 30 mmHg. Circulation, 2007.</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4959042/">Green et al. Echo assessment of pressure-volume relations in heart failure and valve disease. Minerva Cardioangiol, 2011.</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/40412539/">Hammersboen et al. Noninvasive pressure-volume analysis by 3D echocardiography. JASE, 2025.</a></li>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/40621888/">Pedrizzetti et al. Noninvasive LV performance assessment in the WASE study. Eur Heart J Cardiovasc Imaging, 2025.</a></li>
+        <li><a href="https://doi.org/10.1152/ajpheart.1983.245.5.H773">Sunagawa et al. LV interaction with arterial load. Am J Physiol, 1983.</a></li>
+      </ul>
+    </details>
+  </div>
+</details>
+<script type="module" src="/calculators/pv-loop-ui.js"></script>
