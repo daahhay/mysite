@@ -86,6 +86,39 @@ assert.equal(rap({ivc_exp: 22, ivc_insp: 12}), '15 mmHg');
 const absentWaves = values(summary({...summaryInput, ivc_insp: 0, a_vel: 0}));
 assert.match(absentWaves['IVC distensibility index'], /Unavailable/);
 assert.match(absentWaves['E/A ratio'], /Unavailable/);
+
+assert.deepEqual(values(summary({})), {});
+assert.deepEqual(values(summary({sbp: 120, dbp: null})), {});
+assert.deepEqual(values(summary({sbp: 120, dbp: 80})), {
+  'Blood pressure': '120/80 mmHg',
+  'Mean arterial pressure (MAP)': '93.33 mmHg',
+  'Pulse pressure': '40.00 mmHg'
+});
+assert.deepEqual(values(summary({lvot_d: 20})), {'LVOT cross-sectional area': '3.14 cm²'});
+assert.deepEqual(values(summary({lvot_d: 20, lvot_vti: 20, hr: null, bsa: 1.8})), {
+  'LVOT cross-sectional area': '3.14 cm²',
+  'Stroke volume (SV)': '62.83 mL',
+  'Stroke volume index (SVi)': '34.91 mL/m²',
+  'Reference CO at CI 2.2': '3.96 L/min'
+});
+assert.deepEqual(values(summary({e_vel: 90, a_vel: null, e_sep: 8})), {
+  'Mitral E velocity': '90.00 cm/s',
+  'E/e′ (septal)': '11.25'
+});
+assert.deepEqual(values(summary({a_vel: 0})), {'Mitral A velocity': '0.00 cm/s'});
+assert.deepEqual(values(summary({ivc_exp: 20, ivc_insp: null})), {});
+assert.match(values(summary({ivc_exp: 20, ivc_insp: 0}))['IVC distensibility index'], /Unavailable/);
+assert.deepEqual(values(summary({lvot_d: -20, lvot_vti: Infinity, bsa: 0, e_vel: '90', a_vel: -1})), {});
+const inconsistent = values(summary({...summaryInput, sbp: 75, ivc_insp: 21}));
+assert.equal(inconsistent['Cardiac output (CO)'], '4.40 L/min');
+assert.equal(inconsistent['Estimated pulmonary capillary wedge pressure (PCWP)'], '14.30 mmHg');
+for (const label of [
+  'Blood pressure', 'Pulse pressure', 'Mean arterial pressure (MAP)', 'Estimated right atrial pressure (RAP)',
+  'Cardiac power output (CPO)', 'Systemic vascular resistance (SVR)'
+]) assert.ok(!(label in inconsistent), label);
+
+assert.equal(validateEchoHemodynamics('echocardiography-hemodynamics', {sbp: null, dbp: 80}), '');
+assert.equal(validateEchoHemodynamics('echocardiography-hemodynamics', {ivc_exp: null, ivc_insp: 8}), '');
 assert.match(validateEchoHemodynamics('echocardiography-hemodynamics', {...summaryInput, sbp: 75}), /systolic pressure/i);
 assert.match(validateEchoHemodynamics('echocardiography-hemodynamics', {...summaryInput, ivc_insp: 21}), /IVC diameter/);
-console.log('Passed eight echo/hemodynamics calculators, including all 25 composite output values.');
+console.log('Passed eight echo/hemodynamics calculators, including complete and partial composite outputs.');

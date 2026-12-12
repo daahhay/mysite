@@ -1,4 +1,4 @@
-import {calculate, fieldApplies, validate} from './engine.mjs?v=clinical-tools-2026-1';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=echo-live-results-1';
 
 const normalize = text => text.normalize('NFKD').toLowerCase()
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
@@ -128,6 +128,11 @@ if (form) {
   const result = document.querySelector('#calculator-result');
   const error = document.querySelector('#form-error');
   const initial = result.innerHTML;
+  const liveEcho = definition.slug === 'echocardiography-hemodynamics';
+  const partialDefinition = liveEcho ? {
+    ...definition,
+    fields: definition.fields.map(field => ({...field, optional: true}))
+  } : null;
   const add = (parent, tag, text, className) => {
     const element = document.createElement(tag);
     element.textContent = text;
@@ -159,26 +164,22 @@ if (form) {
         values.qt_unit ? 'small boxes' : 'ms';
     }
   }
-  syncFields();
-  form.addEventListener('input', event => {
-    if (event.target.form !== form) return;
-    syncFields();
-    clear();
-  });
-  form.addEventListener('reset', () => {clear(); requestAnimationFrame(syncFields);});
-  form.addEventListener('submit', event => {
-    event.preventDefault();
+  function updateEcho() {
     const values = readValues();
-    const message = validate(definition, values);
-    if (message || !form.checkValidity()) {
-      result.innerHTML = initial;
-      error.textContent = message || 'Check the highlighted inputs.';
-      form.reportValidity();
-      error.focus();
-      return;
+    let inputError = '';
+    for (const field of definition.fields) {
+      const control = form.elements.namedItem(field.id);
+      if (control.validity.valid || control.validity.valueMissing) continue;
+      values[field.id] = null;
+      inputError ||= field.label + '. ' + control.validationMessage;
     }
+    const message = inputError || validate(partialDefinition, values);
+    if (error.textContent !== message) error.textContent = message;
     const answer = calculate(definition.slug, values);
-    error.textContent = '';
+    if (answer.metrics.length) renderResult(answer);
+    else if (result.innerHTML !== initial) result.innerHTML = initial;
+  }
+  function renderResult(answer) {
     result.replaceChildren();
     add(result,'span', answer.incomplete ? 'DOCUMENTED RESULT' : 'RESULT','eyebrow');
     if (answer.score != null) {
@@ -236,11 +237,41 @@ if (form) {
       }
       if (answer.probability) add(details,'p','Log odds = '+answer.logOdds.toFixed(6),'field-help');
     }
+  }
+
+  syncFields();
+  if (liveEcho) {
+    updateEcho();
+    window.addEventListener('pageshow', updateEcho);
+  }
+  form.addEventListener('input', event => {
+    if (event.target.form !== form) return;
+    syncFields();
+    if (liveEcho) updateEcho();
+    else clear();
+  });
+  form.addEventListener('reset', () => {clear(); requestAnimationFrame(syncFields);});
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (liveEcho) {
+      updateEcho();
+    } else {
+      const values = readValues();
+      const message = validate(definition, values);
+      if (message || !form.checkValidity()) {
+        result.innerHTML = initial;
+        error.textContent = message || 'Check the highlighted inputs.';
+        form.reportValidity();
+        error.focus();
+        return;
+      }
+      error.textContent = '';
+      renderResult(calculate(definition.slug, values));
+    }
+
     result.tabIndex = -1;
     result.focus({preventScroll:true});
-    const echoResultAboveViewport = definition.slug === 'echocardiography-hemodynamics' &&
-      result.getBoundingClientRect().top < 0;
-    if (matchMedia('(max-width: 850px)').matches || echoResultAboveViewport) {
+    if (liveEcho || matchMedia('(max-width: 850px)').matches) {
       const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
       result.scrollIntoView({behavior, block: 'start'});
     }

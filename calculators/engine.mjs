@@ -1,5 +1,5 @@
 import { clinicalScores, validateClinicalInput } from './clinical-scores.mjs?v=esc-icd-1';
-import { echoHemodynamics, validateEchoHemodynamics } from './echo-hemodynamics.mjs';
+import { echoHemodynamics, validateEchoHemodynamics } from './echo-hemodynamics.mjs?v=live-results-1';
 import { pressureHemodynamics, validatePressureHemodynamics } from './pressure-hemodynamics.mjs?v=dsi-interpretation-1';
 import { ecgSyncope } from './ecg-syncope.mjs';
 import { riskModels, validateRiskModel } from './risk-models.mjs?v=iabp-lab-units-1';

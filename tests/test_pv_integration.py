@@ -18,11 +18,11 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag, items):
         attrs = dict(items)
         self.elements.append((tag, attrs, tuple(self.stack)))
-        if tag in ('form', 'details', 'section'):
-            self.stack.append(attrs.get('id'))
+        if tag in ('form', 'details', 'section', 'aside'):
+            self.stack.append(attrs.get('id') or attrs.get('aria-label'))
 
     def handle_endtag(self, tag):
-        if tag in ('form', 'details', 'section'):
+        if tag in ('form', 'details', 'section', 'aside'):
             self.stack.pop()
 
 
@@ -50,7 +50,17 @@ class PVIntegrationTests(unittest.TestCase):
                 self.assertNotIn('open', attrs)
                 self.assertEqual(ancestors, ('pv-analysis',))
                 self.assertLess(order.index(section), order.index('echo-calculate'))
-            self.assertLess(order.index('echo-calculate'), order.index('calculator-result'))
+            calculate_index = order.index('echo-calculate')
+            above_button = page[order.index('pv-analysis') + 1:calculate_index]
+            self.assertEqual([attrs.get('id') for tag, attrs, _ in above_button if tag == 'details'],
+                             list(pv_sections))
+            self.assertLess(calculate_index, order.index('calculator-result'))
+            methodology_index = next(index for index, (_, attrs, _) in enumerate(page) if attrs.get('class') == 'pv-method')
+            for result in ('calculator-result', 'pv-patient-view', 'pv-simulation-view'):
+                self.assertEqual(by_id[result][2], ('Calculator result',))
+                self.assertLess(order.index(result), methodology_index)
+            for result in ('pv-patient-view', 'pv-simulation-view'):
+                self.assertIn('hidden', by_id[result][1])
             self.assertEqual(by_id['echo-calculate'][1]['form'], 'calculator-form')
             self.assertNotIn('calculator-form', by_id['echo-calculate'][2])
             self.assertEqual(by_id['pv-simulation'][2], ('pv-analysis', 'pv-education'))

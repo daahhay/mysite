@@ -107,19 +107,20 @@ function rowsFor(basic, input, source, chen, klotz, simulated = false) {
   return rows;
 }
 
-function patientAnalysis(advanced) {
+function patientAnalysis() {
   const shared = entered(patientForm, ['sbp', 'dbp', 'hr', 'bsa', 'lvot_d', 'lvot_vti', 'e_lat', 'e_sep', 'e_vel']);
-  const input = {...shared, ...entered(pvForm, ['edv', 'esv', 'lvedp'])};
-  if (advanced) Object.assign(input, entered(advancedForm, ['pep', 'lvet']));
+  const input = {...shared, ...entered(pvForm, ['edv', 'esv', 'lvedp']), ...entered(advancedForm, ['pep', 'lvet'])};
   const limitations = byId('pv-valve-limitation').checked;
   const {basic, loop, error} = evaluatePvLoop(input);
   const statuses = [];
   const sharedFields = Object.keys(shared).map(name => patientForm.elements.namedItem(name));
-  const relevantFields = [...pvForm.querySelectorAll('input[type="number"]'), ...sharedFields];
-  if (advanced) relevantFields.push(...advancedForm.querySelectorAll('input[type="number"]'));
-  const invalid = relevantFields.find(field => !field.validity.valueMissing && !field.validity.valid);
-  const validationError = invalid ? invalid.labels[0].textContent + '. ' + invalid.validationMessage : error;
-  if (!basic) return {validationError, statuses: ['Enter both LV volumes in Basic analysis to start.']};
+  const fieldError = fields => {
+    const invalid = fields.find(field => !field.validity.valueMissing && !field.validity.valid);
+    return invalid ? invalid.labels[0].textContent + '. ' + invalid.validationMessage : '';
+  };
+  const validationError = fieldError([...pvForm.querySelectorAll('input[type="number"]'), ...sharedFields]) || error;
+  const timingError = fieldError([...advancedForm.querySelectorAll('input[type="number"]')]);
+  if (!basic) return {validationError, timingError, statuses: ['Enter both LV volumes in Basic analysis to start.']};
 
   const notes = [...patientNotes, disclaimer];
   const pressureSource = byId('pv-pressure-source').value;
@@ -131,19 +132,19 @@ function patientAnalysis(advanced) {
   }
   const patientLoop = limitations ? null : loop;
   if (!limitations && !patientLoop && !error) statuses.push('Enter valid cuff pressures and LVEDP to display the loop.');
-  if (advanced && !limitations && patientLoop && !pressureSource) statuses.push('Choose an LVEDP source to enable the Klotz estimate in advanced mode.');
-
-  const chen = advanced && !limitations && basic.esp !== null ? chenElastance({...input, ...basic}) : null;
-  const klotz = advanced && !limitations && pressureSource ? klotzEdpvr(basic) : null;
-  if (advanced && !limitations) {
-    if (!chen) statuses.push(input.pep && input.lvet && basic.dopplerSV && input.sbp && input.dbp
+  const chen = !limitations && basic.esp !== null ? chenElastance({...input, ...basic}) : null;
+  const klotz = !limitations && pressureSource ? klotzEdpvr(basic) : null;
+  const advancedStatuses = [];
+  if (!limitations) {
+    if (!chen) advancedStatuses.push(input.pep && input.lvet && basic.dopplerSV && input.sbp && input.dbp
       ? 'The entered timing and pressure values did not yield a positive, usable Chen estimate.'
       : 'Chen Ees needs cuff SBP and DBP, PEP, LVET, and forward Doppler stroke volume from LVOT diameter and VTI.');
-    if (!klotz) statuses.push('Klotz EDPVR requires a sourced LVEDP above 0 and at or below ' + KLOTZ_MAX_LVEDP + ' mmHg.');
-    if (klotz && !patientLoop) statuses.push('The EDPVR parameters are available. Cuff pressures are required to overlay the curve on the loop.');
+    if (!klotz) advancedStatuses.push('Klotz EDPVR requires a sourced LVEDP above 0 and at or below ' + KLOTZ_MAX_LVEDP + ' mmHg.');
+    if (klotz && !patientLoop) advancedStatuses.push('The EDPVR parameters are available. Cuff pressures are required to overlay the curve on the loop.');
   }
+  let warning = '';
   if (basic.strokeVolumeDifference !== null && Math.abs(basic.strokeVolumeDifference) >= 0.2 * basic.strokeVolume) {
-    const warning = 'The two stroke volumes differ by at least 20% of volumetric SV. Check that measurements represent comparable beats and consider measurement error or regurgitation.';
+    warning = 'The two stroke volumes differ by at least 20% of volumetric SV. Check that measurements represent comparable beats and consider measurement error or regurgitation.';
     statuses.push(warning);
     notes.push(warning);
   }
@@ -153,9 +154,9 @@ function patientAnalysis(advanced) {
     pressureAt: volume => edpvrPressure(klotz, volume), method: 'Klotz single-beat estimate'
   };
   if (edpvr && patientLoop) patientLoop.mvoPressure = edpvr.pressureAt(patientLoop.esv);
-  const mode = advanced ? 'Advanced single-beat' : 'Basic patient analysis';
+  const mode = chen || klotz ? 'Advanced single-beat' : 'Basic patient analysis';
   return {
-    mode, notes, statuses, validationError, rows: rowsFor(basic, input, source, chen, klotz), loop: patientLoop,
+    mode, notes, statuses, advancedStatuses, warning, validationError, timingError, rows: rowsFor(basic, input, source, chen, klotz), loop: patientLoop,
     options: {espvr: chen, edpvr, lvedpSource: source}
   };
 }
@@ -180,13 +181,14 @@ function simulationAnalysis() {
   };
 }
 
-function mountResults(container, label) {
+function mountResults(container, label, showDisclaimer = false) {
   container.append(byId('pv-result-template').content.cloneNode(true));
   const output = container.querySelector('.pv-results');
   const plot = container.querySelector('[data-pv-plot]');
   const metrics = container.querySelector('[data-pv-metrics]');
   const actions = container.querySelector('.pv-actions');
   const exportStatus = actions.querySelector('[data-pv-export-status]');
+  const caution = showDisclaimer ? element(container, 'p', disclaimer, 'clinical-note') : null;
   let current;
 
   actions.addEventListener('click', async event => {
@@ -204,6 +206,7 @@ function mountResults(container, label) {
     current = analysis;
     exportStatus.textContent = '';
     const available = Boolean(analysis.rows?.length);
+    container.hidden = !available;
     output.hidden = actions.hidden = !available;
     metrics.replaceChildren();
     plot.replaceChildren();
@@ -211,6 +214,8 @@ function mountResults(container, label) {
     output.classList.toggle('pv-has-plot', Boolean(analysis.loop));
     if (!available) return;
     element(metrics, 'h3', label);
+    if (analysis.warning) element(metrics, 'p', analysis.warning, 'field-help');
+    if (caution) caution.hidden = !analysis.loop;
     const list = element(metrics, 'dl', '', 'pv-readouts');
     for (const {label, value, unit, status, method} of analysis.rows) {
       const row = element(list, 'div', '', 'breakdown-row');
@@ -226,36 +231,32 @@ function mountResults(container, label) {
   };
 }
 
-const basicView = byId('pv-patient-view');
-const advancedView = byId('pv-advanced-view');
-const basicResult = mountResults(basicView, 'Calculated parameters');
-const advancedResult = mountResults(advancedView, 'Single-beat analysis results');
-const simulationResult = mountResults(byId('pv-simulation-view'), 'Simulated parameters');
-const patientViews = [
-  {section: basicPanel, advanced: false, status: byId('pv-status'), error: byId('pv-loop-error'), render: basicResult},
-  {section: advancedPanel, advanced: true, status: byId('pv-advanced-status'), error: byId('pv-advanced-error'), render: advancedResult}
-];
+const patientView = byId('pv-patient-view');
+const simulationView = byId('pv-simulation-view');
+const patientResult = mountResults(patientView, 'Patient pressure-volume analysis', true);
+const simulationResult = mountResults(simulationView, 'Educational simulation results');
+const basicStatus = byId('pv-status');
+const advancedStatus = byId('pv-advanced-status');
 
 function updatePatient() {
-  for (const view of patientViews) {
-    if (!view.section.open) continue;
-    const analysis = patientAnalysis(view.advanced);
-    view.error.textContent = analysis.validationError;
-    view.status.replaceChildren();
-    for (const text of analysis.statuses) element(view.status, 'span', text);
-    view.render(analysis);
-  }
+  const analysis = patientAnalysis();
+  byId('pv-loop-error').textContent = analysis.validationError;
+  byId('pv-advanced-error').textContent = analysis.timingError;
+  basicStatus.replaceChildren();
+  advancedStatus.replaceChildren();
+  for (const text of analysis.statuses) element(basicStatus, 'span', text);
+  for (const text of analysis.advancedStatuses ?? analysis.statuses) element(advancedStatus, 'span', text);
+  patientResult(analysis);
 }
 
 function updateSimulation() {
   if (educationPanel.open) simulationResult(simulationAnalysis());
+  else simulationView.hidden = true;
 }
 
 for (const form of [patientForm, pvForm, advancedForm]) form.addEventListener('input', updatePatient);
 simulation.addEventListener('input', updateSimulation);
 for (const form of [pvForm, advancedForm, simulation]) form.addEventListener('submit', event => event.preventDefault());
-basicPanel.addEventListener('toggle', updatePatient);
-advancedPanel.addEventListener('toggle', updatePatient);
 educationPanel.addEventListener('toggle', updateSimulation);
 preset.addEventListener('input', selectPreset);
 for (const {slider} of simulationFields.values()) slider.addEventListener('input', () => { preset.value = 'custom'; });
@@ -265,14 +266,14 @@ patientForm.addEventListener('reset', () => {
   simulation.reset();
   basicPanel.open = advancedPanel.open = educationPanel.open = false;
   selectPreset();
+  updatePatient();
+  updateSimulation();
 });
-const methodology = panel.querySelector('.pv-method');
+const methodology = document.querySelector('.pv-method');
 let methodologyWasOpen = false;
 window.addEventListener('beforeprint', () => {
   methodologyWasOpen = methodology.open;
-  const showingPatientResults = (basicPanel.open && !basicView.querySelector('.pv-results').hidden)
-    || (advancedPanel.open && !advancedView.querySelector('.pv-results').hidden);
-  if (showingPatientResults || educationPanel.open) methodology.open = true;
+  if (!patientView.hidden || !simulationView.hidden) methodology.open = true;
 });
 window.addEventListener('afterprint', () => { methodology.open = methodologyWasOpen; });
 window.addEventListener('pageshow', () => {

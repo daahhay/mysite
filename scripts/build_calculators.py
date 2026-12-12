@@ -55,6 +55,7 @@ def build_calculators(root, output, frame):
             rendered = rendered.replace('</head>', '<link rel="stylesheet" href="/calculators/pv-analysis.css"></head>')
         return rendered.replace('</body>','<script type="module" src="/calculators/app.js"></script></body>')
     pv_analysis = (source / 'pv-analysis.html').read_text(encoding='utf-8')
+    pv_methodology = (source / 'pv-methodology.html').read_text(encoding='utf-8')
     rows = []
     counts = {}
     for i, d in enumerate(definitions, start=1):
@@ -139,14 +140,23 @@ def build_calculators(root, output, frame):
         external_button = result_button.replace(
             '<button', '<button id="echo-calculate" form="calculator-form"', 1
         ) if analysis else ''
+        layout_class = 'calculator-layout calculator-layout--echo' if analysis else 'calculator-layout'
+        form_hint = ('Results update as you enter measurements in this browser.' if analysis else
+                     'Complete each required input. Results are calculated in this browser.')
+        result_hint = ('Enter measurements to see the available results.' if analysis else
+                       'Enter patient information and select Calculate result.')
+        pv_results = ('<section id="pv-patient-view" aria-label="Patient pressure-volume analysis" hidden></section>'
+                      '<section id="pv-simulation-view" aria-label="Educational simulation results" hidden></section>'
+                      if analysis else '')
+        methodology = pv_methodology if analysis else ''
         body=f'''<a class="back-link" href="/calculators/">← All calculators</a>
 <section class="calculator-heading"><div class="eyebrow">{esc(" · ".join(areas_by_slug[d["slug"]]))}</div><h1>{esc(d["title"])}</h1><p>{esc(d["summary"])}</p></section>
 <p class="clinical-note">{esc(d["note"])}</p>
-<div class="calculator-layout"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">Complete each required input. Results are calculated in this browser.</p>
+<div class="{layout_class}"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">{form_hint}</p>
 {''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p>{form_button}</form>
 {analysis}{external_button}
-<aside class="result-panel" aria-label="Calculator result"><div id="calculator-result" aria-live="polite"><span class="eyebrow">RESULT</span><h2>Ready when you are.</h2><p>Enter patient information and select Calculate result.</p></div></aside></div>
-<section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>
+<aside class="result-panel" aria-label="Calculator result"><div id="calculator-result" aria-live="polite"><span class="eyebrow">RESULT</span><h2>Ready when you are.</h2><p>{result_hint}</p></div>{pv_results}</aside></div>
+{methodology}<section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>
 <script type="application/json" id="calculator-definition">{payload}</script><noscript><p>Enable JavaScript to calculate results.</p></noscript>'''
         folder=target/d['slug'];folder.mkdir()
         (folder/'index.html').write_text(page(d['title'],d['slug'],body))

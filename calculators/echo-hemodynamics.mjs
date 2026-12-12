@@ -69,55 +69,81 @@ export function mitralFilling(v) {
 }
 
 function echoHemodynamicsSummary(v) {
-  const {area, strokeVolume, output} = lvotFlow(v);
-  const map = (v.sbp + 2 * v.dbp) / 3;
-  const ivcChange = v.ivc_exp - v.ivc_insp;
-  const collapse = ivcChange / v.ivc_exp;
-  const smallIvc = v.ivc_exp <= 21;
-  const rap = smallIvc && collapse >= 0.5 ? 3 : !smallIvc && collapse < 0.5 ? 15 : 8;
-  const cardiacIndex = output / v.bsa;
-  const referenceOutput = 2.2 * v.bsa;
-  const pressureGradient = map - rap;
-  const {averageEPrime, averageRatio, pcwp} = mitralFilling(v);
+  const positive = value => Number.isFinite(value) && value > 0 ? value : undefined;
+  const nonnegative = value => value === 0 ? 0 : positive(value);
+  const available = (label, value, unit) => Number.isFinite(value) ? measurement(label, value, unit) : null;
+  const groups = [];
+  const add = (group, ...metrics) => groups.push(...groupMetrics(group, metrics.filter(Boolean)));
+
+  const sbp = positive(v.sbp);
+  const dbp = positive(v.dbp);
+  let map;
+  if (sbp >= dbp) {
+    map = (sbp + 2 * dbp) / 3;
+    add('Arterial pressure',
+      metric('Blood pressure', `${sbp}/${dbp} mmHg`),
+      available('Mean arterial pressure (MAP)', map, 'mmHg'),
+      available('Pulse pressure', sbp - dbp, 'mmHg'));
+  }
+
+  const expiration = positive(v.ivc_exp);
+  const inspiration = nonnegative(v.ivc_insp);
+  let rap;
+  if (expiration >= inspiration) {
+    const change = expiration - inspiration;
+    const collapse = change / expiration;
+    const smallIvc = expiration <= 21;
+    rap = smallIvc && collapse >= 0.5 ? 3 : !smallIvc && collapse < 0.5 ? 15 : 8;
+    add('Inferior vena cava and right atrial pressure',
+      available('IVC collapsibility index', 100 * collapse, '%'),
+      inspiration > 0
+        ? available('IVC distensibility index', 100 * change / inspiration, '%')
+        : metric('IVC distensibility index', 'Unavailable · zero inspiratory diameter'),
+      metric('Estimated right atrial pressure (RAP)', `${rap} mmHg`));
+  }
+
+  const {area, strokeVolume, output} = lvotFlow({
+    lvot_d: positive(v.lvot_d),
+    lvot_vti: positive(v.lvot_vti),
+    hr: positive(v.hr)
+  });
+  const bsa = positive(v.bsa);
+  const cardiacIndex = output / bsa;
+  const referenceOutput = 2.2 * bsa;
+  const pressureGradient = map >= rap ? map - rap : undefined;
+  add('Flow, power and resistance',
+    available('LVOT cross-sectional area', area, 'cm²'),
+    available('Stroke volume (SV)', strokeVolume, 'mL'),
+    available('Stroke volume index (SVi)', strokeVolume / bsa, 'mL/m²'),
+    available('Cardiac output (CO)', output, 'L/min'),
+    available('Cardiac index (CI)', cardiacIndex, 'L/min/m²'),
+    available('Cardiac power output (CPO)', cardiacPower(map, output), 'W'),
+    available('Cardiac power index (CPI)', cardiacPower(map, cardiacIndex), 'W/m²'),
+    available('Reference CO at CI 2.2', referenceOutput, 'L/min'),
+    available('Difference from reference CO', referenceOutput - output, 'L/min'),
+    available('Systemic vascular resistance (SVR)', pressureGradient * 80 / output, 'dyn·s·cm⁻⁵'),
+    available('Systemic vascular resistance index (SVRi)', pressureGradient * 80 / cardiacIndex, 'dyn·s·cm⁻⁵·m²'));
+
+  const eVelocity = positive(v.e_vel);
+  const aVelocity = nonnegative(v.a_vel);
+  const septal = positive(v.e_sep);
+  const lateral = positive(v.e_lat);
+  const {averageEPrime, averageRatio, pcwp} = mitralFilling({e_vel: eVelocity, e_sep: septal, e_lat: lateral});
+  add('Mitral inflow and tissue Doppler',
+    available('Average e′', averageEPrime, 'cm/s'),
+    available('Mitral E velocity', eVelocity, 'cm/s'),
+    available('Mitral A velocity', aVelocity, 'cm/s'),
+    aVelocity === 0 && eVelocity !== undefined
+      ? metric('E/A ratio', 'Unavailable · no measurable A wave')
+      : available('E/A ratio', eVelocity / aVelocity),
+    available('E/e′ (septal)', eVelocity / septal),
+    available('E/e′ (lateral)', eVelocity / lateral),
+    available('E/e′ (average)', averageRatio),
+    available('Estimated pulmonary capillary wedge pressure (PCWP)', pcwp, 'mmHg'));
+
   return result('Doppler hemodynamic summary',
     'The reference cardiac output is an illustrative comparison. Estimated filling pressures and resistance depend on the quality of the input measurements and the clinical context.',
-    [
-      ...groupMetrics('Arterial pressure', [
-        metric('Blood pressure', `${v.sbp}/${v.dbp} mmHg`),
-        measurement('Mean arterial pressure (MAP)', map, 'mmHg'),
-        measurement('Pulse pressure', v.sbp - v.dbp, 'mmHg')
-      ]),
-      ...groupMetrics('Inferior vena cava and right atrial pressure', [
-        measurement('IVC collapsibility index', 100 * collapse, '%'),
-        v.ivc_insp > 0
-          ? measurement('IVC distensibility index', 100 * ivcChange / v.ivc_insp, '%')
-          : metric('IVC distensibility index', 'Unavailable · zero inspiratory diameter'),
-        metric('Estimated right atrial pressure (RAP)', `${rap} mmHg`)
-      ]),
-      ...groupMetrics('Flow, power and resistance', [
-        measurement('LVOT cross-sectional area', area, 'cm²'),
-        measurement('Stroke volume (SV)', strokeVolume, 'mL'),
-        measurement('Stroke volume index (SVi)', strokeVolume / v.bsa, 'mL/m²'),
-        measurement('Cardiac output (CO)', output, 'L/min'),
-        measurement('Cardiac index (CI)', cardiacIndex, 'L/min/m²'),
-        measurement('Cardiac power output (CPO)', cardiacPower(map, output), 'W'),
-        measurement('Cardiac power index (CPI)', cardiacPower(map, cardiacIndex), 'W/m²'),
-        measurement('Reference CO at CI 2.2', referenceOutput, 'L/min'),
-        measurement('Difference from reference CO', referenceOutput - output, 'L/min'),
-        measurement('Systemic vascular resistance (SVR)', pressureGradient * 80 / output, 'dyn·s·cm⁻⁵'),
-        measurement('Systemic vascular resistance index (SVRi)', pressureGradient * 80 / cardiacIndex, 'dyn·s·cm⁻⁵·m²')
-      ]),
-      ...groupMetrics('Mitral inflow and tissue Doppler', [
-        measurement('Average e′', averageEPrime, 'cm/s'),
-        measurement('Mitral E velocity', v.e_vel, 'cm/s'),
-        measurement('Mitral A velocity', v.a_vel, 'cm/s'),
-        v.a_vel > 0 ? measurement('E/A ratio', v.e_vel / v.a_vel) : metric('E/A ratio', 'Unavailable · no measurable A wave'),
-        measurement('E/e′ (septal)', v.e_vel / v.e_sep),
-        measurement('E/e′ (lateral)', v.e_vel / v.e_lat),
-        measurement('E/e′ (average)', averageRatio),
-        measurement('Estimated pulmonary capillary wedge pressure (PCWP)', pcwp, 'mmHg')
-      ])
-    ]);
+    groups);
 }
 
 function fickOutput(v) {
@@ -158,8 +184,12 @@ export function validateEchoHemodynamics(slug, v) {
     if (hemoglobin < 1 || hemoglobin > 30) return 'Check the hemoglobin value and selected unit.';
   }
   if (slug === 'echocardiography-hemodynamics') {
-    if (v.sbp < v.dbp) return 'Systolic pressure must be at least as high as diastolic pressure.';
-    if (v.ivc_insp > v.ivc_exp) return 'Enter the maximum IVC diameter at expiration and a smaller or equal diameter during spontaneous inspiration or sniff.';
+    if ([v.sbp, v.dbp].every(Number.isFinite) && v.sbp < v.dbp) {
+      return 'Systolic pressure must be at least as high as diastolic pressure.';
+    }
+    if ([v.ivc_insp, v.ivc_exp].every(Number.isFinite) && v.ivc_insp > v.ivc_exp) {
+      return 'Enter the maximum IVC diameter at expiration and a smaller or equal diameter during spontaneous inspiration or sniff.';
+    }
   }
   return '';
 }
