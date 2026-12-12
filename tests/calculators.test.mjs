@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {calculate, validate} from '../calculators/engine.mjs';
 import './echo-hemodynamics.test.mjs';
+import './pv-loop.test.mjs';
 import './ecg-syncope.test.mjs';
 import './risk-models.test.mjs';
 import './clinical-tools-2026.test.mjs';

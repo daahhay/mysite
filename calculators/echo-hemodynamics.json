@@ -420,7 +420,7 @@
     "slug": "echocardiography-hemodynamics",
     "title": "Echocardiography Hemodynamics",
     "category": "Echocardiography",
-    "summary": "Calculate arterial pressure, forward flow, cardiac power, vascular resistance, IVC indices and filling pressure estimates from one form.",
+    "summary": "Calculate arterial pressure, forward flow, cardiac power, vascular resistance, IVC indices and filling pressure estimates. Add LV volumes and end-diastolic pressure for an optional pressure–volume (PV) loop.",
     "fields": [
       {
         "id": "sbp",
@@ -553,6 +553,10 @@
       {
         "label": "Jentzer et al. Noninvasive hemodynamic assessment of shock severity",
         "url": "https://doi.org/10.1016/j.jcmg.2020.05.038"
+      },
+      {
+        "label": "Chen et al. Cuff-based estimation of LV end-systolic pressure in the single-beat method",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11738311/"
       }
     ],
     "note": "The IVC-based pressure estimate is intended for spontaneously breathing adults. Invasive measurements may be needed when echo estimates or clinical findings are discordant.",

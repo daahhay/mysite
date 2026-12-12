@@ -19,6 +19,21 @@
   margin: 20px 0 2px;
   font: 600 14px/1.35 Arial, sans-serif;
 }
+.pv-loop-inputs {
+  margin: 18px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f1f2e9;
+}
+.pv-loop-inputs summary { cursor: pointer; font-weight: 600; }
+.pv-loop-inputs summary small { margin-left: 4px; color: var(--muted); font-weight: normal; }
+.pv-loop-inputs > .field-help { margin: 12px 0 0; }
+.pv-loop-inputs .field { padding: 12px 0; }
+.pv-loop-inputs .form-error:empty { display: none; }
+.pv-loop-chart { max-width: 34rem; margin: 20px 0 0; }
+.pv-loop-chart svg { display: block; width: 100%; height: auto; margin: 12px 0; }
+.pv-loop-chart .field-help { margin: 12px 0 0; }
 @media (min-width: 851px) {
   .result-panel:has(.result-metric-group) {
     max-height: calc(100dvh - 50px);

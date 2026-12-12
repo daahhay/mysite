@@ -160,7 +160,11 @@ if (form) {
     }
   }
   syncFields();
-  form.addEventListener('input', () => {syncFields(); clear();});
+  form.addEventListener('input', event => {
+    if (event.target.form !== form) return;
+    syncFields();
+    clear();
+  });
   form.addEventListener('reset', () => {clear(); requestAnimationFrame(syncFields);});
   form.addEventListener('submit', event => {
     event.preventDefault();
