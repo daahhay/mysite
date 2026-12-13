@@ -1,0 +1,550 @@
+[
+  {
+    "slug": "sampson-ldl-c",
+    "title": "Sampson Equation for Low-Density Lipoprotein Cholesterol (LDL-C)",
+    "category": "Preventive Cardiology",
+    "summary": "Estimate LDL-C using the original and modified Sampson-NIH equations.",
+    "note": "Uses total cholesterol, HDL-C, and triglycerides from the same sample. This tool limits triglycerides to 800 mg/dL (about 9.03 mmol/L). Discuss measurement options with the laboratory when calculated values are unreliable.",
+    "method": "Convert cholesterol and triglycerides into mg/dL. Apply the original Sampson-NIH equation (2020) and the modified non-HDL-C equation (2025), then display each result in mg/dL and mmol/L. Neither equation requires apolipoprotein B.",
+    "fields": [
+      {
+        "id": "tc",
+        "label": "Total cholesterol",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0.01,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "tc_unit",
+        "label": "Total cholesterol unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mg/dL",
+            "value": 0
+          },
+          {
+            "label": "mmol/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "tc"
+      },
+      {
+        "id": "hdl",
+        "label": "HDL-C",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "hdl_unit",
+        "label": "HDL-C unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mg/dL",
+            "value": 0
+          },
+          {
+            "label": "mmol/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "hdl"
+      },
+      {
+        "id": "tg",
+        "label": "Triglycerides",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "tg_unit",
+        "label": "Triglycerides unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mg/dL",
+            "value": 0
+          },
+          {
+            "label": "mmol/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "tg"
+      }
+    ],
+    "references": [
+      {
+        "label": "Sampson et al., original LDL-C equation, JAMA Cardiology, 2020",
+        "url": "https://doi.org/10.1001/jamacardio.2020.0013"
+      },
+      {
+        "label": "Sampson and Zubiran et al., modified equation, Clinical Chemistry, 2025",
+        "url": "https://doi.org/10.1093/clinchem/hvaf073"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "martin-ldl-c",
+    "title": "Martin Equation for Low-Density Lipoprotein Cholesterol (LDL-C)",
+    "category": "Preventive Cardiology",
+    "summary": "Estimate LDL-C using the original adjustable Martin-Hopkins triglyceride-to-VLDL-C factor.",
+    "note": "This implementation uses the original Martin-Hopkins method for triglycerides from 7 to below 400 mg/dL. At higher values, consider the Sampson equation or a laboratory method appropriate to the sample.",
+    "method": "Convert measurements to mg/dL and subtract HDL-C from total cholesterol to obtain non-HDL-C. Look up the factor in the published triglyceride and non-HDL-C strata, then subtract triglycerides divided by that factor from non-HDL-C.",
+    "fields": [
+      {
+        "id": "tc",
+        "label": "Total cholesterol",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0.01,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "tc_unit",
+        "label": "Total cholesterol unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mg/dL",
+            "value": 0
+          },
+          {
+            "label": "mmol/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "tc"
+      },
+      {
+        "id": "hdl",
+        "label": "HDL-C",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "hdl_unit",
+        "label": "HDL-C unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mg/dL",
+            "value": 0
+          },
+          {
+            "label": "mmol/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "hdl"
+      },
+      {
+        "id": "tg",
+        "label": "Triglycerides",
+        "type": "number",
+        "unit": "mg/dL",
+        "min": 0,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "tg_unit",
+        "label": "Triglycerides unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mg/dL",
+            "value": 0
+          },
+          {
+            "label": "mmol/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "tg"
+      }
+    ],
+    "references": [
+      {
+        "label": "Martin et al., original equation and factor table, JAMA, 2013",
+        "url": "https://doi.org/10.1001/jama.2013.280532"
+      },
+      {
+        "label": "Johns Hopkins description of the Martin-Hopkins method",
+        "url": "https://ldlcalculator.com/"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "weight-based-levothyroxine",
+    "title": "Weight-based Levothyroxine Dose Calculator for Hypothyroidism in Adults",
+    "category": "Endocrinology",
+    "summary": "Estimate the full oral levothyroxine replacement dose from body weight.",
+    "note": "For adults with primary hypothyroidism when full replacement is clinically appropriate. Clinician-directed dosing is needed for older adults, people with cardiovascular disease, and pregnancy. Actual body weight can overestimate the requirement in obesity.",
+    "method": "Multiply actual weight in kg by 1.6 μg/kg/day. The result is an unrounded full-replacement estimate. Confirm the starting regimen and titrate with thyroid testing and clinical response.",
+    "fields": [
+      {
+        "id": "weight",
+        "label": "Body weight",
+        "type": "number",
+        "unit": "kg",
+        "min": 20,
+        "max": 662,
+        "step": "any",
+        "help": "Enter measured body weight and select its unit."
+      },
+      {
+        "id": "weight_unit",
+        "label": "Body weight unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "kg",
+            "value": 0
+          },
+          {
+            "label": "lb",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "weight"
+      }
+    ],
+    "references": [
+      {
+        "label": "Roos et al., randomized trial of starting doses in primary hypothyroidism",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/16087818/"
+      },
+      {
+        "label": "NICE NG145 recommendations for primary hypothyroidism",
+        "url": "https://www.nice.org.uk/guidance/ng145/chapter/recommendations#managing-primary-hypothyroidism"
+      },
+      {
+        "label": "American Thyroid Association thyroid hormone replacement guideline",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4267409/"
+      },
+      {
+        "label": "Levothyroxine prescribing information, DailyMed",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "aa-o2-gradient",
+    "title": "A-a O₂ Gradient",
+    "category": "Pulmonology",
+    "summary": "Compute the difference between estimated alveolar oxygen tension and measured arterial oxygen tension.",
+    "note": "Use an arterial blood gas and the FiO₂ at sampling under steady-state conditions. Use local barometric pressure. The age reference applies to room air and is approximate.",
+    "method": "Use the simplified alveolar gas equation. PAO₂ equals FiO₂ × (barometric pressure minus 47 mmHg) minus PaCO₂ divided by 0.8. Subtract arterial PaO₂ to obtain the gradient. Where age is entered on room air, the approximate upper reference is age divided by 4 plus 4 mmHg.",
+    "fields": [
+      {
+        "id": "baro",
+        "label": "Atmospheric pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 1,
+        "max": 1000,
+        "step": "any",
+        "help": "Standard sea-level pressure is about 760 mmHg or 101.33 kPa."
+      },
+      {
+        "id": "baro_unit",
+        "label": "Atmospheric pressure unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmHg",
+            "value": 0
+          },
+          {
+            "label": "kPa",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "baro"
+      },
+      {
+        "id": "pao2",
+        "label": "Arterial oxygen tension (PaO₂)",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0.01,
+        "max": 800,
+        "step": "any"
+      },
+      {
+        "id": "pao2_unit",
+        "label": "Arterial oxygen tension (PaO₂) unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmHg",
+            "value": 0
+          },
+          {
+            "label": "kPa",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "pao2"
+      },
+      {
+        "id": "fio2",
+        "label": "Inspired oxygen (FiO₂)",
+        "type": "number",
+        "unit": "%",
+        "min": 0.01,
+        "max": 100,
+        "step": "any",
+        "help": "Room air is approximately 21% or 0.21 as a fraction."
+      },
+      {
+        "id": "fio2_unit",
+        "label": "Inspired oxygen (FiO₂) unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "%",
+            "value": 0
+          },
+          {
+            "label": "Fraction",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "fio2"
+      },
+      {
+        "id": "paco2",
+        "label": "Arterial carbon dioxide tension (PaCO₂)",
+        "type": "number",
+        "unit": "mmHg",
+        "min": 0.01,
+        "max": 200,
+        "step": "any"
+      },
+      {
+        "id": "paco2_unit",
+        "label": "Arterial carbon dioxide tension (PaCO₂) unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "mmHg",
+            "value": 0
+          },
+          {
+            "label": "kPa",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "paco2"
+      },
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "unit": "years",
+        "min": 18,
+        "max": 120,
+        "step": 1,
+        "optional": true,
+        "help": "Optional. Used for the approximate adult room-air reference."
+      }
+    ],
+    "references": [
+      {
+        "label": "Allingham, clinical A-a oxygen gradient nomogram",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/6770728/"
+      },
+      {
+        "label": "Mellemgaard, alveolar-arterial oxygen difference in healthy adults",
+        "url": "https://doi.org/10.1111/j.1748-1716.1966.tb03281.x"
+      },
+      {
+        "label": "American Association of Critical-Care Nurses, alveolar-arterial oxygen gradient",
+        "url": "https://aacn.s3-us-west-2.amazonaws.com/Courses/ecco/course-resources/resources/pulmonary1/A-a_Gradient.pdf"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "lights-criteria",
+    "title": "Light’s Criteria for Exudative Effusions",
+    "category": "Pulmonology",
+    "summary": "Classify pleural fluid from paired pleural and serum protein and LDH results.",
+    "note": "Use paired blood and pleural fluid measurements and the local serum LDH reference limit. Diuresis can affect interpretation, especially when heart failure is the likely cause.",
+    "method": "An exudate meets at least one criterion. Pleural-to-serum protein exceeds 0.5, pleural-to-serum LDH exceeds 0.6, or pleural fluid LDH exceeds two thirds of the lab’s serum LDH upper reference limit.",
+    "fields": [
+      {
+        "id": "serum_protein",
+        "label": "Total serum protein",
+        "type": "number",
+        "unit": "g/dL",
+        "min": 0.01,
+        "max": 200,
+        "step": "any"
+      },
+      {
+        "id": "serum_protein_unit",
+        "label": "Total serum protein unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "g/dL",
+            "value": 0
+          },
+          {
+            "label": "g/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "serum_protein"
+      },
+      {
+        "id": "fluid_protein",
+        "label": "Pleural fluid protein",
+        "type": "number",
+        "unit": "g/dL",
+        "min": 0,
+        "max": 200,
+        "step": "any"
+      },
+      {
+        "id": "fluid_protein_unit",
+        "label": "Pleural fluid protein unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "g/dL",
+            "value": 0
+          },
+          {
+            "label": "g/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "fluid_protein"
+      },
+      {
+        "id": "serum_ldh",
+        "label": "Serum LDH",
+        "type": "number",
+        "unit": "U/L",
+        "min": 0.01,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "serum_ldh_unit",
+        "label": "Serum LDH unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "U/L",
+            "value": 0
+          },
+          {
+            "label": "μkat/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "serum_ldh"
+      },
+      {
+        "id": "fluid_ldh",
+        "label": "Pleural fluid LDH",
+        "type": "number",
+        "unit": "U/L",
+        "min": 0,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "fluid_ldh_unit",
+        "label": "Pleural fluid LDH unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "U/L",
+            "value": 0
+          },
+          {
+            "label": "μkat/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "fluid_ldh"
+      },
+      {
+        "id": "ldh_uln",
+        "label": "Upper reference limit for serum LDH",
+        "type": "number",
+        "unit": "U/L",
+        "min": 0.01,
+        "max": 100000,
+        "step": "any",
+        "help": "Enter the upper limit listed by the reporting lab."
+      },
+      {
+        "id": "ldh_uln_unit",
+        "label": "Upper reference limit for serum LDH unit",
+        "type": "select",
+        "options": [
+          {
+            "label": "U/L",
+            "value": 0
+          },
+          {
+            "label": "μkat/L",
+            "value": 1
+          }
+        ],
+        "default": 0,
+        "inline_with": "ldh_uln"
+      }
+    ],
+    "references": [
+      {
+        "label": "Light et al., original pleural fluid study, Annals of Internal Medicine, 1972",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/4642731/"
+      },
+      {
+        "label": "British Thoracic Society guideline for pleural disease, 2023",
+        "url": "https://doi.org/10.1136/thorax-2023-220304"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  }
+]

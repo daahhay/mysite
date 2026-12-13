@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "ban-adhf",
+    "title": "BAN-ADHF Risk Score",
+    "category": "Heart failure",
+    "summary": "Estimate the risk of low diuretic efficiency in patients hospitalized with acute decompensated heart failure.",
+    "note": "Use admission measurements and the established home oral loop diuretic dose in furosemide equivalents. Enter zero if the patient takes no home loop diuretic. Interpret the score alongside urine output, natriuresis and the clinical response.",
+    "method": "Eight variables contribute up to 26 points. The original Segar study uses a cutoff of 12 or higher for increased risk. Laboratory values and pressures entered in SI units are converted to the units used by the published cutoffs.",
+    "fields": [
+      {"id": "scr", "label": "Serum creatinine", "type": "number", "unit": "mg/dL", "min": 0.1, "max": 3094, "step": "any"},
+      {"id": "scr_unit", "label": "Creatinine unit", "type": "select", "inline_with": "scr", "options": [{"label": "mg/dL", "value": 0}, {"label": "μmol/L", "value": 1}], "default": 0},
+      {"id": "bun", "label": "Blood urea nitrogen or urea", "type": "number", "unit": "mg/dL BUN", "min": 0.3, "max": 350, "step": "any"},
+      {"id": "bun_unit", "label": "Blood urea nitrogen or urea unit", "type": "select", "inline_with": "bun", "options": [{"label": "BUN mg/dL", "value": 0}, {"label": "Urea mmol/L", "value": 1}], "default": 0},
+      {"id": "ntprobnp", "label": "NT-proBNP", "type": "number", "unit": "pg/mL", "min": 0, "max": 1000000, "step": "any"},
+      {"id": "ntprobnp_unit", "label": "NT-proBNP unit", "type": "select", "inline_with": "ntprobnp", "options": [{"label": "pg/mL", "value": 0}, {"label": "ng/L", "value": 1}], "default": 0},
+      {"id": "dbp", "label": "Diastolic blood pressure", "type": "number", "unit": "mmHg", "min": 2, "max": 220, "step": "any"},
+      {"id": "dbp_unit", "label": "Diastolic blood pressure unit", "type": "select", "inline_with": "dbp", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "default": 0},
+      {"id": "diuretic", "label": "Home oral furosemide-equivalent dose", "type": "number", "unit": "mg/day", "min": 0, "max": 2000, "step": "any"},
+      {"id": "diuretic_unit", "label": "Furosemide-equivalent dose unit", "type": "select", "inline_with": "diuretic", "options": [{"label": "mg/day", "value": 0}, {"label": "g/day", "value": 1}], "default": 0},
+      {"id": "af", "label": "History of atrial fibrillation", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}]},
+      {"id": "htn", "label": "History of hypertension", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}]},
+      {"id": "recent_hf", "label": "Heart failure admission within the previous 12 months", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}]}
+    ],
+    "references": [
+      {"label": "Segar et al. BAN-ADHF derivation and validation", "url": "https://pubmed.ncbi.nlm.nih.gov/38099890/"},
+      {"label": "PUSH-AHF post hoc analysis of diuretic resistance", "url": "https://doi.org/10.1016/j.jchf.2026.103017"},
+      {"label": "CV Risk Scores BAN-ADHF calculator", "url": "https://www.cvriskscores.com/banadhf/index.html"}
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "watch-dm",
+    "title": "WATCH-DM© Risk Score",
+    "category": "Heart failure",
+    "summary": "Estimate five-year risk of incident heart failure in adults with type 2 diabetes using the original integer-based WATCH-DM score.",
+    "note": "Use in adults with type 2 diabetes who are free of heart failure at baseline. The original derivation cohort included people at high cardiovascular risk. Choose fasting plasma glucose and an ECG-measured QRS duration.",
+    "method": "Sum the ten contributions in the original WATCH-DM integer score, then look up observed five-year heart failure risk in the ACCORD trial by score group. Alternate lab, pressure and ECG units convert to the units used by the original point thresholds.",
+    "fields": [
+      {"id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120, "step": 1},
+      {"id": "bmi", "label": "Body mass index", "type": "number", "unit": "kg/m²", "min": 8, "max": 100, "step": "any"},
+      {"id": "sbp", "label": "Systolic blood pressure", "type": "number", "unit": "mmHg", "min": 5, "max": 320, "step": "any"},
+      {"id": "sbp_unit", "label": "Systolic blood pressure unit", "type": "select", "inline_with": "sbp", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "default": 0},
+      {"id": "dbp", "label": "Diastolic blood pressure", "type": "number", "unit": "mmHg", "min": 2, "max": 220, "step": "any"},
+      {"id": "dbp_unit", "label": "Diastolic blood pressure unit", "type": "select", "inline_with": "dbp", "options": [{"label": "mmHg", "value": 0}, {"label": "kPa", "value": 1}], "default": 0},
+      {"id": "glucose", "label": "Fasting plasma glucose", "type": "number", "unit": "mg/dL", "min": 0.5, "max": 2000, "step": "any"},
+      {"id": "glucose_unit", "label": "Glucose unit", "type": "select", "inline_with": "glucose", "options": [{"label": "mg/dL", "value": 0}, {"label": "mmol/L", "value": 1}], "default": 0},
+      {"id": "scr", "label": "Serum creatinine", "type": "number", "unit": "mg/dL", "min": 0.1, "max": 3094, "step": "any"},
+      {"id": "scr_unit", "label": "Creatinine unit", "type": "select", "inline_with": "scr", "options": [{"label": "mg/dL", "value": 0}, {"label": "μmol/L", "value": 1}], "default": 0},
+      {"id": "hdl", "label": "HDL cholesterol", "type": "number", "unit": "mg/dL", "min": 0.025, "max": 200, "step": "any"},
+      {"id": "hdl_unit", "label": "HDL cholesterol unit", "type": "select", "inline_with": "hdl", "options": [{"label": "mg/dL", "value": 0}, {"label": "mmol/L", "value": 1}], "default": 0},
+      {"id": "qrs", "label": "QRS duration", "type": "number", "unit": "ms", "min": 0.02, "max": 500, "step": "any"},
+      {"id": "qrs_unit", "label": "QRS duration unit", "type": "select", "inline_with": "qrs", "options": [{"label": "ms", "value": 0}, {"label": "s", "value": 1}], "default": 0},
+      {"id": "mi", "label": "Prior myocardial infarction", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}]},
+      {"id": "cabg", "label": "Prior coronary artery bypass grafting", "type": "radio", "options": [{"label": "No", "value": 0}, {"label": "Yes", "value": 1}]}
+    ],
+    "references": [
+      {"label": "Segar et al. WATCH-DM development and validation, Figure 2", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7364669/figure/F2/"},
+      {"label": "Segar et al. Diabetes Care, 2019", "url": "https://doi.org/10.2337/dc19-0587"},
+      {"label": "CV Risk Scores WATCH-DM calculator", "url": "https://www.cvriskscores.com/watchdm/index.html"}
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "hf-risk-prediction",
+    "title": "HF Risk Prediction",
+    "category": "Heart failure",
+    "summary": "Open the original 10-year incident heart failure prediction model for adults without heart failure at baseline.",
+    "note": "The study developed and validated separate models in community cohorts of Black and White US adults. Use within the model's intended population. The original service handles the inputs, units and calculation.",
+    "method": "The published multicohort analysis compares machine learning models for time to incident heart failure. Use the authors' hosted app to select the intended model and obtain the result.",
+    "external_url": "https://cvriskscores.shinyapps.io/HFrisk/",
+    "fields": [],
+    "references": [
+      {"label": "Segar et al. Development and validation of the 10-year models", "url": "https://pubmed.ncbi.nlm.nih.gov/33845593/"},
+      {"label": "CV Risk Scores publications", "url": "https://www.cvriskscores.com/publications.html"}
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "hfpef-phenomap",
+    "title": "HFpEF Phenomap Prediction",
+    "category": "Heart failure",
+    "summary": "Open the authors' tool to estimate phenogroup membership in patients with heart failure and preserved ejection fraction.",
+    "note": "This is a research tool for patients with established HFpEF. The authors' site describes its output as an approximation to the published clusters. The original service handles the inputs, units and calculation.",
+    "method": "Segar et al. used unsupervised clustering in TOPCAT and tested group assignment in TOPCAT and RELAX cohorts. The hosted tool reports estimated probabilities for three phenogroups.",
+    "external_url": "https://www.cvriskscores.com/phenomap/index.html",
+    "fields": [],
+    "references": [
+      {"label": "Segar et al. HFpEF phenomapping study", "url": "https://doi.org/10.1002/ejhf.1621"},
+      {"label": "CV Risk Scores publications", "url": "https://www.cvriskscores.com/publications.html"}
+    ],
+    "reviewed": "13 December 2026"
+  }
+]

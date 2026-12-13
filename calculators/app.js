@@ -1,4 +1,4 @@
-import {calculate, fieldApplies, validate} from './engine.mjs?v=echo-live-results-1';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=clinical-calculators-2026-12';
 
 const normalize = text => text.normalize('NFKD').toLowerCase()
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');

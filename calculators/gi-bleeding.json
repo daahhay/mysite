@@ -1,0 +1,557 @@
+[
+  {
+    "slug": "forrest-classification",
+    "title": "Forrest Classification of Upper GI Bleeding",
+    "category": "Gastroenterology",
+    "summary": "Classify peptic ulcer bleeding by its endoscopic appearance.",
+    "note": "Use the endoscopic appearance of a bleeding peptic ulcer. Assess the patient and other bleeding sources separately.",
+    "method": "Choose the single finding that best describes the ulcer. Class I indicates active bleeding, class II a stigma of recent bleeding and class III a clean base. The suggested interpretation follows the 2026 ESGE guideline.",
+    "fields": [
+      {
+        "id": "finding",
+        "label": "Endoscopic ulcer finding",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "Spurting hemorrhage"
+          },
+          {
+            "value": 1,
+            "label": "Oozing hemorrhage"
+          },
+          {
+            "value": 2,
+            "label": "Visible vessel without active bleeding"
+          },
+          {
+            "value": 3,
+            "label": "Clot adherent to the ulcer"
+          },
+          {
+            "value": 4,
+            "label": "Flat pigmented spot"
+          },
+          {
+            "value": 5,
+            "label": "Clean ulcer base"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Forrest et al. 1974, original endoscopic findings",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/4136718/"
+      },
+      {
+        "label": "ESGE 2026 guideline on peptic ulcer bleeding",
+        "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2026_a-2863-8314.pdf"
+      },
+      {
+        "label": "ACG guideline on upper gastrointestinal and ulcer bleeding",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33929377/"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "rockall-complete",
+    "title": "Rockall Score for Upper GI Bleeding (Complete)",
+    "category": "Gastroenterology",
+    "summary": "Calculate the full Rockall score after upper GI endoscopy and view the original audit outcomes.",
+    "note": "Use after endoscopy. Select the highest applicable comorbidity category.",
+    "method": "Age contributes 0 to 2 points, hemodynamic status 0 to 2, and comorbidity 0 to 3. Endoscopic diagnosis adds 0 to 2 points and major bleeding stigmata add 0 or 2. The original audit pooled scores ≥8.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "min": 17,
+        "max": 120,
+        "unit": "years",
+        "step": 1
+      },
+      {
+        "id": "sbp",
+        "label": "Initial systolic blood pressure",
+        "type": "number",
+        "min": 1,
+        "max": 350,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "sbp_unit",
+        "label": "Systolic blood pressure unit",
+        "type": "select",
+        "options": [
+          {
+            "value": 0,
+            "label": "mmHg"
+          },
+          {
+            "value": 1,
+            "label": "kPa"
+          }
+        ],
+        "inline_with": "sbp"
+      },
+      {
+        "id": "hr",
+        "label": "Initial heart rate",
+        "type": "number",
+        "min": 10,
+        "max": 300,
+        "unit": "beats/min",
+        "step": "any"
+      },
+      {
+        "id": "comorbidity",
+        "label": "Highest applicable comorbidity category",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No major comorbidity"
+          },
+          {
+            "value": 2,
+            "label": "Heart failure, ischemic heart disease or another major comorbidity"
+          },
+          {
+            "value": 3,
+            "label": "Renal failure, liver failure or disseminated malignancy"
+          }
+        ]
+      },
+      {
+        "id": "diagnosis",
+        "label": "Endoscopic diagnosis",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "Mallory-Weiss tear or no lesion and no recent bleeding stigma"
+          },
+          {
+            "value": 1,
+            "label": "Other diagnosis"
+          },
+          {
+            "value": 2,
+            "label": "Upper gastrointestinal malignancy"
+          }
+        ]
+      },
+      {
+        "id": "stigmata",
+        "label": "Endoscopic evidence of recent bleeding",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No stigma or a dark spot only"
+          },
+          {
+            "value": 2,
+            "label": "Blood in upper GI tract, adherent clot, visible vessel or spurting"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Rockall et al. 1996, Tables III and IV",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1383057/"
+      },
+      {
+        "label": "Stanley et al. 2017, international prospective comparison of risk scores",
+        "url": "https://www.bmj.com/content/356/bmj.i6432"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "rockall-pre-endoscopy",
+    "title": "Rockall Score for Upper GI Bleeding (Pre-Endoscopy)",
+    "category": "Gastroenterology",
+    "summary": "Calculate the admission Rockall score and review observed mortality before endoscopy.",
+    "note": "Use presentation findings before endoscopy. Glasgow-Blatchford is the guideline tool for identifying very-low-risk patients for outpatient assessment.",
+    "method": "Ages <60, 60 to 79 and ≥80 receive 0, 1 and 2 points. SBP <100 mmHg receives 2 points for hypotension. With SBP ≥100 mmHg, pulse ≥100/min receives 1 point. Comorbidity contributes 0, 2 or 3 points.",
+    "fields": [
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "min": 17,
+        "max": 120,
+        "unit": "years",
+        "step": 1
+      },
+      {
+        "id": "sbp",
+        "label": "Initial systolic blood pressure",
+        "type": "number",
+        "min": 1,
+        "max": 350,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "sbp_unit",
+        "label": "Systolic blood pressure unit",
+        "type": "select",
+        "options": [
+          {
+            "value": 0,
+            "label": "mmHg"
+          },
+          {
+            "value": 1,
+            "label": "kPa"
+          }
+        ],
+        "inline_with": "sbp"
+      },
+      {
+        "id": "hr",
+        "label": "Initial heart rate",
+        "type": "number",
+        "min": 10,
+        "max": 300,
+        "unit": "beats/min",
+        "step": "any"
+      },
+      {
+        "id": "comorbidity",
+        "label": "Highest applicable comorbidity category",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No major comorbidity"
+          },
+          {
+            "value": 2,
+            "label": "Heart failure, ischemic heart disease or another major comorbidity"
+          },
+          {
+            "value": 3,
+            "label": "Renal failure, liver failure or disseminated malignancy"
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Rockall et al. 1996, Tables III and IV",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1383057/"
+      },
+      {
+        "label": "Stanley et al. 2017, international prospective comparison of risk scores",
+        "url": "https://www.bmj.com/content/356/bmj.i6432"
+      },
+      {
+        "label": "ACG guideline on upper gastrointestinal and ulcer bleeding",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33929377/"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "aims65",
+    "title": "AIMS65 Score for Upper GI Bleeding Mortality",
+    "category": "Gastroenterology",
+    "summary": "Calculate the AIMS65 score and view observed in-hospital mortality in the validation cohort.",
+    "note": "Use presentation vital signs and mental status plus admission labs for adults with acute upper GI bleeding.",
+    "method": "The original Saltzman rule assigns one point each for albumin <3.0 g/dL, INR >1.5, altered mental status, SBP ≤90 mmHg, and age strictly greater than 65. The linked MDCalc example uses age ≥65. Displayed mortality comes from the original validation cohort.",
+    "fields": [
+      {
+        "id": "albumin",
+        "label": "Serum albumin",
+        "type": "number",
+        "min": 0.01,
+        "max": 100,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "albumin_unit",
+        "label": "Serum albumin unit",
+        "type": "select",
+        "options": [
+          {
+            "value": 0,
+            "label": "g/dL"
+          },
+          {
+            "value": 1,
+            "label": "g/L"
+          }
+        ],
+        "inline_with": "albumin"
+      },
+      {
+        "id": "inr",
+        "label": "International normalized ratio (INR)",
+        "type": "number",
+        "min": 0.1,
+        "max": 30,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "mental",
+        "label": "Altered mental status",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "The original study used a Glasgow Coma Scale below 14 or clinician documentation of disorientation, lethargy, stupor or coma."
+      },
+      {
+        "id": "sbp",
+        "label": "Initial systolic blood pressure",
+        "type": "number",
+        "min": 1,
+        "max": 350,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "sbp_unit",
+        "label": "Systolic blood pressure unit",
+        "type": "select",
+        "options": [
+          {
+            "value": 0,
+            "label": "mmHg"
+          },
+          {
+            "value": 1,
+            "label": "kPa"
+          }
+        ],
+        "inline_with": "sbp"
+      },
+      {
+        "id": "age",
+        "label": "Age",
+        "type": "number",
+        "min": 18,
+        "max": 120,
+        "unit": "years",
+        "step": 1
+      }
+    ],
+    "references": [
+      {
+        "label": "Saltzman et al. 2011, derivation and validation",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21907980/"
+      },
+      {
+        "label": "Stanley et al. 2017, international prospective comparison of risk scores",
+        "url": "https://www.bmj.com/content/356/bmj.i6432"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "glasgow-blatchford",
+    "title": "Glasgow-Blatchford Bleeding Score (GBS)",
+    "category": "Gastroenterology",
+    "summary": "Identify adults with acute upper GI bleeding who meet the very-low-risk pre-endoscopy scoring threshold.",
+    "note": "Use presentation values before transfusion or endoscopy when possible. Enter measured BUN or blood urea in the matching unit. Serum creatinine is a different measurement.",
+    "method": "Sum the points for hemoglobin using sex-specific cutoffs, urea or BUN, systolic pressure, pulse, melena, syncope, hepatic disease and heart failure. The urea cutoffs are 6.5, 8, 10 and 25 mmol/L, equivalent to BUN 18.2, 22.4, 28 and 70 mg/dL using the clinical conversion factor of 2.8. ACG and ESGE use a score of 0 or 1 for initial very-low-risk assessment.",
+    "fields": [
+      {
+        "id": "hb",
+        "label": "Hemoglobin",
+        "type": "number",
+        "min": 0.01,
+        "max": 300,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "hb_unit",
+        "label": "Hemoglobin unit",
+        "type": "select",
+        "options": [
+          {
+            "value": 0,
+            "label": "g/dL"
+          },
+          {
+            "value": 1,
+            "label": "g/L"
+          }
+        ],
+        "inline_with": "hb"
+      },
+      {
+        "id": "urea",
+        "label": "Blood urea or BUN",
+        "type": "number",
+        "min": 0,
+        "max": 504,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "urea_unit",
+        "label": "Blood urea or BUN unit",
+        "type": "select",
+        "options": [
+          {
+            "value": 0,
+            "label": "BUN mg/dL"
+          },
+          {
+            "value": 1,
+            "label": "Urea mmol/L"
+          }
+        ],
+        "inline_with": "urea"
+      },
+      {
+        "id": "sbp",
+        "label": "Initial systolic blood pressure",
+        "type": "number",
+        "min": 1,
+        "max": 350,
+        "unit": "",
+        "step": "any"
+      },
+      {
+        "id": "sbp_unit",
+        "label": "Systolic blood pressure unit",
+        "type": "select",
+        "options": [
+          {
+            "value": 0,
+            "label": "mmHg"
+          },
+          {
+            "value": 1,
+            "label": "kPa"
+          }
+        ],
+        "inline_with": "sbp"
+      },
+      {
+        "id": "female",
+        "label": "Sex used for hemoglobin thresholds",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "Male"
+          },
+          {
+            "value": 1,
+            "label": "Female"
+          }
+        ]
+      },
+      {
+        "id": "hr",
+        "label": "Initial heart rate",
+        "type": "number",
+        "min": 10,
+        "max": 300,
+        "unit": "beats/min",
+        "step": "any"
+      },
+      {
+        "id": "melena",
+        "label": "Melena at presentation",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "syncope",
+        "label": "Syncope at presentation",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ]
+      },
+      {
+        "id": "liver",
+        "label": "Hepatic disease",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Use established history or clinical or laboratory evidence of acute or chronic liver disease."
+      },
+      {
+        "id": "hf",
+        "label": "Heart failure",
+        "type": "radio",
+        "options": [
+          {
+            "value": 0,
+            "label": "No"
+          },
+          {
+            "value": 1,
+            "label": "Yes"
+          }
+        ],
+        "help": "Use established history or clinical or echocardiographic evidence of heart failure."
+      }
+    ],
+    "references": [
+      {
+        "label": "Blatchford et al. 2000, original score",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/11073021/"
+      },
+      {
+        "label": "Stanley et al. 2017, international prospective comparison of risk scores",
+        "url": "https://www.bmj.com/content/356/bmj.i6432"
+      },
+      {
+        "label": "ACG guideline on upper gastrointestinal and ulcer bleeding",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33929377/"
+      },
+      {
+        "label": "ESGE 2026 guideline on peptic ulcer bleeding",
+        "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2026_a-2863-8314.pdf"
+      }
+    ],
+    "reviewed": "13 December 2026"
+  }
+]

@@ -8,6 +8,11 @@ import { acute2026, validateAcute2026 } from './acute-2026.mjs';
 import { cardio2026, validateCardio2026 } from './cardio-2026.mjs';
 import { ecmoCalculators, validateEcmoCalculator } from './ecmo-calculators.mjs';
 
+import { hfPrediction, validateHfPrediction } from './hf-prediction.mjs';
+import { labConversions, validateLabConversions } from './lab-conversions.mjs';
+import { giBleeding, validateGiBleeding } from './gi-bleeding.mjs';
+import { bedsideScreening } from './bedside-screening.mjs';
+
 const calculators = {
   ...clinicalScores,
   ...echoHemodynamics,
@@ -17,7 +22,11 @@ const calculators = {
   ...clinicalTools2026,
   ...acute2026,
   ...cardio2026,
-  ...ecmoCalculators
+  ...ecmoCalculators,
+  ...hfPrediction,
+  ...labConversions,
+  ...giBleeding,
+  ...bedsideScreening
 };
 
 export function fieldApplies(field, values) {
@@ -49,7 +58,10 @@ export function validate(definition, input) {
     validateClinicalTools2026(slug, input) ||
     validateAcute2026(slug, input) ||
     validateCardio2026(slug, input) ||
-    validateEcmoCalculator(slug, input) || '';
+    validateEcmoCalculator(slug, input) ||
+    validateHfPrediction(slug, input) ||
+    validateLabConversions(slug, input) ||
+    validateGiBleeding(slug, input) || '';
 }
 
 function total(rows, category, detail, maximum) {

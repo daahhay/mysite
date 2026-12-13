@@ -8,6 +8,7 @@ CALCULATOR_DEFINITIONS = (
     'data.json', 'echo-hemodynamics.json', 'pressure-hemodynamics.json',
     'ecg-syncope.json', 'risk-models.json', 'clinical-tools-2026.json',
     'acute-2026.json', 'cardio-2026.json', 'ecmo-calculators.json',
+    'hf-prediction.json', 'lab-conversions.json', 'gi-bleeding.json', 'bedside-screening.json',
 )
 CALCULATOR_ASSETS = (
     'app.js', 'engine.mjs', 'clinical-scores.mjs', 'calculators.css',
@@ -16,6 +17,7 @@ CALCULATOR_ASSETS = (
     'cardio-2026.mjs', 'ecmo-calculators.mjs', 'pv-loop.mjs', 'pv-loop-ui.js', 'pv-loop-chart.mjs',
     'pv-mechanics.mjs', 'pv-simulation.mjs', 'pv-exports.mjs', 'pv-analysis.css',
     'echo-mobile-results.js', 'echo-mobile-results.css',
+    'hf-prediction.mjs', 'lab-conversions.mjs', 'gi-bleeding.mjs', 'bedside-screening.mjs',
 )
 
 def build_calculators(root, output, frame):
@@ -64,6 +66,8 @@ def build_calculators(root, output, frame):
         for area in areas:
             counts[area] = counts.get(area, 0) + 1
         topics = ''.join(f'<span class="category">{esc(area)}</span>' for area in areas)
+        if d.get('external_url'):
+            topics += '<span class="category">External calculator</span>'
         search_terms = ' '.join([d['title'], d['slug'], d['summary'], *areas])
         rows.append(f'''<li class="calculator-row" data-areas="{esc(json.dumps(areas, ensure_ascii=False))}" data-search="{esc(search_terms)}">
 <a href="/calculators/{esc(d["slug"])}/"><span class="row-number" aria-hidden="true">{i:02}</span><div><h2>{esc(d["title"])}</h2><p>{esc(d["summary"])}</p><div class="calculator-topics">{topics}</div></div></a></li>''')
@@ -101,6 +105,19 @@ def build_calculators(root, output, frame):
 <p class="clinical-note">Interpret results within each tool’s intended population and alongside the clinical assessment and cited sources.</p>'''
     (target/'index.html').write_text(page('Medical calculators','',body))
     for d in definitions:
+        folder = target / d['slug']
+        folder.mkdir()
+        heading=f'''<a class="back-link" href="/calculators/">← All calculators</a>
+<section class="calculator-heading"><div class="eyebrow">{esc(" · ".join(areas_by_slug[d["slug"]]))}</div><h1>{esc(d["title"])}</h1><p>{esc(d["summary"])}</p></section>
+<p class="clinical-note">{esc(d["note"])}</p>'''
+        refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])}</a></li>' for r in d['references'])
+        evidence=f'''<section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>'''
+        if external_url := d.get('external_url'):
+            if not external_url.startswith('https://'):
+                raise ValueError(f'External calculator {d["slug"]} requires an HTTPS URL')
+            link = f'<p><a class="button" href="{esc(external_url)}" target="_blank" rel="noopener noreferrer">Open external calculator</a></p>'
+            (folder / 'index.html').write_text(page(d['title'], d['slug'], heading + link + evidence))
+            continue
         fields=[]
         inline_selects = {f['inline_with']: f for f in d['fields'] if 'inline_with' in f}
         for f in d['fields']:
@@ -133,7 +150,6 @@ def build_calculators(root, output, frame):
                     options.append(f'<label class="choice"><input type="radio" name="{f["id"]}" value="{o["value"]}"{checked}{required}{described}><span>{label}</span></label>')
                 group = 'choices lab-ranges' if f.get('display') == 'lab-ranges' else 'choices'
                 fields.append(f'<fieldset class="field" data-field="{f["id"]}"><legend>{esc(f["label"])}</legend>{hint}<div class="{group}">{"".join(options)}</div></fieldset>')
-        refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])}</a></li>' for r in d['references'])
         payload=json.dumps(d,ensure_ascii=False).replace('<','\\u003c')
         analysis = pv_analysis if d['slug'] == 'echocardiography-hemodynamics' else ''
         form_button = '' if analysis else '<button type="submit" class="calculate-button">Calculate result</button>'
@@ -160,14 +176,11 @@ def build_calculators(root, output, frame):
 </dialog>
 <script type="module" src="/calculators/echo-mobile-results.js"></script>
 ''' if analysis else ''
-        body=f'''<a class="back-link" href="/calculators/">← All calculators</a>
-<section class="calculator-heading"><div class="eyebrow">{esc(" · ".join(areas_by_slug[d["slug"]]))}</div><h1>{esc(d["title"])}</h1><p>{esc(d["summary"])}</p></section>
-<p class="clinical-note">{esc(d["note"])}</p>
+        body=f'''{heading}
 <div class="{layout_class}"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">{form_hint}</p>
 {''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p>{form_button}</form>
 {analysis}
 <aside class="result-panel" aria-label="Calculator result"><div id="calculator-result" aria-live="polite"><span class="eyebrow">RESULT</span><h2>Ready when you are.</h2><p>{result_hint}</p></div>{pv_results}</aside></div>
-{mobile_results}{methodology}<section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>
+{mobile_results}{methodology}{evidence}
 <script type="application/json" id="calculator-definition">{payload}</script><noscript><p>Enable JavaScript to calculate results.</p></noscript>'''
-        folder=target/d['slug'];folder.mkdir()
         (folder/'index.html').write_text(page(d['title'],d['slug'],body))

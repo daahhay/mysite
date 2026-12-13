@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "heaven-criteria",
+    "title": "HEAVEN Criteria",
+    "category": "Airway",
+    "summary": "Check for six predictors of difficult laryngoscopy and reduced first-attempt success during emergency intubation.",
+    "note": "The HEAVEN checklist was developed in emergency air-medical intubation cohorts. The count describes risk factors and does not provide an individual probability of failure.",
+    "method": "Count each present factor once. The oxygen saturation criterion is assessed at initial laryngoscopy, and the size criterion uses operator judgment about the effect of obesity on ventilation or laryngoscopy.",
+    "fields": [
+      {"id":"hypoxemia","label":"Hypoxemia","help":"Oxygen saturation of 93% or less at initial laryngoscopy.","type":"radio","options":[{"label":"Absent","value":0},{"label":"Present","value":1}]},
+      {"id":"size","label":"Extremes of size","help":"Age 8 years or younger, or obesity anticipated to interfere with bag-mask ventilation or laryngoscopic visualization.","type":"radio","options":[{"label":"Absent","value":0},{"label":"Present","value":1}]},
+      {"id":"anatomy","label":"Anatomic challenge","help":"Anatomic obstruction or distortion expected to limit the view, such as restricted mouth opening, trauma, swelling, a mass or a foreign body.","type":"radio","options":[{"label":"Absent","value":0},{"label":"Present","value":1}]},
+      {"id":"fluid","label":"Vomit, blood or other airway fluid","help":"Pharyngeal fluid likely to interfere with ventilation or visualization.","type":"radio","options":[{"label":"Absent","value":0},{"label":"Present","value":1}]},
+      {"id":"anemia","label":"Exsanguination or anemia","help":"Suspected acute or chronic anemia that may shorten the time before desaturation during apnea.","type":"radio","options":[{"label":"Absent","value":0},{"label":"Present","value":1}]},
+      {"id":"neck","label":"Limited neck mobility","help":"Restricted movement of the cervical spine, including immobilization.","type":"radio","options":[{"label":"Absent","value":0},{"label":"Present","value":1}]}
+    ],
+    "references": [
+      {"label":"Davis et al., derivation of the HEAVEN criteria","url":"https://pubmed.ncbi.nlm.nih.gov/28739243/"},
+      {"label":"Davis et al., air-medical validation cohort","url":"https://pubmed.ncbi.nlm.nih.gov/29331494/"},
+      {"label":"Nausheen et al., definitions and direct/video laryngoscopy cohort","url":"https://doi.org/10.1186/s13049-019-0614-6"}
+    ],
+    "reviewed": "13 December 2026"
+  },
+  {
+    "slug": "4at-delirium",
+    "title": "4 A's Test (4AT) for Delirium",
+    "category": "Delirium and cognition",
+    "summary": "Score alertness, orientation, attention and recent change to screen for delirium and cognitive impairment.",
+    "note": "Use the official 4AT instructions to administer the assessment, then enter the findings here. Account for hearing, language or communication barriers and follow up on clinical concerns.",
+    "method": "Sum the four item scores (0 to 12). Adapted from the 4AT © 2011-2014 Alasdair MacLullich, Tracy Ryan and Helen Cash (CC BY 4.0). The web form abbreviates response labels and formats score entry electronically. The published validation applies to the official instrument. No warranty of accuracy or fitness for purpose is given.",
+    "fields": [
+      {"id":"alertness","label":"Alertness","help":"Observe wakefulness and agitation. Brief mild drowsiness after waking, lasting less than 10 seconds, scores 0.","type":"radio","options":[{"label":"Normal or briefly drowsy","value":0},{"label":"Clearly abnormal","value":4}]},
+      {"id":"amt4","label":"Orientation (AMT4)","help":"Ask for age, date of birth, current place and current year.","type":"radio","options":[{"label":"All correct","value":0},{"label":"1 error","value":1},{"label":"2 or more errors, or untestable","value":2}]},
+      {"id":"attention","label":"Attention","help":"Ask for the months backward from December. One prompt to identify the month before December is allowed.","type":"radio","options":[{"label":"At least 7 consecutive months correct","value":0},{"label":"Fewer than 7 correct or declines","value":1},{"label":"Unable to attempt due to illness, drowsiness or inattention","value":2}]},
+      {"id":"change","label":"Acute change or fluctuation","help":"Assess meaningful change in alertness, cognition or other mental function beginning in the last 2 weeks and evident in the last 24 hours.","type":"radio","options":[{"label":"No evidence of acute change","value":0},{"label":"Evidence present","value":4}]}
+    ],
+    "references": [
+      {"label":"Official 4AT administration guide and scoring","url":"https://www.the4at.com/userguide"},
+      {"label":"Bellelli et al., validation in hospitalized older adults","url":"https://pubmed.ncbi.nlm.nih.gov/24590568/"},
+      {"label":"4AT attribution and licence terms","url":"https://www.the4at.com/attribution"},
+      {"label":"Creative Commons Attribution 4.0 licence","url":"https://creativecommons.org/licenses/by/4.0/"}
+    ],
+    "reviewed": "13 December 2026"
+  }
+]
