@@ -61,6 +61,10 @@ class PVIntegrationTests(unittest.TestCase):
                 self.assertLess(order.index(result), methodology_index)
             for result in ('pv-patient-view', 'pv-simulation-view'):
                 self.assertIn('hidden', by_id[result][1])
+            self.assertEqual(by_id['echo-mobile-dialog'][0], 'dialog')
+            self.assertIn('hidden', by_id['echo-mobile-dock'][1])
+            self.assertTrue(any(tag == 'button' and attrs.get('aria-controls') == 'echo-mobile-dialog'
+                                for tag, attrs, _ in page))
             self.assertEqual(by_id['pv-simulation'][2], ('pv-analysis', 'pv-education'))
             self.assertEqual(by_id['field-sbp'][2], ('calculator-form',))
             for key in ('edv', 'esv', 'lvedp', 'pep', 'lvet'):
@@ -77,7 +81,10 @@ class PVIntegrationTests(unittest.TestCase):
             self.assertTrue(all((root / asset).is_file() for asset in [
                 'pv-loop-ui.js', 'pv-loop-chart.mjs', 'pv-loop.mjs', 'pv-mechanics.mjs',
                 'pv-simulation.mjs', 'pv-exports.mjs', 'pv-analysis.css',
+                'echo-mobile-results.js', 'echo-mobile-results.css',
             ]))
             for other in root.rglob('index.html'):
                 if other != route:
-                    self.assertNotIn('id="pv-analysis"', other.read_text(encoding='utf-8'))
+                    content = other.read_text(encoding='utf-8')
+                    self.assertNotIn('id="pv-analysis"', content)
+                    self.assertNotIn('echo-mobile-results', content)
