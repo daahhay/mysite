@@ -51,7 +51,8 @@ function readResults() {
   for (const {section, rows, label, value, simulated} of resultSources) {
     if (section.hidden) continue;
     for (const row of section.querySelectorAll(rows)) {
-      const name = row.querySelector(label).textContent.trim();
+      const labelElement = row.querySelector(label);
+      const name = labelElement.firstChild?.textContent.trim();
       if (!simulated && inputEchoes.has(name)) continue;
       const number = row.querySelector(value).firstChild?.textContent.trim();
       if (!number || number.startsWith('Unavailable')) continue;
@@ -61,6 +62,7 @@ function readResults() {
         key: section.id + ':' + name,
         label: simulated ? 'Simulated ' + shortName : shortName,
         value: number,
+        reference: labelElement.querySelector('.echo-reference')?.textContent,
         rank: preferred < 0 ? priority.length : preferred,
         section
       });
@@ -99,6 +101,12 @@ function syncPreview() {
       const value = document.createElement('strong');
       value.textContent = metric.value;
       item.append(label, value);
+      if (metric.reference) {
+        const reference = document.createElement('small');
+        reference.className = 'echo-reference';
+        reference.textContent = metric.reference;
+        item.append(reference);
+      }
       return item;
     }));
   }

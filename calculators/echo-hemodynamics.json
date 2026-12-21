@@ -429,7 +429,8 @@
         "unit": "mmHg",
         "min": 40,
         "max": 300,
-        "step": "any"
+        "step": "any",
+        "reference": "Normal office BP: <120 mmHg"
       },
       {
         "id": "dbp",
@@ -438,7 +439,8 @@
         "unit": "mmHg",
         "min": 20,
         "max": 200,
-        "step": "any"
+        "step": "any",
+        "reference": "Normal office BP: <80 mmHg"
       },
       {
         "id": "hr",
@@ -447,7 +449,8 @@
         "unit": "beats/min",
         "min": 20,
         "max": 250,
-        "step": "any"
+        "step": "any",
+        "reference": "Resting ref. 60-100 beats/min"
       },
       {
         "id": "bsa",
@@ -456,7 +459,8 @@
         "unit": "m²",
         "min": 0.3,
         "max": 3.5,
-        "step": "any"
+        "step": "any",
+        "reference": "Body-size dependent"
       },
       {
         "id": "ivc_exp",
@@ -465,7 +469,8 @@
         "unit": "mm",
         "min": 0.1,
         "max": 50,
-        "step": "any"
+        "step": "any",
+        "reference": "Ref. ≤21 mm (spontaneous breathing)"
       },
       {
         "id": "ivc_insp",
@@ -475,7 +480,8 @@
         "min": 0,
         "max": 50,
         "step": "any",
-        "help": "Use the minimum diameter during a sniff in a spontaneously breathing patient."
+        "help": "Use the minimum diameter during a sniff in a spontaneously breathing patient.",
+        "reference": "Ref. ≥50% reduction with sniff if expiration diameter ≤21 mm"
       },
       {
         "id": "lvot_d",
@@ -484,7 +490,8 @@
         "unit": "mm",
         "min": 5,
         "max": 50,
-        "step": "any"
+        "step": "any",
+        "reference": "Ref. M: 18.2-25.5 · F: 16.7-22.6 mm"
       },
       {
         "id": "lvot_vti",
@@ -493,7 +500,8 @@
         "unit": "cm",
         "min": 1,
         "max": 100,
-        "step": "any"
+        "step": "any",
+        "reference": "Ref. M: 13.4-26.8 · F: 14.2-29.2 cm"
       },
       {
         "id": "e_lat",
@@ -502,7 +510,8 @@
         "unit": "cm/s",
         "min": 0.1,
         "max": 40,
-        "step": "any"
+        "step": "any",
+        "reference": "Ref. age 20-39: 9.9-22.1 · 40-60: 7.5-17.5 · 60-80: 5.2-13.0 cm/s"
       },
       {
         "id": "e_sep",
@@ -511,7 +520,8 @@
         "unit": "cm/s",
         "min": 0.1,
         "max": 40,
-        "step": "any"
+        "step": "any",
+        "reference": "Ref. age 20-39: 7.2-16.4 · 40-60: 5.7-13.5 · 60-80: 4.1-10.6 cm/s"
       },
       {
         "id": "e_vel",
@@ -520,7 +530,8 @@
         "unit": "cm/s",
         "min": 1,
         "max": 300,
-        "step": "any"
+        "step": "any",
+        "reference": "Ref. age 20-39: 54-111 · 40-60: 47-102 · 60-80: 39-92 cm/s"
       },
       {
         "id": "a_vel",
@@ -530,7 +541,8 @@
         "min": 0,
         "max": 300,
         "step": "any",
-        "help": "Enter 0 when there is no measurable A wave. E/A will be unavailable."
+        "help": "Enter 0 when there is no measurable A wave. E/A will be unavailable.",
+        "reference": "Ref. age 20-39: 24-68 · 40-60: 33-82 · 60-80: 43-97 cm/s"
       }
     ],
     "references": [
@@ -557,10 +569,106 @@
       {
         "label": "Chen et al. Cuff-based estimation of LV end-systolic pressure in the single-beat method",
         "url": "https://pubmed.ncbi.nlm.nih.gov/11738311/"
+      },
+      {
+        "label": "2025 AHA/ACC adult blood pressure guideline",
+        "url": "https://doi.org/10.1161/HYP.0000000000000249"
+      },
+      {
+        "label": "2022 ESC/ERS pulmonary hypertension guideline (Table 11)",
+        "url": "https://doi.org/10.1093/eurheartj/ehac237"
+      },
+      {
+        "label": "2015 ASE/EACVI chamber quantification (Table 2)",
+        "url": "https://www.asecho.org/wp-content/uploads/2025/04/2015_ChamberQuantificationREV.pdf"
+      },
+      {
+        "label": "WASE study of normal LVOT measurements",
+        "url": "https://doi.org/10.1093/ehjci/jeac220"
+      },
+      {
+        "label": "2024 BSE diastolic function guideline (LV filling pressures)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11145885/"
+      },
+      {
+        "label": "PiCCO hemodynamic monitoring reference values",
+        "url": "https://www.getinge.com/dam/hospital/documents/english/picco_decision_tree-46004-en.pdf"
+      },
+      {
+        "label": "Hemodynamic assessment by right heart catheterization (Table 2)",
+        "url": "https://doi.org/10.1016/j.jchf.2024.03.020"
+      },
+      {
+        "label": "Resting cardiac power in healthy men",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1860956/"
+      },
+      {
+        "label": "Reant et al. Doppler systolic time intervals",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20660604/"
+      },
+      {
+        "label": "ESC/EACVI/HFA consensus on ventricular-arterial coupling",
+        "url": "https://doi.org/10.1002/ejhf.1436"
+      },
+      {
+        "label": "Queensland Health adult resting clinical measurements",
+        "url": "https://www.ccm.health.qld.gov.au/adult-health-checks/clinical-measurements-adult"
       }
     ],
     "note": "The IVC-based pressure estimate is intended for spontaneously breathing adults. Invasive measurements may be needed when echo estimates or clinical findings are discordant.",
     "method": "Flow is LVOT area × VTI and heart rate. MAP is (SBP + 2 × DBP) ÷ 3. CPO and CPI use MAP × CO or CI ÷ 451. SVR and SVRi use the difference between MAP and estimated RAP × 80 ÷ CO or CI. The 2025 ASE IVC thresholds give 3 mmHg for diameter ≤21 mm with ≥50% collapse, 15 mmHg for diameter >21 mm with <50% collapse, and 8 mmHg otherwise. Estimated wedge pressure is 1.24 × E/e′ (average) + 1.9. The illustrative cardiac output at CI 2.2 equals 2.2 × BSA.",
-    "reviewed": "4 December 2026"
+    "reviewed": "4 December 2026",
+    "result_references": {
+      "Blood pressure": "Normal office BP: <120/<80 mmHg",
+      "Mean arterial pressure (MAP)": "Monitoring ref. 70-105 mmHg",
+      "Pulse pressure": "Typical resting value: ~40 mmHg",
+      "IVC collapsibility index": "Ref. ≥50% with IVC ≤21 mm (sniff)",
+      "IVC distensibility index": "Ventilation and loading dependent",
+      "Estimated right atrial pressure (RAP)": "Echo ref. 0-5 mmHg (estimate 3)",
+      "LVOT cross-sectional area": "Ref. derived M: 2.60-5.11 · F: 2.19-4.01 cm²",
+      "Stroke volume (SV)": "Resting ref. 60-100 mL",
+      "Stroke volume index (SVi)": "Resting ref. 33-47 mL/m²",
+      "Cardiac output (CO)": "Resting ref. 4-8 L/min",
+      "Cardiac index (CI)": "Resting ref. 2.5-4.0 L/min/m²",
+      "Cardiac power output (CPO)": "Typical resting value: ~1 W",
+      "Cardiac power index (CPI)": "Monitoring ref. 0.50-0.70 W/m²",
+      "Reference CO at CI 2.2": "Illustrative comparison",
+      "Systemic vascular resistance (SVR)": "Monitoring ref. 900-1200 dyn·s·cm⁻⁵",
+      "Systemic vascular resistance index (SVRi)": "Monitoring ref. 1700-2400 dyn·s·cm⁻⁵·m²",
+      "Average e′": "Ref. age 20-39: 8.7-19.1 · 40-60: 6.7-15.4 · 60-80: 4.7-11.7 cm/s",
+      "Mitral E velocity": "Ref. age 20-39: 54-111 · 40-60: 47-102 · 60-80: 39-92 cm/s",
+      "Mitral A velocity": "Ref. age 20-39: 24-68 · 40-60: 33-82 · 60-80: 43-97 cm/s",
+      "E/A ratio": "Ref. age 20-39: 0.88-2.73 · 40-60: 0.69-2.07 · 60-80: 0.50-1.40",
+      "E/e′ (septal)": "Ref. age 20-39: 4.0-9.1 · 40-60: 4.9-12.1 · 60-80: 5.9-15.2",
+      "E/e′ (lateral)": "Ref. age 20-39: 2.5-6.3 · 40-60: 3.6-9.4 · 60-80: 4.8-12.6",
+      "E/e′ (average)": "Ref. age 20-39: 4.0-9.1 · 40-60: 4.6-11.5 · 60-80: 5.2-14.0",
+      "Estimated pulmonary capillary wedge pressure (PCWP)": "Invasive ref. ≤12 mmHg",
+      "LVEDV": "Ref. 2D M: 62-150 · F: 46-106 mL",
+      "LVESV": "Ref. 2D M: 21-61 · F: 14-42 mL",
+      "LVEDV index": "Ref. 2D M: 34-74 · F: 29-61 mL/m²",
+      "LVESV index": "Ref. 2D M: 11-31 · F: 8-24 mL/m²",
+      "LVEF": "Ref. 2D M: 52-72 · F: 54-74 %",
+      "LV end-diastolic pressure": "Invasive ref. 4-12 mmHg",
+      "LV ejection time": "Healthy cohort: 302 ± 22 ms (mean ± SD)",
+      "Pre-ejection period": "Heart rate and ECG timing dependent",
+      "End-systolic elastance (Ees)": "Chen method ref. 2.3 ± 1.0 mmHg/mL (mean ± SD)",
+      "Ea/Ees (forward Doppler SV)": "Doppler ref. 1.0 ± 0.36 (mean ± SD)",
+      "LV end-systolic pressure": "Estimate depends on systolic BP",
+      "Volumetric stroke volume": "Resting ref. 60-100 mL",
+      "Forward Doppler stroke volume": "Resting ref. 60-100 mL",
+      "Volumetric stroke volume index": "Resting ref. 33-47 mL/m²",
+      "Volumetric cardiac output": "Resting ref. 4-8 L/min",
+      "Volumetric cardiac index": "Resting ref. 2.5-4.0 L/min/m²",
+      "Average E/e′": "Ref. age 20-39: 4.0-9.1 · 40-60: 4.6-11.5 · 60-80: 5.2-14.0",
+      "Estimated PCWP": "Invasive ref. ≤12 mmHg",
+      "Cuff systolic pressure": "Normal office BP: <120 mmHg",
+      "Cuff diastolic pressure": "Normal office BP: <80 mmHg",
+      "Heart rate": "Resting ref. 60-100 beats/min",
+      "Body surface area": "Body-size dependent",
+      "Effective arterial elastance (Doppler SV)": "Doppler ref. 2.2 ± 0.8 mmHg/mL (mean ± SD)",
+      "Effective arterial elastance (Ea)": "Depends on stroke volume method and loading",
+      "Ea/Ees (volumetric SV)": "Depends on stroke volume method"
+    },
+    "reference_note": "Adult resting references are provided for context. M = male, F = female. Age bands are in years. LV volume and ejection fraction ranges apply to biplane 2D echocardiography. Invasive and monitoring ranges are comparisons for echo estimates. Reference values vary with measurement method, age, body size and loading conditions."
   }
 ]

@@ -127,7 +127,12 @@ def build_calculators(root, output, frame):
             if f.get('optional') and not help_text:
                 help_text='Optional · leave blank if not measured.'
             hint=f'<p id="help-{f["id"]}" class="field-help">{esc(help_text)}</p>' if help_text else ''
-            described=f' aria-describedby="help-{f["id"]}"' if help_text else ''
+            descriptions = [f'help-{f["id"]}'] if help_text else []
+            if reference := f.get('reference'):
+                reference_id = f'reference-{f["id"]}'
+                hint += f'<small id="{reference_id}" class="echo-reference">{esc(reference)}</small>'
+                descriptions.append(reference_id)
+            described = f' aria-describedby="{" ".join(descriptions)}"' if descriptions else ''
             if f.get('type')=='number':
                 required='' if f.get('optional') else ' required'
                 unit = inline_selects.get(f['id'])
@@ -176,8 +181,10 @@ def build_calculators(root, output, frame):
 </dialog>
 <script type="module" src="/calculators/echo-mobile-results.js"></script>
 ''' if analysis else ''
+        reference_note = (f'<p class="echo-reference echo-reference-note">{esc(d["reference_note"])}</p>'
+                          if d.get('reference_note') else '')
         body=f'''{heading}
-<div class="{layout_class}"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">{form_hint}</p>
+<div class="{layout_class}"><form id="calculator-form" novalidate><div class="form-heading"><h2>Patient inputs</h2><button type="reset" class="reset-button">Reset</button></div><p class="muted">{form_hint}</p>{reference_note}
 {''.join(fields)}<p id="form-error" class="form-error" role="alert" tabindex="-1"></p>{form_button}</form>
 {analysis}
 <aside class="result-panel" aria-label="Calculator result"><div id="calculator-result" aria-live="polite"><span class="eyebrow">RESULT</span><h2>Ready when you are.</h2><p>{result_hint}</p></div>{pv_results}</aside></div>

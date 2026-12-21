@@ -11,17 +11,20 @@
         <div class="field">
           <label for="pv-edv">LV end-diastolic volume (LVEDV)</label>
           <p class="field-help" id="pv-edv-help">Use biplane Simpson or 3D echo at end diastole. Avoid apical foreshortening.</p>
-          <div class="number-control"><input id="pv-edv" name="edv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-edv-help"><span>mL</span></div>
+          <small class="echo-reference" id="pv-edv-reference">Ref. 2D M: 62-150 · F: 46-106 mL</small>
+          <div class="number-control"><input id="pv-edv" name="edv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-edv-help pv-edv-reference"><span>mL</span></div>
         </div>
         <div class="field">
           <label for="pv-esv">LV end-systolic volume (LVESV)</label>
           <p class="field-help" id="pv-esv-help">Use the smallest cavity volume. Match the imaging method and beat used for LVEDV.</p>
-          <div class="number-control"><input id="pv-esv" name="esv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-esv-help"><span>mL</span></div>
+          <small class="echo-reference" id="pv-esv-reference">Ref. 2D M: 21-61 · F: 14-42 mL</small>
+          <div class="number-control"><input id="pv-esv" name="esv" type="number" min="0.1" max="1500" step="any" inputmode="decimal" aria-describedby="pv-esv-help pv-esv-reference"><span>mL</span></div>
         </div>
         <div class="field">
           <label for="pv-lvedp">LV end-diastolic pressure (LVEDP)</label>
           <p class="field-help" id="pv-lvedp-help">Optional. Use LV pressure at end diastole from a catheter trace or enter an independently obtained estimate and identify its source.</p>
-          <div class="number-control"><input id="pv-lvedp" name="lvedp" type="number" min="0" max="150" step="any" inputmode="decimal" aria-describedby="pv-lvedp-help"><span>mmHg</span></div>
+          <small class="echo-reference" id="pv-lvedp-reference">Invasive ref. 4-12 mmHg</small>
+          <div class="number-control"><input id="pv-lvedp" name="lvedp" type="number" min="0" max="150" step="any" inputmode="decimal" aria-describedby="pv-lvedp-help pv-lvedp-reference"><span>mmHg</span></div>
         </div>
         <div class="field">
           <label for="pv-pressure-source">LVEDP source</label>
@@ -46,12 +49,14 @@
         <div class="field">
           <label for="pv-pep">Pre-ejection period (PEP)</label>
           <p class="field-help" id="pv-pep-help">On an ECG-gated LVOT pulsed-wave Doppler trace, measure from the ECG R wave to the onset of aortic flow.</p>
-          <div class="number-control"><input id="pv-pep" name="pep" type="number" min="1" max="400" step="any" inputmode="decimal" aria-describedby="pv-pep-help"><span>ms</span></div>
+          <small class="echo-reference" id="pv-pep-reference">Heart rate and ECG timing dependent</small>
+          <div class="number-control"><input id="pv-pep" name="pep" type="number" min="1" max="400" step="any" inputmode="decimal" aria-describedby="pv-pep-help pv-pep-reference"><span>ms</span></div>
         </div>
         <div class="field">
           <label for="pv-lvet">LV ejection time (LVET)</label>
           <p class="field-help" id="pv-lvet-help">Measure from the onset to the end of aortic flow on the same Doppler beat.</p>
-          <div class="number-control"><input id="pv-lvet" name="lvet" type="number" min="1" max="700" step="any" inputmode="decimal" aria-describedby="pv-lvet-help"><span>ms</span></div>
+          <small class="echo-reference" id="pv-lvet-reference">Healthy cohort: 302 ± 22 ms (mean ± SD)</small>
+          <div class="number-control"><input id="pv-lvet" name="lvet" type="number" min="1" max="700" step="any" inputmode="decimal" aria-describedby="pv-lvet-help pv-lvet-reference"><span>ms</span></div>
         </div>
       </form>
       <p class="form-error" id="pv-advanced-error" role="status"></p>

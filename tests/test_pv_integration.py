@@ -67,6 +67,12 @@ class PVIntegrationTests(unittest.TestCase):
                                 for tag, attrs, _ in page))
             self.assertEqual(by_id['pv-simulation'][2], ('pv-analysis', 'pv-education'))
             self.assertEqual(by_id['field-sbp'][2], ('calculator-form',))
+            for field in ('sbp', 'dbp', 'hr', 'bsa', 'ivc_exp', 'ivc_insp',
+                          'lvot_d', 'lvot_vti', 'e_lat', 'e_sep', 'e_vel', 'a_vel'):
+                ref_id = 'reference-' + field
+                self.assertIn(ref_id, by_id['field-' + field][1]['aria-describedby'].split())
+                self.assertEqual(by_id[ref_id][0], 'small')
+                self.assertEqual(by_id[ref_id][1]['class'], 'echo-reference')
             for key in ('edv', 'esv', 'lvedp', 'pep', 'lvet'):
                 _, attrs, parents = by_id['pv-' + key]
                 expected = ('pv-analysis', 'pv-basic', 'pv-loop-form')
@@ -74,6 +80,9 @@ class PVIntegrationTests(unittest.TestCase):
                     expected = ('pv-analysis', 'pv-advanced', 'pv-advanced-form')
                 self.assertEqual(parents, expected)
                 self.assertNotIn('required', attrs)
+                ref_id = 'pv-' + key + '-reference'
+                self.assertIn(ref_id, attrs['aria-describedby'].split())
+                self.assertEqual(by_id[ref_id][0], 'small')
             outputs = [attrs for _, attrs, _ in page if attrs.get('class') == 'pv-results']
             self.assertEqual(len(outputs), 1)
             self.assertIn('hidden', outputs[0])
@@ -88,3 +97,4 @@ class PVIntegrationTests(unittest.TestCase):
                     content = other.read_text(encoding='utf-8')
                     self.assertNotIn('id="pv-analysis"', content)
                     self.assertNotIn('echo-mobile-results', content)
+                    self.assertNotIn('class="echo-reference"', content)

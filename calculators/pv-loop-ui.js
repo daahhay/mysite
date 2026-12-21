@@ -6,6 +6,7 @@ import {exportPvAnalysis} from './pv-exports.mjs';
 
 const byId = id => document.getElementById(id);
 const patientForm = byId('calculator-form');
+const resultReferences = JSON.parse(byId('calculator-definition').textContent).result_references;
 const pvForm = byId('pv-loop-form');
 const simulation = byId('pv-simulation');
 const panel = byId('pv-analysis');
@@ -219,7 +220,9 @@ function mountResults(container, label, showDisclaimer = false) {
     const list = element(metrics, 'dl', '', 'pv-readouts');
     for (const {label, value, unit, status, method} of analysis.rows) {
       const row = element(list, 'div', '', 'breakdown-row');
-      element(row, 'dt', label);
+      const name = element(row, 'dt', label);
+      const reference = showDisclaimer && resultReferences?.[label];
+      if (reference) element(name, 'small', reference, 'echo-reference');
       const formatted = value !== 0 && (Math.abs(value) < 0.001 || Math.abs(value) > 1e6)
         ? value.toExponential(3) : numberFormat.format(value);
       const measurement = element(row, 'dd', formatted + (unit ? ' ' + unit : ''));

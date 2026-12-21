@@ -205,7 +205,9 @@ if (form) {
         if (metricGroup) add(metricParent, 'h3', metricGroup);
       }
       const line = add(metricParent, 'div', '', 'breakdown-row result-metric');
-      add(line, 'span', metric.label);
+      const label = add(line, 'span', metric.label);
+      const reference = definition.result_references?.[metric.label];
+      if (reference) add(label, 'small', reference, 'echo-reference');
       add(line, 'strong', metric.value);
     }
     if (answer.outcomes) {
