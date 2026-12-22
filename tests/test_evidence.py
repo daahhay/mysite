@@ -108,26 +108,30 @@ class EvidenceTests(unittest.TestCase):
         self.assertIn('content="noindex"', frame('Trial', '', '/evidence/publications/trial/', '', noindex=True))
         self.assertIn('content="noindex"', frame('Blog', '', '/blog/', ''))
 
-    def test_compact_listing_preserves_localized_results_and_comparison(self):
+    def test_evidence_home_and_study_layout_in_both_languages(self):
         self.publication('trial', acronym='STUDY', ru={
             'translation_status': 'published', 'overview': 'Описание выборки.',
             'findings': [{'text': 'Результаты исследования.'}], 'relevance': 'Значение для практики.',
         })
         pages = render_evidence(load_evidence(self.root), frame)
-        for directory, topic in [('evidence/', 'Shock'), ('evidence/ru/', 'Шок')]:
+        for directory in ('evidence/', 'evidence/ru/'):
             page = pages[directory + 'index.html']
-            self.assertIn('data-evidence-view="table"', page)
-            self.assertIn('<details class="evidence-item"', page)
-            self.assertLess(page.index('class="evidence-search"'), page.index('class="evidence-sections"'))
-            self.assertLess(page.index('data-evidence-results'), page.index('class="evidence-updates"'))
-            self.assertNotIn('Latest digest', page)
-            self.assertNotIn('Последний выпуск', page)
+            self.assertEqual(page.count('class="evidence-card"'), 4)
+            self.assertIn(f'href="/{directory}weekly-digest/"', page)
+            self.assertLess(page.index('class="evidence-cards"'), page.index('class="evidence-updates"'))
+            self.assertLess(page.index('class="evidence-updates"'), page.index('class="evidence-search"'))
+            self.assertIn('class="evidence-filters"', page)
+            self.assertIn('data-evidence-expand="all"', page)
+            self.assertIn('data-evidence-expand="none"', page)
+            self.assertIn('<table class="evidence-table"', page)
+            self.assertNotIn('data-evidence-view=', page)
             index = json.loads(pages[directory + 'search-index.json'])['trial']
-            self.assertIn(topic, index['compact'])
             self.assertIn('data-evidence-detail', index['row'])
             record = pages[directory + 'publications/trial/index.html']
-            self.assertIn('<h1>STUDY</h1>', record)
-            self.assertIn('A trial in shock', record)
+            self.assertIn('<h1>A trial in shock</h1>', record)
+            self.assertIn('<strong>STUDY</strong>', record)
+            for document in (page, record):
+                self.assertIn(f'href="/{directory}edit/"', document.split('<footer', 1)[1])
         self.assertIn('Результаты исследования.', pages['evidence/ru/index.html'])
 
     def test_digest_feed_only_includes_public_issues(self):

@@ -34,12 +34,24 @@ class BlogTests(unittest.TestCase):
             self.assertNotIn('Edniev', page)
             self.assertIn('<strong>Erdniev T</strong>', page)
             self.assertNotIn('id="image-loader"', page)
-        for path in ('/blog/', '/calculators/', '/drugs/', '/evidence/'):
+            self.assertNotIn('class="interests"', page)
+            self.assertNotIn('/edit/', page)
+            self.assertIn('class="profile-links"', page)
+        editors = {
+            '/blog/': '/blog/edit/', '/blog/article/': '/blog/edit/',
+            '/calculators/': 'https://app.pagescms.org/github/daahhay/mysite/main/collection/calculator_areas',
+            '/drugs/': '/drugs/edit/', '/drugs/propofol/': '/drugs/edit/',
+            '/evidence/': '/evidence/edit/',
+        }
+        for path, target in editors.items():
             page = blog.frame('Library', '', path, '')
             for section in ('blog', 'calculators', 'drugs', 'evidence'):
                 self.assertIn(f'href="{blog.ORIGIN}/{section}/"', page)
             self.assertNotRegex(page, r'href="(?:https?://(?:www[.])?tamerlanerdniev[.]ru)?/(?:index[.]html|main_ru[.]html)?"')
-            self.assertNotIn('/edit/', page)
+            footer = page.split('<footer', 1)[1]
+            self.assertIn(f'href="{target}"', footer)
+            self.assertNotRegex(footer, 'scholar.google.com|orcid.org|linkedin.com')
+        self.assertIn('main/collection/posts', blog.editor_page())
 
     def test_article_cover_and_inline_figure_survive_rendering(self):
         self.write_post(cover='/media/blog/original.png', cover_alt='Original cover')

@@ -188,6 +188,8 @@
   z-index: 20;
   pointer-events: none;
 }
+/* Leave the editor link above the floating reader buttons at the end of the page. */
+.blog-footer { padding-bottom: max(90px, calc(74px + env(safe-area-inset-bottom))); }
 .reader-controls {
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
@@ -264,7 +266,6 @@ body:has(.reader-menu[open], .reader-figure[open]) { overflow: hidden; }
   .article-body .article-callout { padding: 16px 18px; }
   .reader-enhanced .reading-layout .article-toc { display: none; }
   .reader-controls .reader-contents { display: block; }
-  .reader-enhanced .blog-footer { padding-bottom: 90px; }
   .article-actions .attachments h2 { font-size: .8rem; }
   .reader-menu .article-toc .toc-level-2 a { font-size: .9rem; }
 }

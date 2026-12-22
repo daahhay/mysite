@@ -78,17 +78,6 @@ RUSSIAN = {
     'Publication name': 'Название публикации',
     'All': 'Все',
     'Filters': 'Фильтры',
-    'Advanced filters': 'Расширенные фильтры',
-    'Publication view': 'Вид публикаций',
-    'List': 'Список',
-    'Compare': 'Сравнить',
-    'View findings': 'Результаты',
-    'Hide findings': 'Свернуть',
-    'View publication': 'Открыть публикацию',
-    'Cardiology': 'Кардиология',
-    'Critical care': 'Интенсивная терапия',
-    'Guidelines': 'Рекомендации',
-    'Weekly digest': 'Дайджест',
     'Reset filters': 'Сбросить фильтры',
     'Expand topics': 'Развернуть темы',
     'Collapse topics': 'Свернуть темы',
@@ -287,7 +276,12 @@ class EvidencePages:
         crumb = ''
         if parent:
             crumb = hyperlink(path(self.lang), self.t('Back to evidence library'), 'evidence-crumb')
-        return f'<section class="evidence-intro"><div>{crumb}<h1>{esc(title)}</h1>{caption}</div></section>'
+        language_links = []
+        for lang, label in [('en', 'English'), ('ru', 'Русский')]:
+            current = ' aria-current="page"' if lang == self.lang else ''
+            language_links.append(f'<a href="{path(lang, *parts)}" data-evidence-language hreflang="{lang}" lang="{lang}"{current}>{label}</a>')
+        return (f'<section class="evidence-intro"><div>{crumb}<h1>{esc(title)}</h1>{caption}</div>'
+                f'<nav class="article-languages" aria-label="{esc(self.t("Language"))}">{"".join(language_links)}</nav></section>')
 
     def page(self, title, description, parts, body, notice=False, noindex=False):
         preview = f'<p class="evidence-preview">{esc(self.t("Local editorial preview"))}</p>' if self.preview else ''
@@ -295,13 +289,8 @@ class EvidencePages:
             body += ('<p class="evidence-notice">'
                      + esc(self.t('Evidence for education and clinical reference. Review the original sources and applicable guidance.'))
                      + '</p>')
-        language_links = []
-        for lang, label in [('en', 'EN'), ('ru', 'RU')]:
-            current = ' aria-current="page"' if lang == self.lang else ''
-            language_links.append(f'<a href="{path(lang, *parts)}" data-evidence-language hreflang="{lang}" lang="{lang}"{current}>{label}</a>')
-        languages = f'<nav class="article-languages" aria-label="{esc(self.t("Language"))}">{"".join(language_links)}</nav>'
         html = self.frame(title, description, path(self.lang, *parts), f'<div class="evidence">{preview}{body}</div>',
-                          lang=self.lang, noindex=self.preview or noindex, languages=languages)
+                          lang=self.lang, noindex=self.preview or noindex)
         html = html.replace('</head>', '<link rel="stylesheet" href="/evidence/evidence.css"></head>')
         return html.replace('</body>', '<script src="/evidence/evidence.js" defer></script></body>')
 
@@ -381,35 +370,6 @@ class EvidencePages:
                 f'<p class="evidence-guide-status" data-status="{esc(status)}">'
                 f'{esc(self.labels(GUIDELINE_STATUSES, status))}</p>')
 
-    def record_topics(self, record):
-        return ', '.join(self.title(self.topics[key]) for key in record.get('topics') or [] if key in self.topics)
-
-    def study_summary(self, record, version, level):
-        guideline = record.get('guideline')
-        sections = [
-            ('Study overview', f'<p>{esc(version["overview"])}</p>' if version.get('overview') else ''),
-            ('Key recommendations' if guideline else 'Key findings', finding_markup(version.get('findings'))),
-            ('Clinical implications' if guideline else 'Clinical relevance',
-             f'<p>{esc(version["relevance"])}</p>' if version.get('relevance') else ''),
-        ]
-        return ''.join(f'<section><h{level}>{esc(self.t(label))}</h{level}>{content}</section>'
-                       for label, content in sections if content)
-
-    def compact_row(self, record, version, name, note):
-        link = self.record_path(record['id'])
-        year = (record.get('date') or '')[:4]
-        topic = self.record_topics(record) or self.labels(PUBLICATION_TYPES, record.get('type') or 'other')
-        notices = ''.join(f'<span class="evidence-note">{esc(label)}</span>'
-                          for label in (note, self.content_status(record)) if label)
-        return (f'<details class="evidence-item" data-publication="{esc(record["id"])}">'
-                f'<summary><strong>{esc(name)}{notices}</strong><span class="evidence-year">{esc(year)}</span>'
-                f'<span class="evidence-topic">{esc(topic)}</span>'
-                f'<span class="evidence-action"><span>{esc(self.t("View findings"))}</span>'
-                f'<span>{esc(self.t("Hide findings"))}</span></span></summary>'
-                f'<div class="evidence-summary"><h3>{hyperlink(link, record["title"])}</h3>'
-                + self.guideline_metadata(record) + self.study_summary(record, version, 4)
-                + hyperlink(link, self.t('View publication'), 'evidence-open') + '</div></details>')
-
     def row_markup(self, record, version, note, guideline_view):
         acronym = f'<div class="evidence-acronym"><strong>{esc(record["acronym"])}</strong></div>' if record.get('acronym') else ''
         title_link = hyperlink(self.record_path(record['id']), record['title'], 'evidence-title')
@@ -458,9 +418,8 @@ class EvidencePages:
             'status': list_values(guideline.get('status')), 'issue': self.issue_membership[identifier],
         }
         details = self.metadata_details(record, version) + self.related_links(record) + self.source_links(record, True)
-        name = record.get('acronym') or version.get('short_title') or record['title']
         entry = {
-            'name': name, 'compact': self.compact_row(record, version, name, note),
+            'name': record.get('acronym') or version.get('short_title') or record['title'],
             'date': published, 'added': record.get('added') or published,
             'updated': record.get('updated') or record.get('added') or published,
             'order': record.get('order'),
@@ -530,17 +489,33 @@ class EvidencePages:
                 pairs[key] = sorted(options, key=lambda item: item[1].casefold(), reverse=key in ('year', 'issue'))
         return pairs
 
-    def compact_list(self, groups, ordered_ids):
+    def static_table(self, groups, ordered_ids, guideline_view):
+        columns = GUIDELINE_COLUMNS if guideline_view else TABLE_COLUMNS
+        heads = ''.join(f'<th scope="col" role="columnheader">{esc(self.t(column))}</th>' for column in columns)
         blocks = []
-        for group in groups:
-            members = set(group['ids'])
-            items = ''.join(self.rows[identifier]['compact'] for identifier in ordered_ids if identifier in members)
-            if items:
-                heading = f'<h2>{esc(group["label"])}</h2>' if group['id'] != 'publications' else ''
-                blocks.append(f'<section class="evidence-list">{heading}{items}</section>')
-        return ''.join(blocks)
+        for position, group in enumerate(groups, start=1):
+            ids = set(group['ids'])
+            visible = [identifier for identifier in ordered_ids if identifier in ids]
+            if not visible:
+                continue
+            title = esc(group['label'])
+            group_id = f'evidence-topic-{position}'
+            # The first page also works without JavaScript. Interactive rows are enhanced on demand.
+            heading = (f'<tr class="evidence-topic-heading" data-tone="{esc(group["tone"])}" role="row">'
+                       f'<th colspan="4" role="columnheader"><span class="evidence-static-topic">{title}</span></th></tr>')
+            rendered = ''.join(
+                self.rows[identifier].get('guideline_row', self.rows[identifier]['row'])
+                if guideline_view else self.rows[identifier]['row']
+                for identifier in visible
+            )
+            blocks.append(f'<tbody role="rowgroup" id="{group_id}" aria-label="{title}">{heading}{rendered}</tbody>')
+        if not blocks:
+            return ''
+        return ('<table class="evidence-table" role="table"><colgroup><col><col><col><col></colgroup>'
+                f'<thead role="rowgroup"><tr role="row">{heads}</tr></thead>{"".join(blocks)}</table>')
 
-    def listing(self, groups, filter_keys, mode='standard', curated=False, navigation=''):
+    def listing(self, groups, filter_keys, mode='standard', curated=False):
+        guideline_view = mode == 'guidelines'
         matched = list(dict.fromkeys(identifier for group in groups for identifier in group['ids']))
         if not curated:
             matched.sort(key=lambda ident: (self.rows[ident]['date'], self.rows[ident]['name']), reverse=True)
@@ -556,9 +531,9 @@ class EvidencePages:
         elif any(self.rows[identifier]['order'] is not None for identifier in matched):
             sorts += f'<option value="manual">{esc(self.t("Curated order"))}</option>'
         controls.append(f'<label>{esc(self.t("Sort by"))}<select name="sort">{sorts}</select></label>')
-        first = self.compact_list(groups, matched[:PAGE_SIZE])
+        first = self.static_table(groups, matched[:PAGE_SIZE], guideline_view)
         state = {
-            'source': path(self.lang) + 'search-index.json?v=2', 'groups': groups,
+            'source': path(self.lang) + 'search-index.json', 'groups': groups,
             'mode': mode, 'curated': curated, 'size': PAGE_SIZE,
             'labels': {key: self.t(key) for key in [
                 *TABLE_COLUMNS, *GUIDELINE_COLUMNS, 'Matches', 'Page', 'of',
@@ -569,23 +544,15 @@ class EvidencePages:
         if not first:
             first = f'<p class="evidence-empty">{esc(self.t("No publications have been added to this view."))}</p>'
         return f'''<section data-evidence-library>
-<form class="evidence-toolbar">
-  <div class="evidence-search" hidden><label>{esc(self.t('Search publications'))}<input type="search" name="q" placeholder="{esc(self.t('Trial, author, finding, DOI or PMID'))}" autocomplete="off"></label>
+<form class="evidence-toolbar" hidden>
+  <div class="evidence-search"><label>{esc(self.t('Search publications'))}<input type="search" name="q" placeholder="{esc(self.t('Trial, author, finding, DOI or PMID'))}" autocomplete="off"></label>
   <button type="reset">{esc(self.t('Reset filters'))}</button></div>
-  {navigation}
-  <details class="evidence-advanced" hidden>
-    <summary>{esc(self.t("Advanced filters"))}</summary>
-    <div class="evidence-filters">{"".join(controls)}</div>
-  </details>
+  <div class="evidence-filters">{"".join(controls)}</div>
 </form>
 <p data-evidence-loading role="status" hidden>{esc(self.t('Loading search and filters…'))}</p>
 <div class="evidence-result-bar" hidden>
   <p data-evidence-count role="status"></p>
-  <div class="evidence-view" role="group" aria-label="{esc(self.t('Publication view'))}">
-    <button type="button" data-evidence-view="list" aria-pressed="true">{esc(self.t('List'))}</button>
-    <button type="button" data-evidence-view="table" aria-pressed="false">{esc(self.t('Compare'))}</button>
-  </div>
-  <div class="evidence-result-actions" hidden><button type="button" data-evidence-expand="all">{esc(self.t('Expand topics'))}</button>
+  <div class="evidence-result-actions"><button type="button" data-evidence-expand="all">{esc(self.t('Expand topics'))}</button>
   <button type="button" data-evidence-expand="none">{esc(self.t('Collapse topics'))}</button></div>
 </div>
 <ul class="evidence-facets" hidden aria-label="{esc(self.t('Filters'))}"></ul>
@@ -640,27 +607,26 @@ class EvidencePages:
                 for record in entries
             ) + '</ul>'
 
-        panels = [('Recently added', items(recent, 'No publications yet.'))]
-        if guidelines:
-            panels.append(('Recently added or updated guidelines', items(guidelines, 'No published guidelines yet.')))
-        if self.ordered_issues:
-            panels.append(('Latest digest', f'<p>{self.issue_link(self.ordered_issues[0])}</p>'))
+        latest = (f'<p>{self.issue_link(self.ordered_issues[0])}</p>'
+                  if self.ordered_issues else f'<p>{esc(self.t("No published issues yet."))}</p>')
+        panels = [('Recently added', items(recent, 'No publications yet.')),
+                  ('Latest digest', latest),
+                  ('Recently added or updated guidelines', items(guidelines, 'No published guidelines yet.'))]
         return '<div class="evidence-updates">' + ''.join(f'<section><h2>{esc(self.t(title))}</h2>{content}</section>'
                                                         for title, content in panels) + '</div>'
 
     def home(self):
         title = self.t('Clinical Evidence')
         description = self.t('Landmark clinical trials, clinical guidelines and recent advances in medicine.')
-        labels = {'cardiology': 'Cardiology', 'critical-care': 'Critical care',
-                  'guidelines': 'Guidelines', 'weekly-digest': 'Weekly digest'}
-        links = ''.join(
-            hyperlink(path(self.lang, item['id']), self.t(labels.get(item['id'], self.title(item))))
-            for item in self.collection_order() if item['kind'] != 'digest' or self.ordered_issues
-        )
-        navigation = f'<nav class="evidence-sections" aria-label="{esc(self.t("Evidence sections"))}">{links}</nav>'
+        tones = {'cardiology': 'blue', 'critical-care': 'rose', 'guidelines': 'slate', 'weekly-digest': 'teal'}
+        cards = ''.join(f'<a class="evidence-card" data-tone="{tones.get(item["id"], "default")}"'
+                        f' href="{path(self.lang, item["id"])}"><strong>{esc(self.title(item))}</strong>'
+                        f'<span>{esc(local(item, "description", self.lang))}</span></a>'
+                        for item in self.collection_order())
         groups = [self.group('publications', self.t('Publication'), 'default', list(self.publications))]
-        body = (self.intro(title, parent=False) + self.listing(groups, FILTERS, navigation=navigation)
-                + self.landing_updates())
+        body = (self.intro(title, description, parent=False)
+                + f'<div class="evidence-cards" aria-label="{esc(self.t("Evidence sections"))}">{cards}</div>'
+                + self.landing_updates() + self.listing(groups, FILTERS))
         return self.page(title, description, (), body, True)
 
     def collection(self, item):
@@ -733,14 +699,21 @@ class EvidencePages:
         title = record['title']
         summary = version.get('overview') or ''
         parts = ('publications', record['id'])
-        short_title = record.get('acronym') or version.get('short_title') or title
-        body = self.intro(short_title, title if short_title != title else '', parts)
+        body = self.intro(title, '', parts)
         notices = ''.join(f'<p class="evidence-preview">{esc(label)}</p>'
                           for label in (self.content_status(record), note) if label)
-        design = version.get('design') or self.labels(PUBLICATION_TYPES, record.get('type') or 'other')
-        metadata = ' · '.join(filter(None, ((record.get('date') or '')[:4], design, self.record_topics(record))))
-        body += f'<article class="evidence-record"><p class="evidence-byline">{esc(metadata)}</p>' + notices
-        body += self.guideline_metadata(record) + self.study_summary(record, version, 2)
+        body += '<article class="evidence-record">' + notices
+        if record.get('acronym'):
+            body += f'<p class="evidence-acronym"><strong>{esc(record["acronym"])}</strong></p>'
+        body += self.guideline_metadata(record)
+        for label, content in [
+            ('Study overview', f'<p>{esc(summary)}</p>' if summary else ''),
+            ('Key recommendations' if record.get('guideline') else 'Key findings', finding_markup(version.get('findings'))),
+            ('Clinical implications' if record.get('guideline') else 'Clinical relevance',
+             f'<p>{esc(version["relevance"])}</p>' if version.get('relevance') else ''),
+        ]:
+            if content:
+                body += f'<section><h2>{esc(self.t(label))}</h2>{content}</section>'
         body += self.metadata_details(record, version) + self.related_links(record) + self.source_links(record) + '</article>'
         return self.page(title, summary or title, parts, body, True)
 

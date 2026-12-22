@@ -50,8 +50,6 @@
   const count = library.querySelector('[data-evidence-count]');
   const activeFilters = library.querySelector('.evidence-facets');
   const actions = library.querySelector('.evidence-result-actions');
-  const viewButtons = [...library.querySelectorAll('[data-evidence-view]')];
-  let view = 'list';
   const pagination = library.querySelector('.evidence-pagination');
   const pageCount = library.querySelector('[data-evidence-page-count]');
   const previous = pagination.querySelector('[data-evidence-page="-1"]');
@@ -82,7 +80,6 @@
         control.value = exists ? value : control === sort ? defaultSort : '';
       }
     }
-    view = params.get('view') === 'table' ? 'table' : 'list';
     const requested = Number(params.get('page'));
     currentPage = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
   }
@@ -98,8 +95,6 @@
         url.searchParams.delete(name);
       }
     }
-    if (view === 'table') url.searchParams.set('view', view);
-    else url.searchParams.delete('view');
     if (currentPage > 1) url.searchParams.set('page', currentPage);
     else url.searchParams.delete('page');
     history.replaceState(null, '', url.href);
@@ -140,7 +135,6 @@
       activeFilters.append(item);
     }
     activeFilters.hidden = !activeFilters.childElementCount;
-    form.querySelector('.evidence-search').classList.toggle('is-filtered', !activeFilters.hidden || sort.value !== defaultSort);
   }
 
   function topicButton(group, bodyId, hidden) {
@@ -178,43 +172,14 @@
     enableCitationButtons(cell);
   }
 
-  function renderPublications(visibleIds, chosenTopic, chosenIssue) {
-    for (const button of viewButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.evidenceView === view));
-    }
+  function renderTable(visibleIds, chosenTopic, chosenIssue) {
     if (!visibleIds.length) {
       const message = baseIds.length ? 'No matching publications.' : 'No publications have been added to this view.';
       results.replaceChildren(element('p', {class: 'evidence-empty'}, labels[message]));
       actions.hidden = true;
       return;
     }
-    const issueGroups = configuration.groups.filter(group => !chosenIssue || !group.issue || group.issue === chosenIssue);
-    const groups = chosenTopic && issueGroups.some(group => group.topic === chosenTopic)
-      ? issueGroups.filter(group => group.topic === chosenTopic)
-      : issueGroups;
-    const represented = new Set(groups.flatMap(group => group.ids));
-    const outstanding = visibleIds.filter(id => !represented.has(id));
-    const visibleGroups = outstanding.length
-      ? [...groups, {id: '_remaining', tone: 'default', label: labels['Other publications'], ids: outstanding}]
-      : groups;
-    const populated = [];
-    for (const group of visibleGroups) {
-      const ids = new Set(group.ids);
-      const visible = visibleIds.filter(id => ids.has(id));
-      if (visible.length) populated.push({group, visible});
-    }
-    actions.hidden = view !== 'table' || populated.length < 2;
-    if (view === 'list') {
-      const lists = populated.map(({group, visible}) => {
-        const section = element('section', {class: 'evidence-list'});
-        if (group.id !== 'publications') section.append(element('h2', {}, group.label));
-        // These are pre-rendered using the same escaped CMS fields as the static first page.
-        section.insertAdjacentHTML('beforeend', visible.map(id => entries[id].compact).join(''));
-        return section;
-      });
-      results.replaceChildren(...lists);
-      return;
-    }
+    actions.hidden = false;
     const table = element('table', {class: 'evidence-table', role: 'table'});
     const layout = element('colgroup');
     const head = element('thead', {role: 'rowgroup'});
@@ -225,7 +190,19 @@
     }
     head.append(headRow);
     table.append(layout, head);
-    for (const {group, visible} of populated) {
+    const issueGroups = configuration.groups.filter(group => !chosenIssue || !group.issue || group.issue === chosenIssue);
+    const groups = chosenTopic && issueGroups.some(group => group.topic === chosenTopic)
+      ? issueGroups.filter(group => group.topic === chosenTopic)
+      : issueGroups;
+    const represented = new Set(groups.flatMap(group => group.ids));
+    const outstanding = visibleIds.filter(id => !represented.has(id));
+    const visibleGroups = outstanding.length
+      ? [...groups, {id: '_remaining', tone: 'default', label: labels['Other publications'], ids: outstanding}]
+      : groups;
+    for (const group of visibleGroups) {
+      const ids = new Set(group.ids);
+      const visible = visibleIds.filter(id => ids.has(id));
+      if (!visible.length) continue;
       const bodyId = `evidence-topic-${group.id}`;
       const isCollapsed = collapsed.has(group.id);
       const header = element('tbody', {role: 'rowgroup'});
@@ -253,7 +230,7 @@
     const offset = (currentPage - 1) * configuration.size;
     const activeTopic = form.elements.namedItem('topic')?.value;
     const activeIssue = form.elements.namedItem('issue')?.value;
-    renderPublications(matching.slice(offset, offset + configuration.size), activeTopic, activeIssue);
+    renderTable(matching.slice(offset, offset + configuration.size), activeTopic, activeIssue);
     count.textContent = `${labels.Matches} · ${matching.length}`;
     pageCount.textContent = `${labels.Page} ${currentPage} ${labels.of} ${pages}`;
     pagination.hidden = pages <= 1;
@@ -299,8 +276,7 @@
       return;
     }
     loading.hidden = true;
-    form.querySelector('.evidence-search').hidden = false;
-    form.querySelector('.evidence-advanced').hidden = false;
+    form.hidden = false;
     toolbar.hidden = false;
 
     form.addEventListener('submit', event => { event.preventDefault(); clearTimeout(delay); recheck(); });
@@ -323,10 +299,7 @@
     library.addEventListener('click', event => {
       const button = event.target.closest('button');
       if (!button) return;
-      if (button.hasAttribute('data-evidence-view')) {
-        view = button.dataset.evidenceView;
-        render();
-      } else if (button.hasAttribute('data-evidence-topic')) {
+      if (button.hasAttribute('data-evidence-topic')) {
         setTopic(button, button.getAttribute('aria-expanded') === 'false');
       } else if (button.hasAttribute('data-evidence-expand')) {
         const open = button.dataset.evidenceExpand === 'all';
@@ -340,8 +313,7 @@
       } else if (button.hasAttribute('data-evidence-clear')) {
         const control = form.elements.namedItem(button.dataset.evidenceClear);
         control.value = '';
-        if (control.closest('details:not([open])')) query.focus();
-        else control.focus();
+        control.focus();
         recheck();
       } else if (button.hasAttribute('data-evidence-page')) {
         currentPage += Number(button.dataset.evidencePage);
