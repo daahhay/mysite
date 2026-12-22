@@ -1,0 +1,11 @@
+{
+  "id": "tapit",
+  "number": 1,
+  "title": "A Randomized Controlled Trial of Thoracentesis in Acute Heart Failure",
+  "start": "2025-04-01",
+  "end": "2026-12-22",
+  "date": "2025-04-01",
+  "intro": "The thoracentesis group had a median of 84 days (77; 86) alive out of the hospital over the following 90 days compared with 82 days (73; 86) in the control group (P=0.42). \nThe mortality rate was 13% in both groups, with no difference in survival probability (P=0.90). \nThere were no differences in the duration of the index admission (control group median, 5 days [3; 8]; thoracentesis group median, 5 days [3; 7], P=0.69). \nMajor complications occurred in 1% of thoracenteses performed during the study period.",
+  "status": "draft",
+  "demo": false
+}
