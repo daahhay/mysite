@@ -27,11 +27,35 @@ class BlogTests(unittest.TestCase):
         (self.root / 'content/blog' / (name + '.json')).write_text(json.dumps(post))
         return post
 
+    def test_cv_and_clinical_navigation_stay_separate(self):
+        for file in ('index.html', 'main_ru.html'):
+            page = (Path(__file__).resolve().parents[1] / file).read_text()
+            self.assertNotRegex(page, r'href="(?:https?://(?:www[.])?tamerlanerdniev[.]ru)?/(?:blog|calculators|evidence|drugs)(?:/|")')
+            self.assertNotIn('Edniev', page)
+            self.assertIn('<strong>Erdniev T</strong>', page)
+            self.assertNotIn('id="image-loader"', page)
+        for path in ('/blog/', '/calculators/', '/drugs/', '/evidence/'):
+            page = blog.frame('Library', '', path, '')
+            for section in ('blog', 'calculators', 'drugs', 'evidence'):
+                self.assertIn(f'href="{blog.ORIGIN}/{section}/"', page)
+            self.assertNotRegex(page, r'href="(?:https?://(?:www[.])?tamerlanerdniev[.]ru)?/(?:index[.]html|main_ru[.]html)?"')
+            self.assertNotIn('/edit/', page)
+
+    def test_article_cover_and_inline_figure_survive_rendering(self):
+        self.write_post(cover='/media/blog/original.png', cover_alt='Original cover')
+        posts = blog.load_posts(self.root)
+        card, article = blog.index_page(posts), blog.article_page(posts[0])
+        for page in [card, article]:
+            self.assertIn('src="/media/blog/original.png" alt="Original cover"', page)
+        self.assertIn('src="/media/blog/figure.png"', article)
+        self.assertIn('data-topic="Cardiology"', card)
+        self.assertIn('id="more-filters"', card)
+
     def test_inline_translation_is_one_listing_with_two_versions(self):
         self.write_post('original', language='ru', translation=dict(published=True, slug='existing-english-address', title='English title', excerpt='English introduction', body='<p>English body</p>'))
         blog.build(self.root, self.out)
         index = (self.out / 'blog/index.html').read_text()
-        self.assertIn('>1 articles</p>', index)
+        self.assertIn('>1 article</p>', index)
         self.assertEqual(index.count('class="post-card"'), 2)
         self.assertEqual(index.count(' hidden data-topics='), 1)
         english = (self.out / 'blog/existing-english-address/index.html').read_text()
@@ -101,7 +125,7 @@ class BlogTests(unittest.TestCase):
             for page in self.out.rglob('*.html')
             if '<dialog id="image-loader"' in page.read_text()
         }
-        self.assertEqual(overlays, {'index.html', 'blog/index.html'})
+        self.assertEqual(overlays, {'blog/index.html'})
 
     def test_drafts_excluded_from_all_public_output_and_unpublish_cleans(self):
         self.write_post('private-draft', published=False, title='Draft marker')
@@ -178,6 +202,35 @@ class BlogTests(unittest.TestCase):
         post = blog.load_posts(self.root)[0]
         self.assertIn('<h1 id="section-1">Major <em>heading</em></h1>', post['body_html'])
         self.assertEqual(post['toc'], [['section-1', 'Major heading', 1], ['section-2', 'Smaller heading', 2]])
+
+    def test_article_reading_aids_and_localized_takeaways(self):
+        self.write_post(
+            excerpt='https://doi.org/10.1000/article',
+            takeaways=['A <summary> & more'],
+            body='<blockquote><p><strong>Caution.</strong> Check the source.</p></blockquote>',
+            translation={'published': True, 'title': 'Название', 'excerpt': 'Введение',
+                         'takeaways': ['Краткое содержание'],
+                         'body': '<blockquote><p>Внимание. См. источник.</p></blockquote>'},
+        )
+        self.write_post('other', title='Another article')
+        tools = self.root / 'content/calculators'
+        tools.mkdir()
+        (tools / 'cardiac-test.json').write_text(json.dumps({'title': 'Example tool', 'areas': ['cardiology']}))
+        blog.build(self.root, self.out)
+        english = (self.out / 'blog/one/index.html').read_text()
+        russian = (self.out / 'blog/one-ru/index.html').read_text()
+        self.assertIn('href="https://doi.org/10.1000/article">Original publication</a>', english)
+        self.assertIn('A &lt;summary&gt; &amp; more', english)
+        self.assertIn('Краткое содержание', russian)
+        self.assertNotIn('Краткое содержание', english)
+        self.assertIn('href="/blog/other/"', english)
+        self.assertNotIn('href="/blog/other/"', russian)
+        for page in (english, russian):
+            self.assertIn('class="article-callout caution"', page)
+            self.assertIn('href="#takeaways"', page)
+            self.assertIn('href="/calculators/cardiac-test/"', page)
+            self.assertIn('/blog/reading.js', page)
+            self.assertIn('/blog/reading.css', page)
 
     def test_colored_words_and_three_level_contents(self):
         self.write_post(body='<h1>First</h1><h2>Second</h2><h3>[color=#357]Third[/color]</h3><p>Before [color=#305E9C]blue &amp; safe[/color] after.</p><span style="color:#abc;background:url(evil)">More</span>')

@@ -187,15 +187,15 @@ def video_block(url, caption=''):
     return f'<div class="video-block">{media}' + (f'<p>{esc(caption)}</p>' if caption else '') + '</div>'
 
 
-def frame(title, description, path, content, lang='en', noindex=False):
+def frame(title, description, path, content, lang='en', noindex=False, languages=''):
     evidence = path.startswith('/evidence/')
-    russian = evidence and lang == 'ru'
+    russian = lang == 'ru'
     evidence_home = '/evidence/ru/' if lang == 'ru' else '/evidence/'
     links = (
         ('/blog/', 'Блог' if russian else 'Blog'),
         ('/calculators/', 'Калькуляторы' if russian else 'Calculators'),
         ('/drugs/', 'Препараты' if russian else 'Drugs'),
-        (evidence_home, 'Клиническая доказательная база' if lang == 'ru' else 'Clinical Evidence'),
+        (evidence_home, 'Исследования' if russian else 'Clinical Evidence'),
     )
     section_link = ''.join(
         f'<a href="{ORIGIN}{url}"' + (' aria-current="location"' if path.startswith(url) else '') + f'>{label}</a>'
@@ -211,11 +211,14 @@ def frame(title, description, path, content, lang='en', noindex=False):
 <title>{esc(title)} | Tamerlan Erdniev</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{ORIGIN}{path}">{robots}
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{ORIGIN}{path}"><meta property="og:type" content="{social_type}">
-<link rel="shortcut icon" href="/blog/favicon.ico?v=20261104-3"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96" href="/blog/favicon.ico?v=20261104-3"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16.png?v=20261104-3"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32.png?v=20261104-3"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f7f6f0"><meta name="apple-mobile-web-app-title" content="Tamerlan"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/blog/blog.css">
+<link rel="shortcut icon" href="/blog/favicon.ico?v=20261104-3"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96" href="/blog/favicon.ico?v=20261104-3"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16.png?v=20261104-3"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32.png?v=20261104-3"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#f8f7f2"><meta name="apple-mobile-web-app-title" content="Tamerlan"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/blog/blog.css">
 </head><body><a class="skip" href="#main">{skip}</a>
-<header class="blog-header"><div class="wordmark" aria-label="Tamerlan Erdniev"><span class="brand"><img src="/logo.svg" alt="Tamerlan Erdniev logo" width="31.53515625" height="46" style="display:block"></span><span class="owner-name">Tamerlan Erdniev</span></div><nav class="section-navigation" aria-label="{explore}">{section_link}</nav></header>
+<header class="blog-header"><div class="wordmark" aria-label="Tamerlan Erdniev"><span class="brand"><img src="/logo.svg" alt="Tamerlan Erdniev logo" width="31.53515625" height="46" style="display:block"></span><span class="owner-name">Tamerlan Erdniev</span></div><nav class="section-navigation" aria-label="{explore}">{section_link}</nav>{languages}</header>
 <main class="blog-main" id="main">{content}</main>
-<footer class="blog-footer"><span>Tamerlan Erdniev</span><a href="/blog/edit/">Manage blog</a></footer>
+<footer class="blog-footer">
+<nav aria-label="{'Разделы внизу страницы' if russian else 'Footer navigation'}">{section_link}</nav>
+<div class="professional-links"><a href="https://scholar.google.com/citations?user=-aVX16gAAAAJ&amp;hl=en">Google Scholar</a><a href="https://orcid.org/0000-0003-4253-1646">ORCID</a><a href="https://ru.linkedin.com/in/tamerlan-erdniev-b05558227">LinkedIn</a></div>
+</footer>
 </body></html>'''
 
 
@@ -296,6 +299,9 @@ def load_posts(root, include_drafts=False):
             post['category'] = post.get('category') or next(iter(new_topics or labels(post.get('topics'))), 'Notes')
             post['topics'] = labels([str(post['category'])] + labels(post.get('topics')) + new_topics)
             post['tags'] = labels(post.get('tags'))
+            takeaways = post.get('takeaways') or []
+            if not isinstance(takeaways, list) or not all(isinstance(point, str) for point in takeaways):
+                raise ValueError('Key takeaways must be a list of text items')
             for field in ('sections', 'references', 'attachments'):
                 post[field] = post.get(field) or []
                 if not isinstance(post[field], list) or not all(isinstance(x, dict) for x in post[field]):
@@ -354,10 +360,10 @@ def language_switcher(post, translation):
     versions = {p['language']: p for p in (post, translation)}
     label = 'Язык статьи' if post['language'] == 'ru' else 'Article language'
     links = []
-    for lang, name in (('en', 'English'), ('ru', 'Русский')):
+    for lang, name in (('en', 'EN'), ('ru', 'RU')):
         current = ' aria-current="page"' if lang == post['language'] else ''
         links.append(f'<a href="{post_url(versions[lang])}" lang="{lang}" hreflang="{lang}"{current}>{name}</a>')
-    return f'<nav class="article-languages" aria-label="{label}"><span>{label}</span>{"".join(links)}</nav>'
+    return f'<nav class="article-languages" aria-label="{label}">{"".join(links)}</nav>'
 
 
 def display_date(post):
@@ -370,8 +376,9 @@ def card(post, translation=None, group=None, hidden=False):
     category = esc(post.get('category') or 'Notes')
     image = (f'<img src="{esc(safe_url(post["cover"], media=True))}" alt="{esc(post.get("cover_alt"))}" loading="lazy" width="800" height="450">' if post.get('cover') else f'<div class="cover-type" aria-hidden="true"><span>{category.upper()}</span><strong>te.</strong></div>')
     return f'''<article class="post-card" data-language="{post['language']}" data-group="{esc(group or post['slug'])}" {"hidden" if hidden else ""} data-topics="{esc(json.dumps(post['topics'], ensure_ascii=False))}" data-tags="{esc(json.dumps(post['tags'], ensure_ascii=False))}"><a class="post-cover" href="{url}" aria-label="{title}">{image}</a>
-<div class="post-meta"><span class="topic">{category}</span><span>·</span><time datetime="{post['date']}">{display_date(post)}</time><span>· {post['minutes']} min read</span></div>
-<h2 lang="{post['language']}"><a href="{url}">{title}</a></h2><div class="introduction" lang="{post['language']}">{post['excerpt_html']}</div>{taxonomy_links(post)}{language_switcher(post, translation)}<a class="read-link" href="{url}" aria-label="Read {title}">Read article</a></article>'''
+<div class="card-copy"><div class="post-meta"><span class="topic">{category}</span><time datetime="{post['date']}">{display_date(post)}</time><span>{post['minutes']} min read</span></div>
+<h2 lang="{post['language']}"><a href="{url}">{title}</a></h2><div class="introduction" lang="{post['language']}">{editorial_intro(post)}</div>
+<div class="card-actions"><a class="read-link" href="{url}" aria-label="Read {title}">Read article</a>{language_switcher(post, translation)}</div></div></article>'''
 
 
 def index_page(posts):
@@ -397,8 +404,18 @@ def index_page(posts):
         tags = sorted(labels([t for p in posts for t in p['tags']]), key=str.lower)
         options = ''.join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in topics)
         tag_options = ''.join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in tags)
-        body = f'''<div class="blog-toolbar"><label for="article-search">SEARCH <input id="article-search" type="search" placeholder="Articles, topics, tags…" autocomplete="off"></label><label for="article-topic">TOPIC <select id="article-topic"><option value="">All topics</option>{options}</select></label><label for="article-tag">TAG <select id="article-tag"><option value="">All tags</option>{tag_options}</select></label><label for="article-language">LANGUAGE <select id="article-language"><option value="">All languages</option><option value="en">English</option><option value="ru">Русский</option></select></label><button class="reset-filters" id="clear-filters" type="button">Clear filters</button></div>
-<p class="result-count" id="result-count" role="status">{len(seen)} articles</p><div class="post-grid">{''.join(cards)}</div>
+        featured_topics = labels([p['category'] for p in posts])[:3]
+        chips = ''.join(f'<button type="button" aria-pressed="false" data-topic="{esc(t)}">{esc(t)}</button>' for t in featured_topics)
+        body = f'''<section class="blog-filters" aria-label="Find articles">
+<div class="blog-toolbar"><div class="topic-picker" role="group" aria-label="Popular topics"><button type="button" data-topic="" aria-pressed="true">All articles</button>{chips}</div>
+<label class="blog-search"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="article-search" type="search" aria-label="Search articles, topics and tags" placeholder="Search articles" autocomplete="off"></label>
+<select id="article-language" aria-label="Article language"><option value="">All languages</option><option value="en">English</option><option value="ru">Русский</option></select></div>
+<div class="filter-options"><details id="more-filters"><summary>More filters</summary>
+<div class="extra-filters"><label>Topic<select id="article-topic"><option value="">All topics</option>{options}</select></label>
+<label>Tag<select id="article-tag"><option value="">All tags</option>{tag_options}</select></label></div></details>
+<button class="reset-filters" id="clear-filters" type="button" hidden>Clear filters</button>
+<p class="result-count" id="result-count" role="status">{len(seen)} {'article' if len(seen) == 1 else 'articles'}</p></div></section>
+<div class="post-grid">{''.join(cards)}</div>
 <div class="no-results" id="no-results" hidden><h2>No matching articles</h2><p>Try another search, topic, tag or language, or clear the filters above.</p></div><script src="/blog/blog.js" defer></script>'''
     return frame('Blog', 'Notes, perspectives and articles by Tamerlan Erdniev.', '/blog/', hero + body)
 
@@ -419,16 +436,120 @@ def attachment_links(items, is_ru):
     return f'<section class="attachments"><h2>{heading}</h2><ul>{"".join(links)}</ul></section>'
 
 
+def editorial_intro(post):
+    """Keep author link text, and give bare DOI links a short, readable label."""
+    label = 'Оригинальная публикация' if post['language'] == 'ru' else 'Original publication'
+    return re.sub(
+        r'(<a href="https?://(?:dx[.])?doi[.]org/[^"]+">)(?:<em>)?(?:https?://(?:dx[.])?doi[.]org/)?10[.][^<]+(?:</em>)?</a>',
+        lambda match: match[1] + label + '</a>', post['excerpt_html'], flags=re.I,
+    )
+
+
+def connect_reading(posts, root):
+    """Make reciprocal links from the same clinical-area records as the directory."""
+    tools = {}
+    for path in sorted((root / 'content/calculators').glob('*.json')):
+        record = json.loads(path.read_text(encoding='utf-8'))
+        if record.get('title'):
+            tools[path.stem] = record
+    selected = {
+        'mra-hfref': ['egfr', 'nt-probnp', 'ban-adhf'],
+        'omi-patterns': ['modified-sgarbossa', 'acs-high-risk', 'delta-troponin'],
+        'rhf-hfsa': ['papi', 'tapse-pasp-ratio', 'echocardiography-hemodynamics'],
+        'cs-2026-cswg-update': ['scai-shock-stage', 'cardshock', 'vasoactive-inotropic-score'],
+    }
+    terms = {p['slug']: {term.casefold() for term in p['topics'] + p['tags']} for p in posts}
+    text = {p['slug']: html.unescape(re.sub(r'<[^>]+>', ' ', p['body_html'])).casefold() for p in posts}
+    for post in posts:
+        topics = terms[post['slug']]
+        preferred = selected.get(post.get('translation_of') or post['slug'], [])
+        matching = [slug for slug, record in tools.items()
+                    if any(area.casefold() in topics for area in record.get('areas') or [])]
+        post['related_calculators'] = [
+            {'slug': slug, 'title': tools[slug]['title']}
+            for slug in dict.fromkeys(preferred + matching) if slug in tools
+        ][:3]
+        # Prefer shared topics, then articles that discuss one another's topics.
+        def relevance(other):
+            other_topics = terms[other['slug']]
+            shared = len(topics & other_topics)
+            mentions = any(t in text[post['slug']] for t in other_topics)
+            mentioned_by = any(t in text[other['slug']] for t in topics)
+            return shared, mentions + mentioned_by
+        others = [p for p in posts if p['slug'] != post['slug'] and p['language'] == post['language']]
+        others.sort(key=relevance, reverse=True)
+        post['related_articles'] = [{'title': p['title'], 'slug': p['slug']} for p in others[:2]]
+
+
+def article_callouts(body):
+    """Recognize editorial labels in rich-text blockquotes without allowing arbitrary HTML classes."""
+    labels = {
+        'takeaway': ('Key takeaway', 'Главный вывод'),
+        'pearl': ('Clinical pearl', 'Практический вывод'),
+        'limitation': ('Important limitation', 'Ограничение', 'Ключевое ограничение'),
+        'caution': ('Caution', 'Внимание'),
+        'evidence': ('Evidence', 'Данные исследования'),
+    }
+    def style_quote(match):
+        text = re.sub(r'<[^>]+>', '', match[1]).strip().casefold()
+        for kind, names in labels.items():
+            if any(re.match(re.escape(name.casefold()) + r'([.:]|$)', text) for name in names):
+                return f'<blockquote class="article-callout {kind}">{match[1]}</blockquote>'
+        return match[0]
+    return re.sub(r'<blockquote>(.*?)</blockquote>', style_quote, body, flags=re.S)
+
+
+def article_links(post, is_ru, newer, older):
+    related = post.get('related_articles')
+    if related is None:
+        related = [p for p in (newer, older) if p and p['language'] == post['language']]
+    articles = ''.join(f'<li><a href="{post_url(p)}">{esc(p["title"])}</a></li>' for p in related)
+    tools = ''.join(f'<li><a href="/calculators/{esc(tool["slug"])}/">{esc(tool["title"])}</a></li>'
+                    for tool in post.get('related_calculators', []))
+    sections = []
+    for label, links in [('Статьи по теме' if is_ru else 'Related articles', articles),
+                         ('Калькуляторы по теме' if is_ru else 'Related calculators', tools)]:
+        if links:
+            sections.append(f'<section><h2>{label}</h2><ul>{links}</ul></section>')
+    return '<div class="reading-links">' + ''.join(sections) + '</div>' if sections else ''
+
+
 def article_page(post, newer=None, older=None, preview=False, translation=None, evidence=()):
     is_ru = post['language'] == 'ru'
-    toc_label = 'В ЭТОЙ СТАТЬЕ' if is_ru else 'IN THIS ARTICLE'
-    refs_label = 'Источники и ссылки' if is_ru else 'References & further reading'
-    meta = f'<div class="post-meta"><span class="topic">{esc(post.get("category") or "Notes")}</span><span>·</span><time datetime="{post["date"]}">{display_date(post)}</time><span>· {post["minutes"]} min read</span></div>'
-    title = f'''<div class="breadcrumb"><a href="/blog/">← All articles</a></div><div class="article-head">{language_switcher(post, translation)}{meta}<h1>{esc(post['title'])}</h1><div class="article-deck introduction">{post['excerpt_html']}</div>{taxonomy_links(post)}</div>'''
+    toc_label = 'Содержание' if is_ru else 'Contents'
+    refs_label = 'Источники и ссылки' if is_ru else 'References'
+    blog_label = 'Все статьи' if is_ru else 'All articles'
+    author = 'Тамерлан Эрдниев' if is_ru else 'Tamerlan Erdniev'
+    category = post['category']
+    if is_ru:
+        category = {'Heart Failure': 'Сердечная недостаточность', 'Cardiogenic Shock': 'Кардиогенный шок',
+                    'Myocardial Infarction': 'Инфаркт миокарда'}.get(category, category)
+    topic_url = '/blog/?' + urlencode({'topic': post['category']})
+    published = display_date(post)
+    if is_ru:
+        months = ('января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+                  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря')
+        d = post['date_object']
+        published = f'{d.day} {months[d.month - 1]} {d.year}'
+    duration = f'{post["minutes"]} мин чтения' if is_ru else f'{post["minutes"]} min read'
+    meta = f'<div class="post-meta"><span>{author}</span><time datetime="{post["date"]}">{published}</time><span>{duration}</span></div>'
+    title = f"""<div class="breadcrumb"><a href="/blog/">{blog_label}</a></div>
+<div class="article-opening"><div class="article-head">
+<a class="article-topic" href="{esc(topic_url)}">{esc(category)}</a>
+<h1>{esc(post['title'])}</h1><div class="article-deck introduction">{editorial_intro(post)}</div>{meta}</div>"""
     cover = ''
     if post.get('cover'):
         cover = f'<figure class="article-cover"><img src="{esc(safe_url(post["cover"], media=True))}" alt="{esc(post.get("cover_alt"))}">' + (f'<figcaption>{esc(post["cover_caption"])}</figcaption>' if post.get('cover_caption') else '') + '</figure>'
-    toc_links = ''.join(f'<li class="toc-level-{level}"><a href="#{anchor}">{esc(label)}</a></li>' for anchor, label, level in post['toc'])
+    actions = attachment_links(post["attachments"], is_ru)
+    title += cover + '</div>' + (f'<div class="article-actions">{actions}</div>' if actions else '')
+    toc_links = ''.join(f'<li class="toc-level-{level}"><a href="#{anchor}">{esc(label)}</a></li>' for anchor, label, level in post['toc'] if label.strip())
+    takeaways = ''
+    if post.get('takeaways'):
+        label = 'Основные выводы' if is_ru else 'Key takeaways'
+        items = ''.join(f'<li>{esc(point)}</li>' for point in post['takeaways'] if point.strip())
+        if items:
+            takeaways = f'<section id="takeaways" class="article-callout takeaway"><h2>{label}</h2><ul>{items}</ul></section>'
+            toc_links = f'<li class="toc-level-1"><a href="#takeaways">{label}</a></li>' + toc_links
     references = ''
     if post['references']:
         toc_links += f'<li class="toc-level-2"><a href="#references">{refs_label}</a></li>'
@@ -443,14 +564,13 @@ def article_page(post, newer=None, older=None, preview=False, translation=None, 
             label = localized.get('short_title') or record.get('short_title') or record['title']
             links.append(f'<li><a href="{evidence_root}{record["id"]}/">{esc(label)}</a></li>')
         references += f'<section class="references" id="related-evidence"><h2>{evidence_title}</h2><ul>{"".join(links)}</ul></section>'
-    toc = f'<aside class="article-toc" aria-label="Article contents"><h2>{toc_label}</h2><ol>{toc_links}</ol></aside>' if toc_links else '<div></div>'
-    body = f'<div class="reading-layout">{toc}<article class="article-body">{post["body_html"]}{references}</article></div>'
-    navigation = '<nav class="post-navigation" aria-label="More articles">'
-    navigation += (f'<a href="{post_url(newer)}"><span>← NEWER ARTICLE</span>{esc(newer["title"])}</a>' if newer else '<div></div>')
-    navigation += (f'<a href="{post_url(older)}"><span>OLDER ARTICLE →</span>{esc(older["title"])}</a>' if older else '<a href="/blog/"><span>KEEP EXPLORING</span>All articles →</a>')
-    navigation += '</nav>'
+    toc = f'<aside class="article-toc" aria-label="{toc_label}"><h2>{toc_label}</h2><ol>{toc_links}</ol></aside>' if toc_links else ''
+    body = f'<div class="reading-layout">{toc}<article class="article-body">{takeaways}{article_callouts(post["body_html"])}{references}{taxonomy_links(post)}</article></div>'
+    navigation = article_links(post, is_ru, newer, older)
     banner = '<div class="draft-banner">LOCAL PREVIEW · This draft is not published</div>' if preview and not post.get('published') else ''
-    page = frame(post['title'], post['excerpt_text'], post_url(post), banner + title + cover + attachment_links(post["attachments"], is_ru) + body + navigation, lang=post['language'], noindex=preview)
+    page = frame(post['title'], post['excerpt_text'], post_url(post), banner + title + body + navigation, lang=post['language'], noindex=preview,
+                 languages=language_switcher(post, translation))
+    page = page.replace('</head>', '<link rel="stylesheet" href="/blog/reading.css"><script defer src="/blog/reading.js"></script></head>')
     if translation:
         alternates = ''.join(f'<link rel="alternate" hreflang="{p["language"]}" href="{ORIGIN}{post_url(p)}">' for p in (post, translation))
         page = page.replace('</head>', alternates + '</head>')
@@ -482,13 +602,13 @@ def editor_page():
 
 
 IMAGE_LOADER_PAGES = {
-    'index.html', 'blog/index.html', 'calculators/index.html',
+    'blog/index.html', 'calculators/index.html',
     'drugs/index.html', 'evidence/index.html',
 }
 
 IMAGE_LOADER = """<style>
-#image-loader {position:fixed;inset:0;margin:auto;padding:0;border:0;outline:0;box-shadow:none;overflow:visible;background:transparent;color:#111;transition:opacity .2s ease-out}
-#image-loader::backdrop {background:var(--paper,#f7f6f0);transition:opacity .2s ease-out}
+#image-loader {position:fixed;inset:0;margin:auto;padding:0;border:0;outline:0;box-shadow:none;overflow:visible;background:transparent;color:var(--text);transition:opacity .2s ease-out}
+#image-loader::backdrop {background:var(--paper,#f8f7f2);transition:opacity .2s ease-out}
 #image-loader.fading,#image-loader.fading::backdrop {opacity:0}
 #image-loader svg {display:block;width:65px;height:72px;animation:heart-beat 1s ease-in-out infinite}
 #image-loader[open] .fill {animation:heart-loading 1.8s linear both}
@@ -552,6 +672,7 @@ def build(root, output, include_drafts=False):
     if output == root or output in root.parents:
         raise ValueError('Output must not overwrite source')
     posts = load_posts(root, include_drafts)
+    connect_reading(posts, root)
     translations = translation_pairs(posts)
     evidence_by_post = {}
     evidence_pages = {}
@@ -576,7 +697,7 @@ def build(root, output, include_drafts=False):
         for source in root.glob(pattern):
             if source.is_file():
                 shutil.copy2(source, output / source.name)
-    for directory in ('Pics', 'media'):
+    for directory in ('Pics', 'media', 'fonts'):
         if (root / directory).exists():
             shutil.copytree(root / directory, output / directory)
     blog = output / 'blog'
@@ -603,7 +724,7 @@ def build(root, output, include_drafts=False):
     if (root / 'calculators/data.json').exists():
         import runpy
         calculator_builder = runpy.run_path(str(root / 'scripts/build_calculators.py'))
-        calculator_builder['build_calculators'](root, output, frame)
+        calculator_builder['build_calculators'](root, output, frame, posts)
     if (root / 'scripts/build_drugs.py').exists():
         import runpy
         drug_builder = runpy.run_path(str(root / 'scripts/build_drugs.py'))

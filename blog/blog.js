@@ -9,10 +9,13 @@
     element,
     topics: JSON.parse(element.dataset.topics || '[]').map(normalize),
     tags: JSON.parse(element.dataset.tags || '[]').map(normalize),
-    text: normalize(element.textContent)
+    text: normalize([element.textContent, ...JSON.parse(element.dataset.topics), ...JSON.parse(element.dataset.tags)].join(' '))
   }));
   const count = document.querySelector('#result-count');
   const empty = document.querySelector('#no-results');
+  const chips = [...document.querySelectorAll('[data-topic]')];
+  const reset = document.querySelector('#clear-filters');
+  const more = document.querySelector('#more-filters');
   function filter() {
     const words = normalize(search.value).split(/\s+/).filter(Boolean);
     let shown = 0;
@@ -28,6 +31,10 @@
     }
     count.textContent = `${shown} ${shown === 1 ? 'article' : 'articles'}`;
     empty.hidden = shown > 0;
+    for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.topic === topic.value));
+    reset.hidden = !(words.length || topic.value || tag.value || language.value);
+    const extra = Number(!!tag.value) + Number(!chips.some(chip => chip.dataset.topic === topic.value));
+    more.querySelector('summary').textContent = extra ? 'More filters (' + extra + ')' : 'More filters';
     const url = new URL(location.href);
     for (const [key, value] of [['q', search.value.trim()], ['topic', topic.value], ['tag', tag.value], ['language', language.value]]) {
       if (value) url.searchParams.set(key, value);
@@ -47,13 +54,25 @@
     }
     filter();
   }
+  for (const chip of chips) chip.addEventListener('click', () => {
+    topic.value = chip.dataset.topic;
+    if (!topic.value) tag.value = '';
+    filter();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
+        !event.target.matches('input, select, textarea, [contenteditable]')) {
+      event.preventDefault();
+      search.focus();
+    }
+  });
   search.addEventListener('input', filter);
   topic.addEventListener('change', filter);
   language.addEventListener('change', filter);
   tag.addEventListener('change', filter);
   window.addEventListener('popstate', restore);
-  document.querySelector('#clear-filters').addEventListener('click', () => {
-    search.value = ''; topic.value = ''; tag.value = ''; language.value = ''; filter(); search.focus();
+  reset.addEventListener('click', () => {
+    search.value = ''; topic.value = ''; tag.value = ''; language.value = ''; more.open = false; filter(); search.focus();
   });
   restore();
 })();

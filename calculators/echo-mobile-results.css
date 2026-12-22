@@ -10,8 +10,8 @@
   body.echo-mobile-results-open { overflow: hidden; }
 
   .echo-mobile-dock, .echo-mobile-dialog {
-    --pv-surface: #fffdf7;
-    --pv-tint: #eeefe6;
+    --pv-surface: var(--surface);
+    --pv-tint: var(--sage);
     color: var(--ink);
     background: var(--pv-surface);
   }
@@ -45,7 +45,7 @@
   }
   .echo-mobile-metric span {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.2;
   }
   .echo-mobile-metric strong {
@@ -59,7 +59,7 @@
     min-height: 44px;
     border: 1px solid var(--ink);
     border-radius: 5px;
-    font: 600 13px/1.2 Arial, sans-serif;
+    font: 600 13px/1.2 var(--sans);
     white-space: nowrap;
     cursor: pointer;
   }
@@ -101,7 +101,7 @@
   }
   .echo-mobile-heading h2 {
     margin: 0;
-    font: normal 22px/1.2 Georgia, serif;
+    font: normal 22px/1.2 var(--serif);
   }
   .echo-mobile-content {
     overflow-y: auto;
@@ -127,12 +127,6 @@
 
 @media screen and (max-width: 850px) and (prefers-color-scheme: dark) {
   .echo-mobile-dock, .echo-mobile-dialog {
-    --ink: #eff5ed;
-    --muted: #c4d1c8;
-    --line: #536b60;
-    --paper: #182421;
-    --pv-surface: #1b2925;
-    --pv-tint: #263a33;
     color-scheme: dark;
   }
 }

@@ -5,6 +5,9 @@ if (search) {
   const folders = [...document.querySelectorAll('[data-folder]')];
   const letters = [...document.querySelectorAll('[data-letter-filter]')];
   const language = document.querySelector('#drug-language');
+  const status = document.querySelector('.drug-list-status');
+  const clear = document.querySelector('#drug-clear');
+  const smallLibrary = document.querySelector('.drug-filters').hidden;
   const params = new URLSearchParams(location.search);
   let category = params.get('category') || '', letter = params.get('letter') || '';
   search.value = params.get('q') || '';
@@ -20,6 +23,9 @@ if (search) {
         (!letter || row.dataset.letter===letter));
       if (!row.hidden) {count++; shown.add(row.dataset.group);}
     }
+    const filtered = Boolean(terms.length || category || letter || language.value);
+    status.hidden = smallLibrary && !filtered;
+    clear.hidden = !filtered;
     document.querySelector('#drug-count').textContent = count + (count===1?' drug':' drugs');
     document.querySelector('#drug-empty').hidden = count>0;
     folders.forEach(a=>{if(a.dataset.folder===category)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
@@ -37,61 +43,50 @@ if (search) {
   letters.forEach(b=>b.addEventListener('click',()=>{letter=b.dataset.letterFilter;filter();}));
   language.addEventListener('change',()=>filter());
   search.addEventListener('input',()=>filter());
-  document.querySelector('#drug-clear').addEventListener('click',()=>{category='';letter='';search.value='';language.value='';filter();});
+  clear.addEventListener('click', () => {
+    category = letter = search.value = language.value = '';
+    filter();
+    search.focus();
+  });
   addEventListener('popstate',()=>{const p=new URLSearchParams(location.search);category=p.get('category')||'';letter=p.get('letter')||'';search.value=p.get('q')||'';language.value=p.get('language')||'';filter(false);});
   filter(false);
 }
 
-// Enhance existing section headings into accessible tabs; without JavaScript all text remains available.
-const drugBody = document.querySelector('.drug-body');
-const drugTabs = document.querySelector('.drug-tabs');
-if (drugBody && drugTabs) {
-  const links = [...drugTabs.querySelectorAll('a')];
-  const panels = [];
-  let panel;
-  for (const node of [...drugBody.childNodes]) {
-    if (node.nodeType === 1 && node.tagName === 'H2') {
-      panel = document.createElement('section');
-      panel.className = 'drug-panel';
-      panel.id = 'panel-' + node.id;
-      drugBody.insertBefore(panel,node);
-      panels.push(panel);
+const chapters = document.querySelector('.drug-chapters');
+if (chapters) {
+  const links = [...chapters.querySelectorAll('a')];
+  const headings = links.map(link => document.getElementById(link.hash.slice(1)));
+  const mobile = matchMedia('(max-width: 820px)');
+  const setLayout = () => { chapters.open = !mobile.matches; };
+  setLayout();
+  mobile.addEventListener('change', setLayout);
+  chapters.addEventListener('click', event => {
+    if (mobile.matches && event.target.closest('a')) chapters.open = false;
+  });
+
+  // Use document anchors so the whole reference is searchable, printable and shareable.
+  let current;
+  function showCurrentSection() {
+    const top = mobile.matches ? 100 : 60;
+    let index = 0;
+    for (let i = 1; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top > top) break;
+      index = i;
     }
-    if (panel) panel.appendChild(node);
+    const next = links[index];
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    next.setAttribute('aria-current', 'location');
+    current = next;
+    if (chapters.open && !mobile.matches) {
+      const area = chapters.getBoundingClientRect();
+      const bounds = next.getBoundingClientRect();
+      if (bounds.top < area.top || bounds.bottom > area.bottom) {
+        chapters.scrollTop += bounds.top - area.top - area.height / 2;
+      }
+    }
   }
-  if (links.length && panels.length === links.length) {
-    drugTabs.setAttribute('role','tablist');
-    links.forEach((link,i) => {
-      link.id = 'drug-tab-' + i;
-      link.setAttribute('role','tab');
-      link.setAttribute('aria-controls',panels[i].id);
-      panels[i].setAttribute('role','tabpanel');
-      panels[i].setAttribute('aria-labelledby',link.id);
-      panels[i].tabIndex = 0;
-      link.addEventListener('click',e => {
-        e.preventDefault(); activate(i);
-        history.replaceState(null,'',link.getAttribute('href'));
-      });
-      link.addEventListener('keydown',e => {
-        let next;
-        if(e.key==='ArrowRight') next=(i+1)%links.length;
-        if(e.key==='ArrowLeft') next=(i+links.length-1)%links.length;
-        if(e.key==='Home') next=0;
-        if(e.key==='End') next=links.length-1;
-        if(next!==undefined){e.preventDefault();links[next].click();links[next].focus();}
-      });
-    });
-    function activate(index) {
-      panels.forEach((p,i)=>p.hidden=i!==index);
-      links.forEach((link,i)=>{link.setAttribute('aria-selected',String(i===index));link.tabIndex=i===index?0:-1;});
-    }
-    function fromHash() {
-      let target;
-      try { target=document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
-      const index=panels.findIndex(p=>p===target || p.contains(target));
-      activate(index<0?0:index);
-    }
-    addEventListener('hashchange',fromHash);
-    fromHash();
-  }
+  showCurrentSection();
+  addEventListener('scroll', showCurrentSection, {passive: true});
+  addEventListener('resize', showCurrentSection);
 }

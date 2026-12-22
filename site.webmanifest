@@ -3,8 +3,8 @@
   "short_name": "Tamerlan",
   "display": "standalone",
   "scope": "/",
-  "background_color": "#f7f6f0",
-  "theme_color": "#f7f6f0",
+  "background_color": "#f8f7f2",
+  "theme_color": "#f8f7f2",
   "icons": [
     {
       "src": "/icon-192.png",

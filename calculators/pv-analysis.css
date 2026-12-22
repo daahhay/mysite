@@ -1,8 +1,8 @@
 .pv-analysis,
 .calculator-layout--echo > .result-panel,
 .pv-method {
-  --pv-surface: #fffdf7;
-  --pv-tint: #eeefe6;
+  --pv-surface: var(--surface);
+  --pv-tint: var(--sage);
   --pv-alert: #9c302c;
   color: var(--ink);
   border: 1px solid var(--line);
@@ -37,7 +37,7 @@
 }
 .pv-heading h2 {
   margin: 0;
-  font: normal clamp(19px, 3vw, 27px)/1.3 Georgia, serif;
+  font: normal clamp(19px, 3vw, 27px)/1.3 var(--serif);
 }
 .pv-content { padding: 0 clamp(14px, 3vw, 28px); }
 .pv-disclosure { border-top: 1px solid var(--line); min-width: 0; }
@@ -53,7 +53,7 @@
   border: 1px solid var(--line);
   border-radius: 5px;
   font: inherit;
-  min-height: 40px;
+  min-height: 44px;
   max-width: 100%;
 }
 .pv-analysis select { display: block; margin-top: 6px; }
@@ -79,17 +79,17 @@
 .pv-has-plot { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 [data-pv-plot] { grid-row: 1; }
 [data-pv-metrics] { padding: 15px; background: var(--pv-tint); border-radius: 6px; min-width: 0; }
-[data-pv-metrics] h3 { font: normal 20px Georgia, serif; margin: 0 0 7px; }
+[data-pv-metrics] h3 { font: normal 20px var(--serif); margin: 0 0 7px; }
 .pv-readouts { margin: 0; }
 .pv-readouts .breakdown-row { gap: 8px; border-color: var(--line); }
 .pv-readouts dt { font-weight: 500; }
-.pv-readouts dd { margin: 0; text-align: right; font-weight: 700; flex-shrink: 0; }
+.pv-readouts dd { margin: 0; text-align: right; font-weight: 700; max-width: 58%; overflow-wrap: anywhere; }
 .pv-readouts small { display: block; margin-top: 3px; font-weight: 400; color: var(--muted); }
 .pv-loop-chart { margin: 0; min-width: 0; background: transparent; }
 .pv-loop-chart svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
 .pv-chart-interaction { display: block; margin-top: 8px; padding: 0; background: transparent; letter-spacing: normal; }
 .pv-chart-point-buttons, .pv-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.pv-chart-point-buttons button, .pv-actions button { min-height: 38px; font-size: 12px; cursor: pointer; }
+.pv-chart-point-buttons button, .pv-actions button { min-height: 44px; font-size: 12px; cursor: pointer; }
 .pv-chart-point-buttons button[aria-pressed="true"], .pv-actions button:hover:enabled {
   background: var(--ink);
   color: var(--paper);
@@ -102,19 +102,13 @@
 .pv-method { margin: 0 0 30px; padding: 0 clamp(14px, 3vw, 28px); }
 .pv-method[open] { padding-bottom: 16px; }
 .pv-method summary { cursor: pointer; font-size: 14px; padding: 14px 0; }
-.pv-method h3 { font: normal 20px Georgia, serif; margin-bottom: 8px; }
+.pv-method h3 { font: normal 20px var(--serif); margin-bottom: 8px; }
 .pv-method p, .pv-method li { font-size: 14px; line-height: 1.65; }
 @media (max-width: 560px) {
   .pv-fields, .pv-sliders { grid-template-columns: 1fr; }
 }
 @media (prefers-color-scheme: dark) {
   .pv-analysis, .calculator-layout--echo > .result-panel, .pv-method {
-    --ink: #eff5ed;
-    --muted: #c4d1c8;
-    --line: #536b60;
-    --paper: #182421;
-    --pv-surface: #1b2925;
-    --pv-tint: #263a33;
     --pv-alert: #ffaba9;
     color-scheme: dark;
   }
@@ -148,7 +142,7 @@
 .echo-reference {
   display: block;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   line-height: 1.4;
   margin-top: 4px;

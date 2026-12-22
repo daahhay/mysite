@@ -1,16 +1,248 @@
-.drug-site{--drug-accent:var(--ink);--drug-border:var(--line);--drug-muted:var(--muted);font-family:Arial,sans-serif;color:var(--ink);padding:40px 0 64px;font-size:16px;line-height:1.6}
-.drug-site *{box-sizing:border-box}.drug-site [hidden]{display:none!important}.drug-site a:focus-visible,.drug-site button:focus-visible,.drug-site input:focus-visible,.drug-site select:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.drug-hero{padding:34px;border:1px solid var(--drug-border);border-radius:26px;background:linear-gradient(115deg,#fff 20%,#eef0e5);box-shadow:0 10px 35px #243f3406;margin-bottom:26px}.drug-hero h1,.drug-heading h1{font:700 clamp(34px,4.5vw,52px)/1.1 Arial,sans-serif;letter-spacing:-1.5px;margin:0 0 18px;text-align:left}.drug-hero>p{color:var(--drug-muted);margin:0 0 24px}
-.drug-search{display:block;font-size:14px;font-weight:600}.drug-search input{display:block;width:100%;margin-top:8px;padding:18px 20px;border:1px solid var(--drug-border);border-radius:14px;background:white;color:var(--ink);font:400 16px Arial,sans-serif;box-shadow:0 5px 20px #243f3407}
-.drug-folders ul,.drug-list{list-style:none;margin:0;padding:0}.drug-folders ul{display:flex;gap:8px;flex-wrap:wrap}.drug-folder{display:block;padding:8px 14px;border:1px solid var(--drug-border);border-radius:24px;font-size:14px;background:white}.drug-folder[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink)}.drug-filter-row{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-top:20px}.drug-alphabet{display:flex;gap:6px;flex-wrap:wrap}.drug-alphabet button{font:inherit;font-size:14px;border:1px solid var(--drug-border);border-radius:7px;padding:5px 10px;background:white;color:var(--ink);cursor:pointer}.drug-alphabet button[aria-pressed=true]{background:#e9ecdf;border-color:var(--accent)}.drug-language-filter{display:flex;align-items:center;gap:10px;font-size:14px}.drug-language-filter select{font:inherit;color:inherit;border:1px solid var(--drug-border);border-radius:8px;background:#fff;padding:8px 30px 8px 12px}.drug-list-status{display:flex;justify-content:space-between;align-items:center;color:var(--drug-muted);font-size:14px;margin:14px 0}.drug-list-status p{margin:0}#drug-clear{background:none;border:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
-.drug-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.drug-row{display:flex;flex-direction:column;min-width:0;padding:24px;border:1px solid var(--drug-border);background:#fff;border-radius:22px;transition:box-shadow .2s,border-color .2s}.drug-row:hover{border-color:var(--accent);box-shadow:0 8px 28px #243f3410}.drug-card-top{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:12px}.drug-card-category{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--drug-accent)}.drug-formulation{font-size:12px;font-weight:600;color:var(--ink);background:#eef0e5;border-radius:8px;padding:4px 8px}.drug-formulation:empty{display:none}.drug-row h2{font:700 23px/1.25 Arial,sans-serif;letter-spacing:-.5px;margin:0 0 6px;text-align:left}.drug-row h2 a:hover{text-decoration:underline}.drug-aliases{font-size:14px;color:var(--drug-muted);margin:0 0 16px}.drug-aliases:empty{display:none}.drug-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.drug-tags:empty{display:none}.drug-tags span{font-size:12px;font-weight:600;padding:6px 9px;border:1px solid var(--drug-border);border-radius:8px;background:#f1f2eb;color:var(--muted)}.drug-card-summary{font-size:15px;line-height:1.65;color:var(--drug-muted);margin:0 0 24px}.drug-card-open{margin-top:auto;padding-top:12px;font-size:14px;font-weight:700}.drug-version-links{display:flex;gap:14px;margin-top:12px;font-size:13px;color:var(--drug-accent)}.drug-version-links a:hover{text-decoration:underline}
-.drug-site .back-link{font-size:14px;font-weight:600}.drug-language-switch{display:flex;gap:16px;margin:16px 0;font-size:14px}.drug-language-switch a[aria-current]{font-weight:bold;border-bottom:2px solid var(--drug-accent)}.drug-heading{padding:32px;border-radius:26px;background:linear-gradient(115deg,#243f34,#4a624a);color:white;margin:20px 0 16px;box-shadow:0 12px 32px #243f3416}.drug-heading>p{color:#f0f1e8;margin:12px 0 0;max-width:900px}.drug-heading .drug-tags span,.drug-category{display:inline-block;border:1px solid #ffffff30;background:#ffffff15;color:white;padding:5px 10px;border-radius:18px;font-size:13px}.drug-category{margin:12px 6px 0 0}.drug-heading h1{color:white}.drug-heading .muted{font-size:13px;color:#e7eadf}.drug-quick-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 20px}.drug-fact{padding:16px;border:1px solid var(--drug-border);border-radius:16px;background:#fff}.drug-fact dt{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--drug-muted);font-weight:700}.drug-fact dd{margin:6px 0 0;font-size:16px;font-weight:600}
-.drug-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:8px;margin:24px 0 20px;border:1px solid var(--drug-border);background:#eeefe7;border-radius:16px}.drug-tabs a{padding:9px 13px;background:white;border:1px solid var(--drug-border);border-radius:10px;font-size:14px;font-weight:600;line-height:1.5}.drug-tabs a[aria-selected=true]{background:var(--ink);color:white;border-color:var(--ink)}.drug-site .drug-body{max-width:none;font-family:Arial,sans-serif;font-size:16px;line-height:1.75}.drug-panel{padding:26px;border-radius:20px;border:1px solid var(--drug-border);background:white;box-shadow:0 6px 25px #243f3405;overflow-wrap:anywhere}.drug-body h2{font:700 25px/1.3 Arial,sans-serif;text-align:left;margin:0 0 20px;letter-spacing:-.4px}.drug-body h3{font:600 20px/1.4 Arial,sans-serif;text-align:left;margin:24px 0 12px}.drug-body table{width:100%;font-size:15px;border-collapse:collapse;display:block;overflow:auto}.drug-body th,.drug-body td{border:1px solid var(--drug-border);padding:12px;text-align:left}.drug-body th{background:#eeefe7}.drug-body blockquote{padding:16px 20px;background:#fdf7e8;border:1px solid #e8ddbb;border-radius:12px;margin:20px 0}.drug-body img{max-width:100%;height:auto}.drug-body a{color:var(--drug-accent);text-decoration:underline}.drug-body p:last-child{margin-bottom:0}
-@media(max-width:960px){.drug-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.drug-site{padding-top:24px}.drug-hero,.drug-heading{padding:24px 20px;border-radius:20px}.drug-list{grid-template-columns:1fr}.drug-row{padding:22px}.drug-panel{padding:20px}.drug-tabs{flex-wrap:nowrap;overflow-x:auto}.drug-tabs a{flex:0 0 auto;max-width:250px}.drug-quick-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.drug-fact{padding:13px}.drug-heading h1{overflow-wrap:anywhere}.drug-language-filter{width:100%;justify-content:space-between}}
-@media print{.drug-tabs{display:none}.drug-site .drug-panel[hidden]{display:block!important}.drug-panel{break-inside:avoid;box-shadow:none;margin:20px 0}.drug-heading{background:white;color:var(--ink)}.drug-heading h1,.drug-heading>p{color:var(--ink)}}
-
-.drug-language-filter select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%236a7068' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center}
-
-.drug-hero h1,.drug-heading h1{font-family:Georgia,serif;font-weight:normal}.drug-heading{background:var(--ink)}
-.dose-form{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr);gap:24px}.dose-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dose-inputs label{font:600 14px/1.5 Arial,sans-serif;display:block}.dose-inputs input,.dose-inputs select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:400 16px Arial,sans-serif;min-width:0}.dose-wide{grid-column:1/-1}.dose-result{padding:24px;border-radius:16px;background:#eef0e5;border:1px solid var(--line);align-self:start}.dose-result strong{display:block;font-size:28px;line-height:1.3;overflow-wrap:anywhere;margin:12px 0}.dose-result .dose-volume{font-size:23px}.dose-result p,.dose-note{font-size:14px;color:var(--muted);line-height:1.6}.dose-result p{margin:8px 0}.dose-error{color:#823b30!important}.dose-note{white-space:pre-line;margin:16px 0}.dose-source{font-size:14px}.dose-unit-hint{font-size:13px;font-weight:400}.dose-result-label{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:bold}.dose-reset{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;text-decoration:underline;padding:0;cursor:pointer}.dose-caution{font-size:13px;color:var(--muted);margin-top:20px}
-@media(max-width:700px){.dose-form{grid-template-columns:1fr}.dose-inputs{gap:12px}.dose-result{padding:20px}}@media print{.dose-calculator{display:none}}
+.drug-site {
+  padding: clamp(24px, 4vw, 48px) 0 52px;
+  color: var(--text);
+  font: 400 16px/1.6 var(--sans);
+  overflow-wrap: anywhere;
+}
+.drug-site [hidden] { display: none !important; }
+.drug-site :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.drug-site :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: 400 16px/1.4 var(--sans);
+  padding: 10px 12px;
+}
+.drug-site select { padding-right: 32px; text-overflow: ellipsis; }
+.drug-site :is(input, select):disabled { opacity: .7; background-color: var(--sage); }
+.drug-site button { cursor: pointer; min-height: 44px; font: inherit; }
+.drug-hero h1, .drug-heading h1 {
+  margin: 0 0 20px;
+  font: 500 clamp(36px, 4.5vw, 58px)/1.08 var(--serif);
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.drug-search { display: block; font-size: 14px; font-weight: 600; }
+.drug-search input { margin-top: 6px; min-height: 48px; padding: 12px 16px; }
+.drug-filters { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.drug-filters summary, .drug-chapters summary {
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 0;
+  color: var(--ink);
+}
+.drug-folders, .drug-toc { display: block; width: auto; margin: 0; }
+.drug-folders ul, .drug-list { list-style: none; margin: 0; padding: 0; }
+.drug-folders ul, .drug-alphabet, .drug-filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.drug-filter-row { justify-content: space-between; margin: 12px 0; }
+.drug-folder, .drug-alphabet button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 14px;
+}
+.drug-folder[aria-current], .drug-alphabet button[aria-pressed=true] {
+  background: var(--sage);
+  border-color: var(--ink);
+}
+.drug-language-filter { display: flex; gap: 12px; align-items: center; font-size: 14px; }
+.drug-list-status, .drug-head-nav, .drug-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+.drug-list-status { margin-top: 12px; }
+.drug-list-status p { margin: 0; }
+#drug-clear, .dose-reset {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.drug-list {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+.drug-row {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 24px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  transition: border-color .18s ease;
+}
+.drug-row:hover, .drug-row:focus-within { border-color: var(--gold); }
+.drug-row :empty, .drug-heading :empty { display: none; }
+.drug-card-top { color: var(--muted); font-size: 13px; font-weight: 500; }
+.drug-row h2 { font: 500 30px/1.2 var(--serif); color: var(--ink); margin: 8px 0 2px; }
+.drug-row h2 a, .drug-version-links a, .drug-head-nav .back-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--ink);
+}
+.drug-row h2 a:hover, .drug-category, .drug-head-nav .back-link, .drug-version-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.drug-aliases, .drug-card-summary, .drug-library-note { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+.drug-library-note { max-width: 74ch; margin-top: 24px; }
+.drug-tags, .drug-version-links { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.drug-tags { margin: 8px 0; }
+.drug-tags span { font-size: 13px; background: var(--sage); padding: 3px 8px; border-radius: 6px; }
+.drug-version-links { margin-top: auto; border-top: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+.drug-head-nav .article-languages { margin: 0; }
+.drug-heading { margin: 8px 0 20px; border-bottom: 1px solid var(--line); padding-bottom: 18px; }
+.drug-heading h1 { margin: 0; font-size: clamp(34px, 4vw, 50px); }
+.drug-heading p { max-width: 76ch; margin: 8px 0 0; }
+.drug-heading .drug-meta { color: var(--muted); font-size: 15px; }
+.drug-draft { border-left: 3px solid var(--gold); padding-left: 10px; font-weight: 600; }
+.drug-quick-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.drug-fact { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.drug-fact dt { color: var(--muted); font-size: 14px; }
+.drug-fact dd { margin: 4px 0 0; font-weight: 500; }
+.drug-detail {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(205px, 23%) minmax(0, 1fr);
+  gap: clamp(24px, 3.5vw, 44px);
+}
+.drug-chapters {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+.drug-chapters summary { display: none; }
+.drug-toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.drug-toc a:hover, .drug-toc [aria-current] { background: var(--sage); }
+.drug-toc [aria-current] { font-weight: 600; }
+.drug-toc .drug-safety, .drug-body h2.drug-safety, .drug-body .dose-caution {
+  border-inline-start: 3px solid #ad5346;
+  padding-inline-start: 12px;
+}
+.drug-site .drug-body { max-width: none; min-width: 0; font: 400 18px/1.72 var(--serif); }
+.drug-body > :is(p, ol, ul, blockquote) { max-width: 740px; }
+.drug-site .drug-body h2 {
+  scroll-margin-top: 16px;
+  margin: 36px 0 16px;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  font: 500 clamp(25px, 2.4vw, 32px)/1.24 var(--serif);
+  color: var(--ink);
+}
+.drug-site .drug-body h2:first-child { margin-top: 0; border-top: 0; padding-top: 2px; }
+.drug-site .drug-body h3 { font: 500 22px/1.4 var(--serif); margin: 24px 0 8px; text-align: left; }
+.drug-body .table-wrap { max-width: 100%; overflow-x: auto; }
+.drug-body table { width: 100%; font: 15px/1.55 var(--sans); border-collapse: collapse; }
+.drug-body :is(th, td) { border: 1px solid var(--line); padding: 10px; text-align: left; }
+.drug-body th, .drug-body blockquote { background: var(--sage); }
+.drug-body img { max-width: 100%; height: auto; }
+.drug-body .dose-calculator { font: 400 16px/1.5 var(--sans); }
+.dose-form { display: grid; align-items: start; grid-template-columns: minmax(0, 1.5fr) minmax(225px, 1fr); gap: 22px; }
+.dose-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dose-inputs label { font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 6px; }
+.dose-inputs :is(input, select) { margin-top: auto; }
+.dose-wide { grid-column: 1 / -1; }
+.dose-result {
+  position: sticky;
+  top: 24px;
+  padding: 20px;
+  background: var(--sage);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.dose-result strong { display: block; font-size: 28px; line-height: 1.25; margin: 10px 0; }
+.dose-result .dose-volume { font-size: 23px; }
+.dose-calculator .dose-result p, .dose-note, .dose-source { font-size: 14px; color: var(--muted); line-height: 1.55; }
+.dose-calculator .dose-result p { margin: 8px 0 0; }
+.dose-result .dose-error { font-weight: 600; border-inline-start: 3px solid #ad5346; padding-left: 10px; }
+.dose-calculator .dose-note { white-space: pre-line; margin: 12px 0; }
+.dose-note:empty { display: none; }
+.dose-result-label { font-size: 13px; font-weight: 600; }
+.drug-body .dose-caution { font-size: 14px; line-height: 1.55; margin: 12px 0 0; padding-block: 4px; }
+@media (max-width: 980px) {
+  .dose-form { grid-template-columns: 1fr; gap: 12px; }
+  .dose-result { top: auto; bottom: 8px; padding: 14px; }
+  .dose-result strong { margin: 4px 0; font-size: 22px; }
+  .dose-calculator .dose-result p { margin-top: 4px; font-size: 13px; }
+  .dose-inputs :is(input, select) { scroll-margin-block: 90px 180px; }
+}
+@media (max-width: 820px) {
+  .drug-detail { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .drug-chapters {
+    top: 0;
+    z-index: 4;
+    max-height: 65dvh;
+    padding: 0;
+    background: var(--paper);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .drug-chapters summary { display: list-item; }
+  .drug-site .drug-body :is(h2, h3) { scroll-margin-top: 66px; }
+  .drug-site .drug-body { font-size: 17px; }
+}
+@media (max-width: 520px) {
+  .drug-row { padding: 18px 18px 10px; }
+  .dose-inputs { gap: 12px 10px; }
+  .dose-inputs input, .dose-inputs select { padding-inline-start: 8px; }
+  .drug-language-filter { width: 100%; }
+  .drug-language-filter select { flex: 1; }
+}
+@media print {
+  .drug-chapters, .dose-calculator, #dose-calculator { display: none; }
+  .drug-detail { display: block; }
+}
