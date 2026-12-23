@@ -1,0 +1,57 @@
+{
+  "id": "shasta-3-4-pooled",
+  "title": "Pooled plozasiran analysis of triglycerides and pancreatitis in severe hypertriglyceridemia",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "New England Journal of Medicine (pooled trials)",
+  "date": "2026-11-07",
+  "url": "https://doi.org/10.1056/NEJMoa2610014",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "Pooled plozasiran analysis of triglycerides and pancreatitis in severe hypertriglyceridemia.",
+  "findings": [
+    {
+      "text": "In two trials enrolling 757 adults, placebo-adjusted median triglyceride changes at 12 months were -45 and -47 percentage points. Acute pancreatitis rates were 1 versus 5 per 100 patient-years (rate ratio 0.22, p=0.008)."
+    }
+  ],
+  "relevance": "Interpret these findings in the context of the parent trial and the analysis design.",
+  "details": "Presentation scheduled for November 7, 2026 (FS.05).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.05",
+    "SHASTA-3/4"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Объединённый анализ плозасирана: триглицериды и панкреатит при тяжёлой гипертриглицеридемии",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Объединённый анализ плозасирана: триглицериды и панкреатит при тяжёлой гипертриглицеридемии.",
+    "findings": [
+      {
+        "text": "В двух исследованиях с участием 757 взрослых разница медианного изменения триглицеридов относительно плацебо через 12 месяцев составила -45 и -47 процентных пунктов. Частота острого панкреатита составила 1 и 5 на 100 пациенто-лет (отношение частот 0,22, p=0,008)."
+      }
+    ],
+    "relevance": "Результаты следует оценивать в контексте основного исследования и дизайна анализа.",
+    "details": "Доклад в программе на 7 ноября 2026 года (FS.05)."
+  },
+  "acronym": "SHASTA-3/4",
+  "doi": "10.1056/NEJMoa2610014"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "hrs-1893-extension",
+  "title": "52-week extension of BHB/HRS-1893 in obstructive HCM",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Sponsor conference report",
+  "date": "2026-11-06",
+  "url": "https://braveheartbio.gcs-web.com/node/7146/pdf",
+  "type": "trial",
+  "design": "Extended follow-up of a clinical trial",
+  "overview": "52-week extension of BHB/HRS-1893 in obstructive HCM.",
+  "findings": [
+    {
+      "text": "In 42 patients receiving HRS/BHB-1893 in the open-label extension, peak VO₂ rose by 2.7 mL/kg/min and KCCQ-CSS by 17.3 points from extension baseline at week 52. 79% reached a Valsalva LVOT gradient below 30 mmHg."
+    }
+  ],
+  "relevance": "Interpret extended follow-up in the context of the original study and follow-up completeness.",
+  "details": "Presentation scheduled for November 6, 2026 (HCMS.05).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiomyopathies"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "HCMS.05",
+    "BHB/HRS-1893"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "52-недельное продление исследования BHB/HRS-1893 при обструктивной ГКМП",
+    "design": "Продлённое наблюдение клинического исследования",
+    "overview": "52-недельное продление исследования BHB/HRS-1893 при обструктивной ГКМП.",
+    "findings": [
+      {
+        "text": "У 42 пациентов, получавших HRS/BHB-1893 в открытом продлении, пиковое VO₂ выросло на 2,7 мл/кг/мин, KCCQ-CSS - на 17,3 балла к 52-й неделе относительно начала продления. У 79% градиент ВТЛЖ при пробе Вальсальвы был ниже 30 мм рт. ст."
+      }
+    ],
+    "relevance": "Результаты длительного наблюдения следует оценивать с учётом исходного исследования и полноты наблюдения.",
+    "details": "Доклад в программе на 6 ноября 2026 года (HCMS.05)."
+  },
+  "acronym": "BHB/HRS-1893"
+}

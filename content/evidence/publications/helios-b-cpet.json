@@ -1,0 +1,56 @@
+{
+  "id": "helios-b-cpet",
+  "title": "Exercise capacity and ventilatory efficiency with vutrisiran",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Alnylam sponsor conference report",
+  "date": "2026-11-09",
+  "url": "https://capella.alnylam.com/2026/11/09/five-year-vutrisiran-data-presented-ahas-annual-scientific-sessions-2026-demonstrate-sustained",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "Exercise capacity and ventilatory efficiency with vutrisiran.",
+  "findings": [
+    {
+      "text": "In a post hoc subgroup of 48 patients, peak VO₂ was better preserved over two years with vutrisiran (difference 1.57 mL/kg/min, 95% CI 0.14-3.00), with favorable ventilatory efficiency and RV reserve findings."
+    }
+  ],
+  "relevance": "Interpret these findings in the context of the parent trial and the analysis design.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.11).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiomyopathies"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.11",
+    "HELIOS-B CPET"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Толерантность к нагрузке и вентиляционная эффективность на фоне вутрисирана",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Толерантность к нагрузке и вентиляционная эффективность на фоне вутрисирана.",
+    "findings": [
+      {
+        "text": "В ретроспективном поданализе 48 пациентов пиковое VO₂ лучше сохранялось в течение двух лет на фоне вутрисирана (разница 1,57 мл/кг/мин, 95% ДИ 0,14-3,00), с благоприятными изменениями вентиляционной эффективности и резерва ПЖ."
+      }
+    ],
+    "relevance": "Результаты следует оценивать в контексте основного исследования и дизайна анализа.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.11)."
+  },
+  "acronym": "HELIOS-B CPET"
+}

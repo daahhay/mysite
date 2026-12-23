@@ -1,0 +1,54 @@
+{
+  "id": "ai-assisted-echo-delivery",
+  "title": "AI-assisted echocardiography acquisition with remote specialist interpretation",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (program listing)",
+  "date": "2026-11-06",
+  "url": "https://professional.heart.org/en/meetings/scientific-sessions/programming/late-breaking-science",
+  "type": "observational",
+  "design": "Observational, validation or implementation study",
+  "overview": "AI-assisted echocardiography acquisition with remote specialist interpretation.",
+  "findings": [
+    {
+      "text": "The presentation is listed in the official program. Results for this specific 2026 report await verification."
+    }
+  ],
+  "relevance": "Outcome interpretation is pending verification of the report.",
+  "details": "Presentation scheduled for November 6, 2026 (GL-IMP.03). The program listing verifies the study topic and session. No outcome estimate is provided here.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiovascular-imaging"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "GL-IMP.03"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "ЭхоКГ с помощью ИИ и дистанционной интерпретацией кардиологом",
+    "design": "Наблюдательное исследование, валидация или оценка внедрения",
+    "overview": "ЭхоКГ с помощью ИИ и дистанционной интерпретацией кардиологом.",
+    "findings": [
+      {
+        "text": "Доклад включён в официальную программу. Результаты именно этого доклада 2026 года ожидают проверки."
+      }
+    ],
+    "relevance": "Клиническая интерпретация будет возможна после проверки результатов доклада.",
+    "details": "Доклад в программе на 6 ноября 2026 года (GL-IMP.03). По программе подтверждены тема и секция доклада. Оценка исходов здесь не приводится."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "adhere-ascvd",
+  "title": "Digital outreach for statin refill adherence by age",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (program listing)",
+  "date": "2026-11-08",
+  "url": "https://professional.heart.org/en/meetings/scientific-sessions/programming/late-breaking-science",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "Digital outreach for statin refill adherence by age.",
+  "findings": [
+    {
+      "text": "The presentation is listed in the official program. Results for this specific 2026 report await verification."
+    }
+  ],
+  "relevance": "Outcome interpretation is pending verification of the report.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.06). The program listing verifies the study topic and session. No outcome estimate is provided here.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.06",
+    "ADHERE-ASCVD"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Цифровые напоминания для повышения приверженности статинам в разных возрастных группах",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Цифровые напоминания для повышения приверженности статинам в разных возрастных группах.",
+    "findings": [
+      {
+        "text": "Доклад включён в официальную программу. Результаты именно этого доклада 2026 года ожидают проверки."
+      }
+    ],
+    "relevance": "Клиническая интерпретация будет возможна после проверки результатов доклада.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.06). По программе подтверждены тема и секция доклада. Оценка исходов здесь не приводится."
+  },
+  "acronym": "ADHERE-ASCVD"
+}

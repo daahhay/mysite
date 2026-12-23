@@ -1,0 +1,56 @@
+{
+  "id": "time-sglt2",
+  "title": "SGLT2 inhibition in metabolic syndrome",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (program listing)",
+  "date": "2026-11-09",
+  "url": "https://professional.heart.org/en/meetings/scientific-sessions/programming/late-breaking-science",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "SGLT2 inhibition in metabolic syndrome.",
+  "findings": [
+    {
+      "text": "The presentation is listed in the official program. Results for this specific 2026 report await verification."
+    }
+  ],
+  "relevance": "Outcome interpretation is pending verification of the report.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.12). The program listing verifies the study topic and session. No outcome estimate is provided here.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.12",
+    "TIME-SGLT2"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Ингибирование SGLT2 при метаболическом синдроме",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Ингибирование SGLT2 при метаболическом синдроме.",
+    "findings": [
+      {
+        "text": "Доклад включён в официальную программу. Результаты именно этого доклада 2026 года ожидают проверки."
+      }
+    ],
+    "relevance": "Клиническая интерпретация будет возможна после проверки результатов доклада.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.12). По программе подтверждены тема и секция доклада. Оценка исходов здесь не приводится."
+  },
+  "acronym": "TIME-SGLT2"
+}

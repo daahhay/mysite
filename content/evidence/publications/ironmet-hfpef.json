@@ -1,0 +1,57 @@
+{
+  "id": "ironmet-hfpef",
+  "title": "Intravenous iron and exercise intolerance in HFpEF",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Circulation",
+  "date": "2026-11-08",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42999950/",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Intravenous iron and exercise intolerance in HFpEF.",
+  "findings": [
+    {
+      "text": "Among 65 randomized patients with iron-deficient HFpEF, ferric derisomaltose improved exercise capacity, walking distance and NYHA class at 12 weeks. The between-group KCCQ difference was not significant."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.07).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.07",
+    "IRONMET-HFpEF"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Внутривенное железо и непереносимость нагрузки при СНсФВ",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Внутривенное железо и непереносимость нагрузки при СНсФВ.",
+    "findings": [
+      {
+        "text": "У 65 рандомизированных пациентов с СНсФВ и дефицитом железа деризомальтозат железа улучшил переносимость нагрузки, дистанцию ходьбы и функциональный класс NYHA через 12 недель. Разница KCCQ между группами незначима."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.07)."
+  },
+  "acronym": "IRONMET-HFpEF",
+  "pmid": "42999950"
+}

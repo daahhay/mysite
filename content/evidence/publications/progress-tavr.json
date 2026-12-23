@@ -1,0 +1,57 @@
+{
+  "id": "progress-tavr",
+  "title": "TAVR versus surveillance in moderate aortic stenosis",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-09",
+  "url": "https://doi.org/10.1056/NEJMoa2607326",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "TAVR versus surveillance in moderate aortic stenosis.",
+  "findings": [
+    {
+      "text": "In patients with moderate aortic stenosis plus at-risk features, TAVR lowered the two-year composite of death or HF events compared with surveillance. Estimated HF events were 10.8% versus 19.0%, with death 8.4% versus 7.3%."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.13).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "valvular-heart-disease"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.13",
+    "PROGRESS"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Транскатетерная имплантация аортального клапана или наблюдение при умеренном аортальном стенозе",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Транскатетерная имплантация аортального клапана или наблюдение при умеренном аортальном стенозе.",
+    "findings": [
+      {
+        "text": "У пациентов с умеренным аортальным стенозом и признаками повышенного риска ТИАК снизила двухлетнюю комбинированную частоту смерти или событий СН по сравнению с наблюдением. Расчётная частота событий СН составила 10,8% и 19,0%, смерти - 8,4% и 7,3%."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.13)."
+  },
+  "acronym": "PROGRESS",
+  "doi": "10.1056/NEJMoa2607326"
+}

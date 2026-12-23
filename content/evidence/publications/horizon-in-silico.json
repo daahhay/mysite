@@ -1,0 +1,55 @@
+{
+  "id": "horizon-in-silico",
+  "title": "Mechanistic modeling of Lp(a) HORIZON outcomes",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "European Journal of Preventive Cardiology",
+  "date": "2026-11-08",
+  "url": "https://doi.org/10.1093/eurjpc/zwag562",
+  "type": "other",
+  "design": "Computational model",
+  "overview": "Mechanistic modeling of Lp(a) HORIZON outcomes.",
+  "findings": [
+    {
+      "text": "The modeling report discussed a modest predicted event benefit and the dependence of simulated statistical significance on duration of follow-up. It provides modeled estimates, separate from the actual HORIZON trial outcomes."
+    }
+  ],
+  "relevance": "Model predictions depend on assumptions and require empirical validation.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.09).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.09"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Механистическое моделирование исходов Lp(a) HORIZON",
+    "design": "Компьютерное моделирование",
+    "overview": "Механистическое моделирование исходов Lp(a) HORIZON.",
+    "findings": [
+      {
+        "text": "В докладе моделирования обсуждались возможное умеренное влияние на события и зависимость статистической значимости симуляций от длительности наблюдения. Модельные оценки следует рассматривать отдельно от фактических исходов HORIZON."
+      }
+    ],
+    "relevance": "Модельные прогнозы зависят от допущений и требуют эмпирической валидации.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.09)."
+  },
+  "doi": "10.1093/eurjpc/zwag562"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "cardio-ttransform-structure",
+  "title": "Effects of eplontersen on cardiac function and structure in ATTR cardiomyopathy",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Circulation",
+  "date": "2026-11-09",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43002247/",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "Effects of eplontersen on cardiac function and structure in ATTR cardiomyopathy.",
+  "findings": [
+    {
+      "text": "Baseline echocardiographic measures of ventricular function and hemodynamics were associated with outcomes in 1,426 participants. The parent eplontersen trial did not meet its primary efficacy endpoint."
+    }
+  ],
+  "relevance": "Interpret these findings in the context of the parent trial and the analysis design.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.11).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiomyopathies"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.11",
+    "CARDIO-TTRansform"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Влияние эплонтерсена на структуру и функцию сердца при ATTR-КМП",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Влияние эплонтерсена на структуру и функцию сердца при ATTR-КМП.",
+    "findings": [
+      {
+        "text": "Исходные эхокардиографические показатели функции желудочков и гемодинамики были связаны с исходами у 1426 пациентов. Основное исследование эплонтерсена не достигло первичной конечной точки эффективности."
+      }
+    ],
+    "relevance": "Результаты следует оценивать в контексте основного исследования и дизайна анализа.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.11)."
+  },
+  "acronym": "CARDIO-TTRansform",
+  "pmid": "43002247"
+}

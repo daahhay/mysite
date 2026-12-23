@@ -1,0 +1,56 @@
+{
+  "id": "srsd216",
+  "title": "Single-dose siRNA targeting lipoprotein(a) in phase 1",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA phase 1 report (conference summary)",
+  "date": "2026-11-07",
+  "url": "https://delta.larvol.com/Products/?Index=0&ProductId=83874d0d-b423-4e46-a4a3-623d3edf9c15",
+  "type": "trial",
+  "design": "Early-phase or specialized clinical investigation",
+  "overview": "Single-dose siRNA targeting lipoprotein(a) in phase 1.",
+  "findings": [
+    {
+      "text": "The phase 1 presentation reported approximately 85% time-averaged annual Lp(a) lowering after a single dose. Cardiovascular outcome effects remain unknown."
+    }
+  ],
+  "relevance": "Further clinical evidence is needed to establish implications for patient outcomes.",
+  "details": "Presentation scheduled for November 7, 2026 (FS.05).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.05",
+    "SRSD216"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Однократное введение siRNA против липопротеина(а) в исследовании I фазы",
+    "design": "Раннее или специализированное клиническое исследование",
+    "overview": "Однократное введение siRNA против липопротеина(а) в исследовании I фазы.",
+    "findings": [
+      {
+        "text": "В докладе I фазы сообщили о среднем снижении Лп(а) за год примерно на 85% после однократной дозы. Влияние на сердечно-сосудистые исходы неизвестно."
+      }
+    ],
+    "relevance": "Для оценки влияния на клинические исходы необходимы дополнительные исследования.",
+    "details": "Доклад в программе на 7 ноября 2026 года (FS.05)."
+  },
+  "acronym": "SRSD216"
+}

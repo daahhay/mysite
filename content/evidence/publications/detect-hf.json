@@ -1,0 +1,57 @@
+{
+  "id": "detect-hf",
+  "title": "Prospective validation of remote voice analysis for ambulatory HF monitoring",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "JACC: Heart Failure",
+  "date": "2026-11-08",
+  "url": "https://doi.org/10.1016/j.jchf.2026.103575",
+  "type": "observational",
+  "design": "Observational, validation or implementation study",
+  "overview": "Prospective validation of remote voice analysis for ambulatory HF monitoring.",
+  "findings": [
+    {
+      "text": "In 563 patients, voice analysis identified 52 of 76 first HF events (68.4% sensitivity, below the prespecified performance target). Alerts preceded clinical presentation by an average of 24.1 days."
+    }
+  ],
+  "relevance": "Clinical usefulness requires evaluation of generalizability and validation.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.10).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.10",
+    "DETECT-HF"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Проспективная валидация удалённого анализа голоса для мониторинга амбулаторных пациентов с СН",
+    "design": "Наблюдательное исследование, валидация или оценка внедрения",
+    "overview": "Проспективная валидация удалённого анализа голоса для мониторинга амбулаторных пациентов с СН.",
+    "findings": [
+      {
+        "text": "У 563 пациентов анализ голоса выявил 52 из 76 первых событий СН (чувствительность 68,4%, ниже заранее заданного целевого значения). Оповещения предшествовали клиническим проявлениям в среднем на 24,1 дня."
+      }
+    ],
+    "relevance": "Клиническая применимость требует оценки переносимости результатов и валидации.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.10)."
+  },
+  "acronym": "DETECT-HF",
+  "doi": "10.1016/j.jchf.2026.103575"
+}

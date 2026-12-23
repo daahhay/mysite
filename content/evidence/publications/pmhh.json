@@ -1,0 +1,56 @@
+{
+  "id": "pmhh",
+  "title": "Penn Medicine Healthy Heart implementation trial",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "University of Pennsylvania conference report",
+  "date": "2026-11-08",
+  "url": "https://chibe.upenn.edu/news/coordinated-cv-prevention-program-shows-promise-in-addressing-risk-factors/",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Penn Medicine Healthy Heart implementation trial.",
+  "findings": [
+    {
+      "text": "In 2,420 adults, systolic BP at six months fell 5.7 mmHg more with the coordinated prevention program. The 2.0 mg/dL LDL-C difference was not statistically significant."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.06).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.06",
+    "PMHH"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Программа Penn Medicine Healthy Heart для коррекции риска АССЗ",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Программа Penn Medicine Healthy Heart для коррекции риска АССЗ.",
+    "findings": [
+      {
+        "text": "У 2420 взрослых через шесть месяцев систолическое АД снизилось на 5,7 мм рт. ст. больше при координированной профилактической программе. Разница ХС-ЛНП на 2,0 мг/дл статистически незначима."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.06)."
+  },
+  "acronym": "PMHH"
+}

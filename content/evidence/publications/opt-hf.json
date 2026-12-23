@@ -1,0 +1,57 @@
+{
+  "id": "opt-hf",
+  "title": "Digital intervention for HF care after discharge in Brazil",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Circulation: Heart Failure",
+  "date": "2026-11-06",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42993694/",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Digital intervention for HF care after discharge in Brazil.",
+  "findings": [
+    {
+      "text": "In 154 randomized patients after HF admission, hospitalization occurred in 10.3% with digital care versus 22.4% with usual care (RR 0.46, 95% CI 0.21-0.99). Mortality did not differ significantly."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 6, 2026 (GL-IMP.01).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "GL-IMP.01",
+    "OPT-HF"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Цифровая программа лечения СН после выписки в Бразилии",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Цифровая программа лечения СН после выписки в Бразилии.",
+    "findings": [
+      {
+        "text": "У 154 рандомизированных пациентов после госпитализации по поводу СН повторная госпитализация отмечена у 10,3% при цифровом ведении и 22,4% при обычном ведении (ОР 0,46, 95% ДИ 0,21-0,99). Разница смертности незначима."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 6 ноября 2026 года (GL-IMP.01)."
+  },
+  "acronym": "OPT-HF",
+  "pmid": "42993694"
+}

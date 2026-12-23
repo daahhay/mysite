@@ -1,0 +1,56 @@
+{
+  "id": "cadence-remodeling",
+  "title": "Sotatercept and cardiac structure and function",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Circulation",
+  "date": "2026-11-08",
+  "url": "https://www.ahajournals.org/doi/pdf/10.1161/CIRCULATIONAHA.126.083993",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "Sotatercept and cardiac structure and function.",
+  "findings": [
+    {
+      "text": "The echocardiography analysis in combined post- and precapillary PH with HFpEF reported reduced RV afterload and markers of congestion, with improved RV-pulmonary arterial coupling at 24 weeks."
+    }
+  ],
+  "relevance": "Interpret these findings in the context of the parent trial and the analysis design.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.07).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "pulmonary-hypertension"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.07",
+    "CADENCE"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Влияние сотатерцепта на структуру и функцию сердца",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Влияние сотатерцепта на структуру и функцию сердца.",
+    "findings": [
+      {
+        "text": "Эхокардиографический анализ при сочетанной пост- и прекапиллярной ЛГ на фоне СНсФВ показал снижение постнагрузки ПЖ и маркеров застоя, а также улучшение сопряжения ПЖ и лёгочной артерии через 24 недели."
+      }
+    ],
+    "relevance": "Результаты следует оценивать в контексте основного исследования и дизайна анализа.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.07)."
+  },
+  "acronym": "CADENCE"
+}

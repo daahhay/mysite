@@ -1,0 +1,56 @@
+{
+  "id": "courage-25-year",
+  "title": "25-year survival after PCI versus medical therapy in stable ischemic heart disease",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "JAMA",
+  "date": "2026-11-07",
+  "url": "https://jamanetwork.com/journals/jama/fullarticle/2856313",
+  "type": "trial",
+  "design": "Extended follow-up of a clinical trial",
+  "overview": "25-year survival after PCI versus medical therapy in stable ischemic heart disease.",
+  "findings": [
+    {
+      "text": "Among US veterans with a median 15 years of follow-up (maximum 25), estimated cumulative death or MI at year 25 was 93.3% with PCI plus optimal drug therapy and 91.0% with drug therapy alone (HR 1.01, 95% CI 0.88-1.15)."
+    }
+  ],
+  "relevance": "Interpret extended follow-up in the context of the original study and follow-up completeness.",
+  "details": "Presentation scheduled for November 7, 2026 (FS.01).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "chronic-coronary-syndromes"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.01",
+    "COURAGE"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "25-летнее наблюдение после ЧКВ или медикаментозного лечения стабильной ИБС",
+    "design": "Продлённое наблюдение клинического исследования",
+    "overview": "25-летнее наблюдение после ЧКВ или медикаментозного лечения стабильной ИБС.",
+    "findings": [
+      {
+        "text": "У ветеранов США при медиане наблюдения 15 лет (максимум 25) к 25-му году расчётная частота смерти или ИМ составила 93,3% при ЧКВ и оптимальной медикаментозной терапии и 91,0% при одной медикаментозной терапии (ОР 1,01, 95% ДИ 0,88-1,15)."
+      }
+    ],
+    "relevance": "Результаты длительного наблюдения следует оценивать с учётом исходного исследования и полноты наблюдения.",
+    "details": "Доклад в программе на 7 ноября 2026 года (FS.01)."
+  },
+  "acronym": "COURAGE"
+}

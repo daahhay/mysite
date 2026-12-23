@@ -1,0 +1,56 @@
+{
+  "id": "transform-htn",
+  "title": "Long-term safety and efficacy of lorundrostat in uncontrolled hypertension",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Mineralys sponsor conference report",
+  "date": "2026-11-08",
+  "url": "https://ir.mineralystx.com/news-events/press-releases/detail/129/mineralys-therapeutics-presents-new-late-breaking-data-from",
+  "type": "trial",
+  "design": "Extended follow-up of a clinical trial",
+  "overview": "Long-term safety and efficacy of lorundrostat in uncontrolled hypertension.",
+  "findings": [
+    {
+      "text": "The open-label extension reported sustained office systolic BP lowering with lorundrostat among participants from the Launch-HTN trial. The lack of a concurrent control in the extension limits direct comparison."
+    }
+  ],
+  "relevance": "Interpret extended follow-up in the context of the original study and follow-up completeness.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.08).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "arterial-hypertension"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.08",
+    "TRANSFORM-HTN"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Длительная эффективность и безопасность лорундростата при неконтролируемой АГ",
+    "design": "Продлённое наблюдение клинического исследования",
+    "overview": "Длительная эффективность и безопасность лорундростата при неконтролируемой АГ.",
+    "findings": [
+      {
+        "text": "В открытом продлении исследования Launch-HTN сообщили о сохраняющемся снижении офисного систолического АД на фоне лорундростата. Отсутствие параллельной контрольной группы ограничивает прямое сравнение."
+      }
+    ],
+    "relevance": "Результаты длительного наблюдения следует оценивать с учётом исходного исследования и полноты наблюдения.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.08)."
+  },
+  "acronym": "TRANSFORM-HTN"
+}

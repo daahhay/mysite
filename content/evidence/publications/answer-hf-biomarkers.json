@@ -1,0 +1,56 @@
+{
+  "id": "answer-hf-biomarkers",
+  "title": "Sacubitril/valsartan versus enalapril in Chagas cardiomyopathy: biomarker substudy",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (program listing)",
+  "date": "2026-11-06",
+  "url": "https://professional.heart.org/en/meetings/scientific-sessions/programming/late-breaking-science",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "Sacubitril/valsartan versus enalapril in Chagas cardiomyopathy: biomarker substudy.",
+  "findings": [
+    {
+      "text": "The presentation is listed in the official program. Results for this specific 2026 report await verification."
+    }
+  ],
+  "relevance": "Outcome interpretation is pending verification of the report.",
+  "details": "Presentation scheduled for November 6, 2026 (GL-IMP.01). The program listing verifies the study topic and session. No outcome estimate is provided here.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiomyopathies"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "GL-IMP.01",
+    "ANSWER-HF"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Сакубитрил/валсартан или эналаприл при кардиомиопатии Шагаса: анализ биомаркеров",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Сакубитрил/валсартан или эналаприл при кардиомиопатии Шагаса: анализ биомаркеров.",
+    "findings": [
+      {
+        "text": "Доклад включён в официальную программу. Результаты именно этого доклада 2026 года ожидают проверки."
+      }
+    ],
+    "relevance": "Клиническая интерпретация будет возможна после проверки результатов доклада.",
+    "details": "Доклад в программе на 6 ноября 2026 года (GL-IMP.01). По программе подтверждены тема и секция доклада. Оценка исходов здесь не приводится."
+  },
+  "acronym": "ANSWER-HF"
+}

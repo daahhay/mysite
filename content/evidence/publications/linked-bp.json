@@ -1,0 +1,56 @@
+{
+  "id": "linked-bp",
+  "title": "Home BP telemonitoring with community health workers",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "TCTMD conference report",
+  "date": "2026-11-08",
+  "url": "https://www.tctmd.com/news/community-driven-health-initiatives-make-strides-bp-cv-risk-reduction",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Home BP telemonitoring with community health workers.",
+  "findings": [
+    {
+      "text": "In 472 adults across 20 centers, a community-worker-supported home BP program was compared with enhanced usual care and home monitoring. BP improvement was greater at six months, but the between-group difference was no longer evident at 12 months. Incident stage 2 hypertension was approximately 25% in both groups."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.06).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "arterial-hypertension"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.06",
+    "LINKED-BP"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Дистанционное измерение АД дома с участием общественных медицинских работников",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Дистанционное измерение АД дома с участием общественных медицинских работников.",
+    "findings": [
+      {
+        "text": "У 472 взрослых в 20 центрах программу домашнего контроля АД с поддержкой общественных медработников сравнили с усиленным стандартным ведением и домашним измерением АД. Снижение АД было выраженнее через шесть месяцев, но через год разница между группами не сохранялась. Частота впервые выявленной АГ II стадии составила около 25% в обеих группах."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.06)."
+  },
+  "acronym": "LINKED-BP"
+}

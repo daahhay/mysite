@@ -1,0 +1,57 @@
+{
+  "id": "lpa-frontiers-expansion",
+  "title": "Pelacarsen in Black and Hispanic patients with ASCVD and elevated Lp(a)",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Circulation: Population Health and Outcomes",
+  "date": "2026-11-09",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43002660/",
+  "type": "trial",
+  "design": "Early-phase or specialized clinical investigation",
+  "overview": "Pelacarsen in Black and Hispanic patients with ASCVD and elevated Lp(a).",
+  "findings": [
+    {
+      "text": "Among 423 randomized patients, pelacarsen lowered Lp(a) by 86% relative to placebo at 52 weeks (geometric mean ratio 0.14, 95% CI 0.11-0.18). This study assessed lipid lowering rather than cardiovascular outcomes."
+    }
+  ],
+  "relevance": "Further clinical evidence is needed to establish implications for patient outcomes.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.12).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.12",
+    "Lp(a)FRONTIERS EXPANSION"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Пелакарсен у чернокожих и латиноамериканских пациентов с АССЗ и повышенным Лп(а)",
+    "design": "Раннее или специализированное клиническое исследование",
+    "overview": "Пелакарсен у чернокожих и латиноамериканских пациентов с АССЗ и повышенным Лп(а).",
+    "findings": [
+      {
+        "text": "У 423 рандомизированных пациентов пелакарсен снизил Лп(а) на 86% относительно плацебо к 52-й неделе (отношение геометрических средних 0,14, 95% ДИ 0,11-0,18). Исследование оценивало снижение липидов, клинические сердечно-сосудистые исходы не изучались."
+      }
+    ],
+    "relevance": "Для оценки влияния на клинические исходы необходимы дополнительные исследования.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.12)."
+  },
+  "acronym": "Lp(a)FRONTIERS EXPANSION",
+  "pmid": "43002660"
+}

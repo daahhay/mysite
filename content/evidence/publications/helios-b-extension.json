@@ -1,0 +1,56 @@
+{
+  "id": "helios-b-extension",
+  "title": "Two-year open-label extension of vutrisiran in ATTR cardiomyopathy",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA conference presentation (sponsor slides)",
+  "date": "2026-11-09",
+  "url": "https://capella.alnylam.com/sites/default/files/2026-11/Cuddy_AHA%202026_HB%202Y%20OLE_FINAL.pdf",
+  "type": "trial",
+  "design": "Extended follow-up of a clinical trial",
+  "overview": "Two-year open-label extension of vutrisiran in ATTR cardiomyopathy.",
+  "findings": [
+    {
+      "text": "Through the two-year open-label extension, patients originally assigned vutrisiran had lower death and recurrent cardiovascular event rates and better preserved health status than those starting vutrisiran after the blinded period."
+    }
+  ],
+  "relevance": "Interpret extended follow-up in the context of the original study and follow-up completeness.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.11).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiomyopathies"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.11",
+    "HELIOS-B"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Двухлетнее открытое продление исследования вутрисирана при ATTR-КМП",
+    "design": "Продлённое наблюдение клинического исследования",
+    "overview": "Двухлетнее открытое продление исследования вутрисирана при ATTR-КМП.",
+    "findings": [
+      {
+        "text": "В течение двухлетнего открытого продления у пациентов, изначально получавших вутрисиран, частота смерти и повторных сердечно-сосудистых событий была ниже, а состояние здоровья сохранялось лучше, чем у начавших лечение после слепого периода."
+      }
+    ],
+    "relevance": "Результаты длительного наблюдения следует оценивать с учётом исходного исследования и полноты наблюдения.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.11)."
+  },
+  "acronym": "HELIOS-B"
+}

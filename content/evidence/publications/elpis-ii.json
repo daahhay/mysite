@@ -1,0 +1,56 @@
+{
+  "id": "elpis-ii",
+  "title": "Laromestrocel during stage II palliation for hypoplastic left heart syndrome",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Longeveron sponsor topline report",
+  "date": "2026-11-08",
+  "url": "https://investors.longeveron.com/news/news-details/2026/Longeveron-Announces-Topline-Results-from-ELPIS-II-Phase-2b-Clinical-Trial-Evaluating-Laromestrocel-as-a-Potential-Treatment-for-Hypoplastic-Left-Heart-Syndrome-HLHS/",
+  "type": "trial",
+  "design": "Early-phase or specialized clinical investigation",
+  "overview": "Laromestrocel during stage II palliation for hypoplastic left heart syndrome.",
+  "findings": [
+    {
+      "text": "Phase 2b did not meet its prespecified primary endpoint of improvement in right ventricular ejection fraction at 12 months. Exploratory clinical endpoints were being evaluated."
+    }
+  ],
+  "relevance": "Further clinical evidence is needed to establish implications for patient outcomes.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.07).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.07",
+    "ELPIS II"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Лароместроцел при втором этапе паллиации синдрома гипоплазии левых отделов сердца",
+    "design": "Раннее или специализированное клиническое исследование",
+    "overview": "Лароместроцел при втором этапе паллиации синдрома гипоплазии левых отделов сердца.",
+    "findings": [
+      {
+        "text": "В исследовании IIb фазы не достигнута первичная конечная точка улучшения ФВ ПЖ через 12 месяцев. Продолжалась оценка поисковых клинических конечных точек."
+      }
+    ],
+    "relevance": "Для оценки влияния на клинические исходы необходимы дополнительные исследования.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.07)."
+  },
+  "acronym": "ELPIS II"
+}

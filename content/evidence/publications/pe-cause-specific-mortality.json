@@ -1,0 +1,54 @@
+{
+  "id": "pe-cause-specific-mortality",
+  "title": "Causes of death over time after acute pulmonary embolism in a nationwide cohort",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (program listing)",
+  "date": "2026-11-07",
+  "url": "https://professional.heart.org/en/meetings/scientific-sessions/programming/late-breaking-science",
+  "type": "observational",
+  "design": "Observational, validation or implementation study",
+  "overview": "Causes of death over time after acute pulmonary embolism in a nationwide cohort.",
+  "findings": [
+    {
+      "text": "The presentation is listed in the official program. Results for this specific 2026 report await verification."
+    }
+  ],
+  "relevance": "Outcome interpretation is pending verification of the report.",
+  "details": "Presentation scheduled for November 7, 2026 (FS.02). The program listing verifies the study topic and session. No outcome estimate is provided here.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "pulmonary-embolism"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.02"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Причины смерти в разные сроки после острой ТЭЛА в национальной когорте",
+    "design": "Наблюдательное исследование, валидация или оценка внедрения",
+    "overview": "Причины смерти в разные сроки после острой ТЭЛА в национальной когорте.",
+    "findings": [
+      {
+        "text": "Доклад включён в официальную программу. Результаты именно этого доклада 2026 года ожидают проверки."
+      }
+    ],
+    "relevance": "Клиническая интерпретация будет возможна после проверки результатов доклада.",
+    "details": "Доклад в программе на 7 ноября 2026 года (FS.02). По программе подтверждены тема и секция доклада. Оценка исходов здесь не приводится."
+  }
+}

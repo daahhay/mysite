@@ -1,0 +1,56 @@
+{
+  "id": "chip-bcis3-injury",
+  "title": "Myocardial injury and cardiovascular death after complex PCI with microaxial pump support",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "TCTMD conference report",
+  "date": "2026-11-07",
+  "url": "https://www.tctmd.com/news/chip-bcis3-data-shed-light-myocardial-injurys-role-outcomes-complex-pci",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "Myocardial injury and cardiovascular death after complex PCI with microaxial pump support.",
+  "findings": [
+    {
+      "text": "The reported mediation analysis suggested that procedure-related myocardial injury explained only part of the excess cardiovascular mortality associated with elective pump support in the study."
+    }
+  ],
+  "relevance": "Interpret these findings in the context of the parent trial and the analysis design.",
+  "details": "Presentation scheduled for November 7, 2026 (FS.04).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "acute-coronary-syndromes"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.04",
+    "CHIP-BCIS3"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Повреждение миокарда и сердечно-сосудистая смертность после сложного ЧКВ с микроаксиальной поддержкой",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Повреждение миокарда и сердечно-сосудистая смертность после сложного ЧКВ с микроаксиальной поддержкой.",
+    "findings": [
+      {
+        "text": "Представленный анализ медиации показал, что периоперационное повреждение миокарда объясняло лишь часть повышенной сердечно-сосудистой смертности при плановой механической поддержке в исследовании."
+      }
+    ],
+    "relevance": "Результаты следует оценивать в контексте основного исследования и дизайна анализа.",
+    "details": "Доклад в программе на 7 ноября 2026 года (FS.04)."
+  },
+  "acronym": "CHIP-BCIS3"
+}

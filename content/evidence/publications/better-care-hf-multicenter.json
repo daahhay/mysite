@@ -1,0 +1,56 @@
+{
+  "id": "better-care-hf-multicenter",
+  "title": "Multicenter electronic alerts for HF therapy optimization",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "JACC: Heart Failure",
+  "date": "2026-11-08",
+  "url": "https://www.sciencedirect.com/science/article/pii/S2213177926006827",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Multicenter electronic alerts for HF therapy optimization.",
+  "findings": [
+    {
+      "text": "Among 1,136 patients, new MRA prescriptions occurred in 17.9% with electronic alerts versus 9.2% with usual care (adjusted RR 1.89, 95% CI 1.35-2.64)."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.10).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.10",
+    "BETTER CARE-HF"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Многоцентровое исследование электронных уведомлений для оптимизации лечения СН",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Многоцентровое исследование электронных уведомлений для оптимизации лечения СН.",
+    "findings": [
+      {
+        "text": "У 1136 пациентов новые назначения АМКР составили 17,9% при электронных уведомлениях и 9,2% при обычном ведении (скорректированный ОР 1,89, 95% ДИ 1,35-2,64)."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.10)."
+  },
+  "acronym": "BETTER CARE-HF"
+}

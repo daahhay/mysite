@@ -1,0 +1,54 @@
+{
+  "id": "af-density",
+  "title": "Atrial fibrillation density and heart failure risk in device patients",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (program listing)",
+  "date": "2026-11-07",
+  "url": "https://professional.heart.org/en/meetings/scientific-sessions/programming/late-breaking-science",
+  "type": "observational",
+  "design": "Observational, validation or implementation study",
+  "overview": "Atrial fibrillation density and heart failure risk in device patients.",
+  "findings": [
+    {
+      "text": "The presentation is listed in the official program. Results for this specific 2026 report await verification."
+    }
+  ],
+  "relevance": "Outcome interpretation is pending verification of the report.",
+  "details": "Presentation scheduled for November 7, 2026 (FS.03). The program listing verifies the study topic and session. No outcome estimate is provided here.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "atrial-fibrillation"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.03"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Плотность эпизодов ФП и риск СН у пациентов с имплантированными устройствами",
+    "design": "Наблюдательное исследование, валидация или оценка внедрения",
+    "overview": "Плотность эпизодов ФП и риск СН у пациентов с имплантированными устройствами.",
+    "findings": [
+      {
+        "text": "Доклад включён в официальную программу. Результаты именно этого доклада 2026 года ожидают проверки."
+      }
+    ],
+    "relevance": "Клиническая интерпретация будет возможна после проверки результатов доклада.",
+    "details": "Доклад в программе на 7 ноября 2026 года (FS.03). По программе подтверждены тема и секция доклада. Оценка исходов здесь не приводится."
+  }
+}

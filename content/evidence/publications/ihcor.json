@@ -1,0 +1,56 @@
+{
+  "id": "ihcor",
+  "title": "Accuracy of community health worker BP measurements in rural sub-Saharan Africa",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (program listing)",
+  "date": "2026-11-09",
+  "url": "https://professional.heart.org/en/meetings/scientific-sessions/programming/late-breaking-science",
+  "type": "observational",
+  "design": "Observational, validation or implementation study",
+  "overview": "Accuracy of community health worker BP measurements in rural sub-Saharan Africa.",
+  "findings": [
+    {
+      "text": "The presentation is listed in the official program. Results for this specific 2026 report await verification."
+    }
+  ],
+  "relevance": "Outcome interpretation is pending verification of the report.",
+  "details": "Presentation scheduled for November 9, 2026 (GL-IMP.07). The program listing verifies the study topic and session. No outcome estimate is provided here.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "arterial-hypertension"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "GL-IMP.07",
+    "IHCoR"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Точность измерения АД общественными медицинскими работниками в сельских районах Африки южнее Сахары",
+    "design": "Наблюдательное исследование, валидация или оценка внедрения",
+    "overview": "Точность измерения АД общественными медицинскими работниками в сельских районах Африки южнее Сахары.",
+    "findings": [
+      {
+        "text": "Доклад включён в официальную программу. Результаты именно этого доклада 2026 года ожидают проверки."
+      }
+    ],
+    "relevance": "Клиническая интерпретация будет возможна после проверки результатов доклада.",
+    "details": "Доклад в программе на 9 ноября 2026 года (GL-IMP.07). По программе подтверждены тема и секция доклада. Оценка исходов здесь не приводится."
+  },
+  "acronym": "IHCoR"
+}

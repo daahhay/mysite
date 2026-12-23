@@ -1,0 +1,56 @@
+{
+  "id": "catch",
+  "title": "Single-pill antihypertensive combination in resource-limited settings",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Medical News Stream conference report",
+  "date": "2026-11-08",
+  "url": "https://medicalnewsstream.com/news/catch-trial-single-pill-combinations-with-team-based-care-improve-bp-control",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Single-pill antihypertensive combination in resource-limited settings.",
+  "findings": [
+    {
+      "text": "Among 1,574 analyzed participants, the team-based single-pill combination intervention lowered systolic BP by 19.1 mmHg versus 9.0 mmHg with standard care."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.08).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "arterial-hypertension"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.08",
+    "CATCH"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Фиксированная комбинация антигипертензивных препаратов в условиях ограниченных ресурсов",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Фиксированная комбинация антигипертензивных препаратов в условиях ограниченных ресурсов.",
+    "findings": [
+      {
+        "text": "У 1574 участников, включённых в анализ, командная стратегия с фиксированной комбинацией в одной таблетке снизила систолическое АД на 19,1 мм рт. ст. по сравнению с 9,0 мм рт. ст. при стандартном ведении."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.08)."
+  },
+  "acronym": "CATCH"
+}

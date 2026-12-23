@@ -1,0 +1,56 @@
+{
+  "id": "scout-hcm-56-week",
+  "title": "56-week outcomes of mavacamten in pediatric obstructive HCM",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Bristol Myers Squibb sponsor conference report",
+  "date": "2026-11-06",
+  "url": "https://www.webull.com/news/15878827868644352",
+  "type": "trial",
+  "design": "Extended follow-up of a clinical trial",
+  "overview": "56-week outcomes of mavacamten in pediatric obstructive HCM.",
+  "findings": [
+    {
+      "text": "Among adolescents aged 12 to under 18, the mean change in Valsalva LVOT gradient in the continuous mavacamten group was -48.1 mmHg at week 56. Both groups received mavacamten after week 28."
+    }
+  ],
+  "relevance": "Interpret extended follow-up in the context of the original study and follow-up completeness.",
+  "details": "Presentation scheduled for November 6, 2026 (HCMS.05).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiomyopathies"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "HCMS.05",
+    "SCOUT-HCM"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "56-недельные исходы применения мавакамтена у детей с обструктивной ГКМП",
+    "design": "Продлённое наблюдение клинического исследования",
+    "overview": "56-недельные исходы применения мавакамтена у детей с обструктивной ГКМП.",
+    "findings": [
+      {
+        "text": "У подростков 12-17 лет среднее изменение градиента ВТЛЖ при Вальсальве в группе непрерывного приёма мавакамтена составило -48,1 мм рт. ст. к 56-й неделе. После 28-й недели обе группы получали мавакамтен."
+      }
+    ],
+    "relevance": "Результаты длительного наблюдения следует оценивать с учётом исходного исследования и полноты наблюдения.",
+    "details": "Доклад в программе на 6 ноября 2026 года (HCMS.05)."
+  },
+  "acronym": "SCOUT-HCM"
+}

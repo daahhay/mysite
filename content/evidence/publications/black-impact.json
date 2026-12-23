@@ -1,0 +1,56 @@
+{
+  "id": "black-impact",
+  "title": "Community cardiovascular health intervention for Black men",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "TCTMD conference report",
+  "date": "2026-11-08",
+  "url": "https://www.tctmd.com/news/community-driven-health-initiatives-make-strides-bp-cv-risk-reduction",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Community cardiovascular health intervention for Black men.",
+  "findings": [
+    {
+      "text": "In a 24-week randomized community intervention for Black men with suboptimal cardiovascular health, Life's Essential 8 score improved and perceived stress decreased versus controls."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.06).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.06",
+    "Black Impact"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Общественная программа сердечно-сосудистого здоровья для чернокожих мужчин",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Общественная программа сердечно-сосудистого здоровья для чернокожих мужчин.",
+    "findings": [
+      {
+        "text": "В 24-недельном рандомизированном исследовании общественной программы у чернокожих мужчин с неоптимальным сердечно-сосудистым здоровьем улучшились показатель Life's Essential 8 и субъективная оценка стресса по сравнению с контролем."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.06)."
+  },
+  "acronym": "Black Impact"
+}

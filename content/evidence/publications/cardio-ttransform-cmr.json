@@ -1,0 +1,57 @@
+{
+  "id": "cardio-ttransform-cmr",
+  "title": "CMR assessment of myocardial response to eplontersen",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Circulation",
+  "date": "2026-11-09",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43002382/",
+  "type": "trial",
+  "design": "Secondary or pooled clinical trial analysis",
+  "overview": "CMR assessment of myocardial response to eplontersen.",
+  "findings": [
+    {
+      "text": "In 120 participants with serial cardiac MRI, eplontersen was associated with lower myocardial extracellular volume and favorable changes in biventricular function versus placebo. The parent trial's clinical endpoint was neutral."
+    }
+  ],
+  "relevance": "Interpret these findings in the context of the parent trial and the analysis design.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.11).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiomyopathies"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.11",
+    "CARDIO-TTRansform CMR"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Оценка ответа миокарда на эплонтерсен методом МРТ сердца",
+    "design": "Вторичный или объединённый анализ клинических исследований",
+    "overview": "Оценка ответа миокарда на эплонтерсен методом МРТ сердца.",
+    "findings": [
+      {
+        "text": "У 120 пациентов с повторными МРТ сердца эплонтерсен ассоциировался с меньшим внеклеточным объёмом миокарда и благоприятными изменениями функции обоих желудочков по сравнению с плацебо. Клиническая конечная точка основного исследования была нейтральной."
+      }
+    ],
+    "relevance": "Результаты следует оценивать в контексте основного исследования и дизайна анализа.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.11)."
+  },
+  "acronym": "CARDIO-TTRansform CMR",
+  "pmid": "43002382"
+}

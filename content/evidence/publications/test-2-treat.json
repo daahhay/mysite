@@ -1,0 +1,56 @@
+{
+  "id": "test-2-treat",
+  "title": "LDL-C testing and treatment after ASCVD hospitalization",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Duke Clinical Research Institute conference report",
+  "date": "2026-11-09",
+  "url": "https://dcri.org/news/dcri-faculty-help-shape-conversation-2026-aha-scientific-sessions",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "LDL-C testing and treatment after ASCVD hospitalization.",
+  "findings": [
+    {
+      "text": "Implementation approaches improved aspects of cholesterol care, particularly LDL-C testing, without a statistically significant overall reduction in LDL-C concentrations."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 9, 2026 (FS.12).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.12",
+    "T2T"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Определение ХС-ЛНП и лечение после госпитализации по поводу АССЗ",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Определение ХС-ЛНП и лечение после госпитализации по поводу АССЗ.",
+    "findings": [
+      {
+        "text": "Программы внедрения улучшили отдельные аспекты контроля холестерина, прежде всего определение ХС-ЛНП, без статистически значимого общего снижения его уровня."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 9 ноября 2026 года (FS.12)."
+  },
+  "acronym": "T2T"
+}

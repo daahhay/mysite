@@ -6,8 +6,8 @@
   "start": "2026-11-06",
   "end": "2026-11-09",
   "date": "2026-11-09",
-  "intro": "Chicago, November 6–9, 2026. A special digest of the 21 Late-Breaking Science I–VI reports listed in the American Heart Association's conference summary. Each entry describes its study design, findings, clinical relevance and source. Primary trial results, secondary analyses and conference-only reports are identified individually. Later journal publications are linked when available.",
-  "intro_ru": "Чикаго, 6–9 ноября 2026 года. Специальный выпуск по 21 докладу секций Late-Breaking Science I–VI из сводки Американской кардиологической ассоциации. Для каждого исследования приведены дизайн, результаты, клиническое значение и источник. Отдельно обозначены основные результаты, вторичные анализы и доклады конгресса. При наличии указаны последующие журнальные публикации.",
+  "intro": "Chicago, November 6-9, 2026. This special issue includes the 21 main-session reports and 73 additional clinical presentations from Featured Science, hypertrophic cardiomyopathy and global implementation sessions. Findings are summarized where a report is available. 32 additional program listings identify the study question and mark results as pending verification.",
+  "intro_ru": "Чикаго, 6-9 ноября 2026 года. В специальном выпуске представлены 21 основной доклад и 73 дополнительных клинических докладов секций Featured Science, гипертрофической кардиомиопатии и глобального внедрения. При наличии доступного отчёта приведены результаты. Для 32 дополнительных докладов из программы указана тема, результаты ожидают проверки.",
   "sections": [
     {
       "title": "I. Inflammation and lipoprotein(a)",
@@ -64,6 +64,187 @@
         "ai-echo-insight",
         "watch-lv",
         "provar-plus"
+      ]
+    },
+    {
+      "title": "FS.01 | Stable coronary disease",
+      "title_ru": "FS.01 | Стабильная ИБС",
+      "publications": [
+        "courage-25-year",
+        "paramount",
+        "ischemia-extend",
+        "ischemia-ckd-extend"
+      ]
+    },
+    {
+      "title": "FS.02 | Thrombosis and pulmonary embolism",
+      "title_ru": "FS.02 | Тромбоз и ТЭЛА",
+      "publications": [
+        "pe-cause-specific-mortality",
+        "roxi-cath",
+        "hi-pro-extension",
+        "speed-peps"
+      ]
+    },
+    {
+      "title": "FS.03 | Heart rhythm and arrhythmia",
+      "title_ru": "FS.03 | Сердечный ритм и аритмии",
+      "publications": [
+        "eu-cert-icd",
+        "af-density",
+        "ecg-ai-prevent-hf",
+        "subclinical-af-burden",
+        "bay-3670549",
+        "latent"
+      ]
+    },
+    {
+      "title": "FS.04 | Acute coronary syndromes",
+      "title_ru": "FS.04 | Острые коронарные синдромы",
+      "publications": [
+        "vihp",
+        "switch-swedeheart-cost",
+        "dapt-shock-ami-imaging",
+        "presc1se-mi",
+        "chip-bcis3-injury"
+      ]
+    },
+    {
+      "title": "FS.05 | Emerging lipid therapies",
+      "title_ru": "FS.05 | Новые гиполипидемические препараты",
+      "publications": [
+        "srsd216",
+        "rn0361",
+        "dual-pcsk9-apoc3",
+        "resolve-1",
+        "shasta-3-4-pooled"
+      ]
+    },
+    {
+      "title": "FS.06 | Prevention and implementation",
+      "title_ru": "FS.06 | Профилактика и внедрение",
+      "publications": [
+        "lpa-aspirin-older-adults",
+        "linked-bp",
+        "black-impact",
+        "pmhh",
+        "adhere-ascvd",
+        "cleaner-air-cardiometabolic"
+      ]
+    },
+    {
+      "title": "FS.07 | Heart failure phenotypes",
+      "title_ru": "FS.07 | Фенотипы сердечной недостаточности",
+      "publications": [
+        "ironmet-hfpef",
+        "summit-remodeling",
+        "daparht",
+        "cadence-remodeling",
+        "elpis-ii",
+        "semaglutide-hfpef-hemodynamics"
+      ]
+    },
+    {
+      "title": "FS.08 | Hypertension treatment",
+      "title_ru": "FS.08 | Лечение артериальной гипертензии",
+      "publications": [
+        "catch",
+        "transform-htn",
+        "ldr2402"
+      ]
+    },
+    {
+      "title": "FS.09 | Lipoprotein(a)",
+      "title_ru": "FS.09 | Липопротеин(а)",
+      "publications": [
+        "rn5681",
+        "fb7023",
+        "horizon-in-silico",
+        "frenchie-lpa"
+      ]
+    },
+    {
+      "title": "FS.10 | Digital heart failure care",
+      "title_ru": "FS.10 | Цифровые технологии при СН",
+      "publications": [
+        "detect-hf",
+        "better-care-hf-multicenter",
+        "digital-hf-medication-optimization",
+        "pharm-hf-2"
+      ]
+    },
+    {
+      "title": "FS.11 | ATTR amyloid cardiomyopathy",
+      "title_ru": "FS.11 | ATTR-амилоидная кардиомиопатия",
+      "publications": [
+        "helios-b-extension",
+        "helios-b-cpet",
+        "cardio-ttransform-structure",
+        "cardio-ttransform-cmr"
+      ]
+    },
+    {
+      "title": "FS.12 | Prevention, metabolism and autonomic care",
+      "title_ru": "FS.12 | Профилактика, метаболизм и вегетативная дисфункция",
+      "publications": [
+        "vesalius-cv-economics",
+        "lpa-frontiers-expansion",
+        "test-2-treat",
+        "time-sglt2",
+        "heartshare-amp-hf",
+        "recover-autonomic"
+      ]
+    },
+    {
+      "title": "FS.13 | Valves, perioperative care and imaging",
+      "title_ru": "FS.13 | Клапанные болезни, периоперационная помощь и визуализация",
+      "publications": [
+        "progress-tavr",
+        "mitigate",
+        "preop-echo",
+        "rapid-water-flow",
+        "rpa-pmi"
+      ]
+    },
+    {
+      "title": "HCMS.05 | Hypertrophic cardiomyopathy",
+      "title_ru": "HCMS.05 | Гипертрофическая кардиомиопатия",
+      "publications": [
+        "hrs-1893-extension",
+        "acacia-hcm-cmr",
+        "acacia-hcm-health-status",
+        "scout-hcm-56-week"
+      ]
+    },
+    {
+      "title": "GL-IMP.01 | Global access to cardiovascular care",
+      "title_ru": "GL-IMP.01 | Доступность сердечно-сосудистой помощи",
+      "publications": [
+        "answer-hf-biomarkers",
+        "risk-guided-cardiovascular-care",
+        "opt-hf"
+      ]
+    },
+    {
+      "title": "GL-IMP.03 | AI and access to echocardiography",
+      "title_ru": "GL-IMP.03 | ИИ и доступность ЭхоКГ",
+      "publications": [
+        "ai-assisted-echo-delivery"
+      ]
+    },
+    {
+      "title": "GL-IMP.06 | Lipid markers in global populations",
+      "title_ru": "GL-IMP.06 | Липидные маркеры в глобальных популяциях",
+      "publications": [
+        "carrs-lipid-marker"
+      ]
+    },
+    {
+      "title": "GL-IMP.07 | Blood pressure and global care",
+      "title_ru": "GL-IMP.07 | АД и глобальная медицинская помощь",
+      "publications": [
+        "optimal-program",
+        "ihcor"
       ]
     }
   ],

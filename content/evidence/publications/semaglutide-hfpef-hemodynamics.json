@@ -1,0 +1,55 @@
+{
+  "id": "semaglutide-hfpef-hemodynamics",
+  "title": "Hemodynamic effects of semaglutide in obesity-related HFpEF",
+  "authors": [
+    "Study investigators (see linked source)"
+  ],
+  "journal": "Clinical trial publication",
+  "date": "2026-11-08",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43000472/",
+  "type": "trial",
+  "design": "Randomized clinical or implementation trial",
+  "overview": "Hemodynamic effects of semaglutide in obesity-related HFpEF.",
+  "findings": [
+    {
+      "text": "In 81 patients with obesity-related HFpEF, semaglutide improved filling pressures over 52 weeks. Resting PAWP decreased by 7.1 mmHg relative to placebo, and hemodynamic remission occurred in 53.7% versus 7.4%."
+    }
+  ],
+  "relevance": "Interpret the result in the study population and against its prespecified endpoints.",
+  "details": "Presentation scheduled for November 8, 2026 (FS.07).",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "AHA 2026 additional clinical program",
+    "FS.07"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Гемодинамические эффекты семаглутида при СНсФВ и ожирении",
+    "design": "Рандомизированное клиническое исследование или исследование внедрения",
+    "overview": "Гемодинамические эффекты семаглутида при СНсФВ и ожирении.",
+    "findings": [
+      {
+        "text": "У 81 пациента с СНсФВ и ожирением семаглутид снизил давление наполнения за 52 недели. ДЗЛА в покое уменьшилось на 7,1 мм рт. ст. относительно плацебо, гемодинамическая ремиссия отмечена у 53,7% и 7,4% соответственно."
+      }
+    ],
+    "relevance": "Результат следует интерпретировать с учётом исследуемой популяции и заранее определённых конечных точек.",
+    "details": "Доклад в программе на 8 ноября 2026 года (FS.07)."
+  },
+  "pmid": "43000472"
+}
