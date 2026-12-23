@@ -75,7 +75,7 @@
   border-top: 1px solid var(--line);
   padding: 36px 0 28px;
 }
-.reading-layout .article-body:only-child { grid-column: 1 / -1; max-width: 735px; margin-inline: auto; }
+.reading-layout .article-body:only-child { grid-column: 1 / -1; width: 100%; max-width: 735px; min-width: 0; margin-inline: auto; }
 .article-toc { top: 24px; padding: 0; max-height: calc(100dvh - 48px); }
 .article-toc h2 { margin: 0 0 14px; font: 600 .94rem/1.5 var(--sans); letter-spacing: 0; }
 .article-toc ol { border-color: var(--line); }

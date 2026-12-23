@@ -51,6 +51,7 @@
     const popup = dialog('reader-menu', label);
     open.setAttribute('aria-haspopup', 'dialog');
     const position = document.createComment('Article contents');
+    let destination;
     contents.before(position);
     document.body.classList.add('reader-enhanced');
     open.addEventListener('click', () => {
@@ -60,18 +61,30 @@
     });
     popup.addEventListener('close', () => {
       position.after(contents);
-      revealActive();
+      if (destination) {
+        const section = destination;
+        destination = null;
+        const hash = '#' + section.id;
+        // The modal has restored focus and released the page's scroll lock.
+        if (location.hash !== hash) location.hash = hash;
+        section.tabIndex = -1;
+        section.focus({preventScroll: true});
+        section.scrollIntoView({block: 'start'});
+      } else {
+        revealActive();
+      }
     });
     compact.addEventListener('change', () => {
       if (!compact.matches && popup.open) popup.close();
     });
     list.addEventListener('click', event => {
       const link = event.target.closest('a');
-      if (!link || !popup.open) return;
-      popup.close();
+      if (!link || !popup.open || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const section = document.getElementById(link.hash.slice(1));
-      section.tabIndex = -1;
-      section.focus({preventScroll: true});
+      if (!section) return;
+      event.preventDefault();
+      destination = section;
+      popup.close();
     });
   }
 
