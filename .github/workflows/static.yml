@@ -35,6 +35,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests
           node tests/calculators.test.mjs
+          node tests/test_drug_dose.cjs
           python3 scripts/build_blog.py
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -127,7 +127,7 @@ class BlogTests(unittest.TestCase):
         self.assertIn('value="Cardiology"', (self.out / 'blog/index.html').read_text())
         self.assertTrue((self.out / 'Pics/avatar.jpg').exists())
 
-    def test_loading_screen_is_limited_to_landing_pages(self):
+    def test_no_blocking_loading_screen(self):
         self.write_post()
         for name in ('index.html', 'main_ru.html'):
             (self.root / name).write_text('<html><head></head><body>CV</body></html>')
@@ -137,7 +137,7 @@ class BlogTests(unittest.TestCase):
             for page in self.out.rglob('*.html')
             if '<dialog id="image-loader"' in page.read_text()
         }
-        self.assertEqual(overlays, {'blog/index.html'})
+        self.assertEqual(overlays, set())
 
     def test_drafts_excluded_from_all_public_output_and_unpublish_cleans(self):
         self.write_post('private-draft', published=False, title='Draft marker')

@@ -2,7 +2,7 @@
   {
     "slug": "sampson-ldl-c",
     "title": "Sampson Equation for Low-Density Lipoprotein Cholesterol (LDL-C)",
-    "category": "Preventive Cardiology",
+    "category": "Cardiovascular prevention",
     "summary": "Estimate LDL-C using the original and modified Sampson-NIH equations.",
     "note": "Uses total cholesterol, HDL-C, and triglycerides from the same sample. This tool limits triglycerides to 800 mg/dL (about 9.03 mmol/L). Discuss measurement options with the laboratory when calculated values are unreliable.",
     "method": "Convert cholesterol and triglycerides into mg/dL. Apply the original Sampson-NIH equation (2020) and the modified non-HDL-C equation (2025), then display each result in mg/dL and mmol/L. Neither equation requires apolipoprotein B.",
@@ -101,7 +101,7 @@
   {
     "slug": "martin-ldl-c",
     "title": "Martin Equation for Low-Density Lipoprotein Cholesterol (LDL-C)",
-    "category": "Preventive Cardiology",
+    "category": "Cardiovascular prevention",
     "summary": "Estimate LDL-C using the original adjustable Martin-Hopkins triglyceride-to-VLDL-C factor.",
     "note": "This implementation uses the original Martin-Hopkins method for triglycerides from 7 to below 400 mg/dL. At higher values, consider the Sampson equation or a laboratory method appropriate to the sample.",
     "method": "Convert measurements to mg/dL and subtract HDL-C from total cholesterol to obtain non-HDL-C. Look up the factor in the published triglyceride and non-HDL-C strata, then subtract triglycerides divided by that factor from non-HDL-C.",

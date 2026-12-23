@@ -14,7 +14,10 @@ def read_settings(path):
 
 
 def clean_area(value):
-    return ' '.join(value.split()) if isinstance(value, str) else ''
+    area = ' '.join(value.split()) if isinstance(value, str) else ''
+    if area.casefold() in {'preventive cardiology', 'cardiovascular prevention'}:
+        return 'Cardiovascular prevention'
+    return area
 
 
 def load_calculator_areas(root, definitions):
@@ -29,7 +32,7 @@ def load_calculator_areas(root, definitions):
             raise ValueError(f'Clinical areas for {slug} must be a list')
         cleaned = [area for value in area_values if (area := clean_area(value))]
         labels = [names.setdefault(area.casefold(), area)
-                  for area in cleaned or [definition['category']]]
+                  for area in cleaned or [clean_area(definition['category'])]]
         areas_by_slug[slug] = list(dict.fromkeys(labels))
 
     folder_colors = {}

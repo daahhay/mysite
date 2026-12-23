@@ -40,3 +40,26 @@ class CalculatorAreasTests(unittest.TestCase):
                 'third': ['Default third'],
             })
             self.assertEqual(colors, {'Research': '#426A58'})
+
+    def test_prevention_areas_are_merged(self):
+        definitions = [
+            {'slug': 'first', 'category': 'Preventive Cardiology'},
+            {'slug': 'second', 'category': 'Cardiovascular prevention'},
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            settings = root / 'content/calculators'
+            settings.mkdir(parents=True)
+            (settings / 'second.json').write_text(json.dumps({
+                'areas': ['Preventive Cardiology', 'Cardiovascular prevention'],
+            }))
+            (settings.parent / 'calculator-folders.json').write_text(json.dumps({
+                'folders': [{'area': 'Preventive Cardiology', 'color': '#426A58'}],
+            }))
+
+            areas, colors = load_calculator_areas(root, definitions)
+            self.assertEqual(areas, {
+                'first': ['Cardiovascular prevention'],
+                'second': ['Cardiovascular prevention'],
+            })
+            self.assertEqual(colors, {'Cardiovascular prevention': '#426A58'})

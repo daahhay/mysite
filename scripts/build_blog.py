@@ -620,72 +620,6 @@ def editor_page():
     return frame('Manage your blog', 'Write, illustrate and publish your articles.', '/blog/edit/', '''<section class="editor-intro"><a class="eyebrow" href="/blog/">← BACK TO THE BLOG</a><h1>Your writing desk.</h1><p>Write an article, add pictures and videos, then publish when you’re ready.</p><a class="button" href="https://app.pagescms.org/github/daahhay/mysite/main/collection/posts">Open visual editor</a>''' + palette_panel() + '''<ol class="editor-steps"><li><h2>Connect once</h2><p>Sign in to Pages CMS with GitHub. Install its GitHub app for <strong>daahhay/mysite</strong>, then open that repository and choose <strong>main</strong>. The article editor is already configured.</p></li><li><h2>Write & illustrate</h2><p>Open <strong>Blog articles</strong>, then add an article or edit the draft template. Enter a title, page address and short introduction. Use the formatting toolbar for headings, links and pictures. Add video links or upload short MP4/WebM clips under <strong>Additional sections & videos</strong>. Add sources under <strong>References & useful links</strong>.</p></li><li><h2>Add a translation</h2><p>Open the same article and fill in <strong>Translation (other language)</strong> below the main content. Add the translated title, introduction and body, plus any translated attachments or videos. The other language is selected automatically. Turn on <strong>Publish translated version</strong> when ready and save. The blog shows one article with English / Русский links, and both versions have a language switcher. No second article entry is needed.</p></li><li><h2>Save a draft or publish</h2><p>Keep <strong>Publish on website</strong> off while writing. Turn it on and save when ready. Your article appears at <strong>/blog/your-page-address/</strong> after deployment finishes, usually within a few minutes. Turn it off and save to remove the article from the website.</p></li></ol><div class="editor-note"><strong>Drafts & media</strong><p>Drafts stay off the website, but this GitHub repository is public: draft files and uploaded media can be read there. Use YouTube or Vimeo links for large videos. Article dates are display dates, not a publishing schedule.</p></div><p><a href="https://github.com/daahhay/mysite/actions">Check publishing status</a> · <a href="https://pagescms.org/docs/quick-start/">Editor setup help</a></p></section>''', noindex=True)
 
 
-IMAGE_LOADER_PAGES = {
-    'blog/index.html', 'calculators/index.html',
-    'drugs/index.html', 'evidence/index.html',
-}
-
-IMAGE_LOADER = """<style>
-#image-loader {position:fixed;inset:0;margin:auto;padding:0;border:0;outline:0;box-shadow:none;overflow:visible;background:transparent;color:var(--text);transition:opacity .2s ease-out}
-#image-loader::backdrop {background:var(--paper,#f8f7f2);transition:opacity .2s ease-out}
-#image-loader.fading,#image-loader.fading::backdrop {opacity:0}
-#image-loader svg {display:block;width:65px;height:72px;animation:heart-beat 1s ease-in-out infinite}
-#image-loader[open] .fill {animation:heart-loading 1.8s linear both}
-@keyframes heart-beat {0%,40%,100% {transform:scale(1)} 10% {transform:scale(1.09)} 20% {transform:scale(1.015)} 29% {transform:scale(1.055)}}
-@keyframes heart-loading {from {clip-path:inset(100% 0 0)} to {clip-path:inset(0)}}
-@media (prefers-reduced-motion:reduce) {
-  #image-loader svg,#image-loader[open] .fill {animation:none}
-  #image-loader,#image-loader::backdrop {transition:none}
-}
-</style>
-<dialog id="image-loader" aria-label="Loading images">
-<svg viewBox="184 113 1234 1375" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<defs>
-  <g id="heart-ink" stroke-width="70">
-    <path d="M375 545V208h157l3 302M527 507c3-150 121-269 275-269 97 0 185 39 239 120M680 252l-25-74m145 54v-80m111 91 27-65"/>
-    <path d="M704 585c15-63 2-116 42-158 40-43 80-20 123-17 64 6 125-23 189-44l168-53 43 121-182 66c-38 14-67 20-99 23M1191 557l142-47 45 120-88 29"/>
-    <path d="M672 807c65-123 150-266 305-282 188-24 329 127 328 289 0 216-225 467-541 635C471 1287 220 1031 222 813c2-170 134-290 286-290 108 0 205 54 251 147"/>
-  </g>
-</defs>
-<g class="fill" fill="#c52c40">
-  <path d="M375 558V208h157l3 191Q633 238 802 238c97 0 185 39 239 120l185-45 43 121-180 66q65 15 102 57l142-47 45 120-88 29q16 75 15 155c0 216-225 467-541 635C471 1287 220 1031 222 813q0-163 153-255Z"/>
-</g>
-<use href="#heart-ink" stroke="currentColor"/>
-</svg></dialog>
-<script>
-(() => {
-  const loader = document.getElementById('image-loader');
-  if (!loader.showModal) {
-    loader.remove();
-    return;
-  }
-  loader.showModal();
-  loader.addEventListener('cancel', event => event.preventDefault());
-  const minimumFill = new Promise(resolve => setTimeout(resolve, 1800));
-  document.addEventListener('DOMContentLoaded', async () => {
-    const images = Array.from(document.images);
-    await Promise.all(images.map(async image => {
-      image.loading = 'eager';
-      try {
-        if (image.decode) await image.decode();
-        else if (!image.complete) await new Promise(resolve => {
-          image.addEventListener('load', resolve, {once:true});
-          image.addEventListener('error', resolve, {once:true});
-        });
-      } catch { /* A missing picture should not block the page. */ }
-    }));
-    await minimumFill;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      loader.remove();
-    } else {
-      loader.classList.add('fading');
-      setTimeout(() => loader.remove(), 200);
-    }
-  }, {once:true});
-})();
-</script>"""
-
-
 def build(root, output, include_drafts=False):
     root, output = root.resolve(), output.resolve()
     if output == root or output in root.parents:
@@ -781,8 +715,6 @@ def build(root, output, include_drafts=False):
         html = re.sub(r'src="([^"?#]+\.js(?:\?[^"#]*)?)"', lambda m: version_stylesheet(m).replace('href=', 'src=', 1), html)
         if '</head>' in html and 'rel="icon"' not in html:
             html = html.replace('</head>', '<link rel="shortcut icon" href="/favicon.ico?v=20261104-2"><link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 96x96" href="/favicon.ico?v=20261104-2"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261104-2"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261104-2"></head>', 1)
-        if page.relative_to(output).as_posix() in IMAGE_LOADER_PAGES:
-            html = html.replace('<body>', '<body>' + IMAGE_LOADER, 1)
         if include_drafts:
             html = re.sub(
                 r'<header class="blog-header">.*?</header>',

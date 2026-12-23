@@ -15,7 +15,7 @@
     "Cardiac surgery": "операция кардиохирургия",
     "Cardiogenic shock": "кардиогенный шок",
     "Cardiomyopathy": "кардиомиопатия",
-    "Cardiovascular prevention": "сердечно сосудистый риск профилактика",
+    "Cardiovascular prevention": "preventive cardiology сердечно сосудистый риск профилактика кардиология холестерин лпнп",
     "Chronic coronary syndromes": "CAD CCS ибс хроническая ишемическая болезнь сердца",
     "Delirium and cognition": "делирий когнитивные нарушения",
     "ECG": "EKG экг электрокардиограмма",
@@ -28,7 +28,6 @@
     "Infective endocarditis": "инфекционный эндокардит",
     "Mechanical ventilation": "ИВЛ искусственная вентиляция легких",
     "Neurology": "неврология",
-    "Preventive Cardiology": "кардиология профилактика холестерин лпнп",
     "Pulmonology": "respiratory пульмонология",
     "Risk prediction": "прогноз риск",
     "Sepsis": "сепсис",
@@ -105,7 +104,7 @@
     ["Pulmonology","Pulmonary embolism","Mechanical ventilation","Sleep medicine","Airway"],
     ["Neurology","Delirium and cognition","Cardiac arrest","Syncope"],
     ["Gastroenterology","Hematology","Atrial fibrillation"],
-    ["Hyperlipidemia","Cardiovascular prevention","Preventive Cardiology","Endocrinology","Risk prediction"],
+    ["Hyperlipidemia","Cardiovascular prevention","Endocrinology","Risk prediction"],
     ["Infectious disease","Infective endocarditis","Sepsis"],
     ["Kidney function","Acid–base and electrolytes","Critical care"]
   ]

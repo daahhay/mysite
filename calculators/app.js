@@ -129,8 +129,10 @@ if (search) {
 
   function render() {
     const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    const searching = Boolean(search.value.trim());
+    if (searching) openArea = null;
     const activeArea = openArea || category.value;
-    const showingFolders = view === 'folders' && !openArea;
+    const showingFolders = view === 'folders' && !openArea && !searching;
     let matches = 0;
     const totals = new Map();
     for (const {element, areas, searchText, compactTitle} of rows) {
@@ -151,17 +153,18 @@ if (search) {
     }
     count.textContent = countLabel(matches) + (showingFolders
       ? ' in ' + visibleFolders + (visibleFolders === 1 ? ' folder' : ' folders') : '');
-    title.textContent = showingFolders ? 'Browse by specialty' : category.value || (terms.length ? 'Search results' : 'All calculators');
+    title.textContent = showingFolders ? 'Browse by specialty' : (searching ? 'Search results' : category.value || 'All calculators');
     title.hidden = Boolean(openArea);
-    clearFilters.hidden = !terms.length && !category.value;
+    clearFilters.hidden = !searching && !category.value;
     renderShortcuts();
     list.hidden = showingFolders;
     folderSection.hidden = !showingFolders || !visibleFolders;
     opened.hidden = !openArea;
     openedTitle.textContent = openArea || '';
     empty.hidden = matches !== 0;
+    viewControl.hidden = searching;
     for (const button of viewButtons) {
-      button.setAttribute('aria-pressed', String(button.dataset.libraryView === view));
+      button.setAttribute('aria-pressed', String(button.dataset.libraryView === (searching ? 'list' : view)));
     }
   }
   function changeView(next) {
@@ -192,7 +195,9 @@ if (search) {
     folders.get(input.dataset.areaColor).button.style.setProperty('--folder-color', input.value);
   }
   for (const input of colors) {
-    const stored = preference(colorKey(input.dataset.areaColor));
+    const stored = preference(colorKey(input.dataset.areaColor)) ||
+      (input.dataset.areaColor === 'Cardiovascular prevention'
+        ? preference(colorKey('Preventive Cardiology')) : null);
     if (stored && /^#[0-9a-f]{6}$/i.test(stored)) input.value = stored;
     applyColor(input);
     input.addEventListener('input', () => {
@@ -203,6 +208,9 @@ if (search) {
   document.querySelector('#reset-folder-colors').addEventListener('click', () => {
     for (const input of colors) {
       preference(colorKey(input.dataset.areaColor), null);
+      if (input.dataset.areaColor === 'Cardiovascular prevention') {
+        preference(colorKey('Preventive Cardiology'), null);
+      }
       input.value = input.defaultValue;
       applyColor(input);
     }
