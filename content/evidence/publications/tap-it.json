@@ -1,0 +1,92 @@
+{
+  "id": "tap-it",
+  "title": "A Randomized Controlled Trial of Thoracentesis in Acute Heart Failure",
+  "acronym": "TAP-IT",
+  "authors": [
+    "Glargaard S",
+    "Thomsen JH",
+    "Tuxen C",
+    "Lindholm MG",
+    "Bang CA",
+    "Schou M",
+    "Iversen K",
+    "Rasmussen RV",
+    "Løgstrup BB",
+    "Vraa S",
+    "Stride N",
+    "Seven E",
+    "Barasa A",
+    "Tofterup M",
+    "Høfsten DE",
+    "Rossing K",
+    "Køber L",
+    "Gustafsson F",
+    "Thune JJ"
+  ],
+  "journal": "Circulation",
+  "date": "2025-04-22",
+  "doi": "10.1161/CIRCULATIONAHA.124.073521",
+  "pmid": "40166829",
+  "url": "https://www.ahajournals.org/doi/10.1161/CIRCULATIONAHA.124.073521",
+  "full_text_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12011436/",
+  "type": "trial",
+  "design": "Multicenter, open-label randomized trial",
+  "sample_size": 135,
+  "overview": "TAP-IT enrolled 135 patients hospitalized with acute heart failure, left ventricular ejection fraction ≤45% and a pleural effusion. Investigators randomized 68 to upfront therapeutic drainage plus standard medical therapy and 67 to standard therapy alone.",
+  "follow_up": "90 days",
+  "primary_endpoint": "Days alive and out of hospital during the 90 days after randomization.",
+  "findings": [
+    {
+      "text": "Patients assigned to drainage spent a median of 84 days alive and out of hospital, compared with 82 days with standard therapy alone (P=0.42).",
+      "highlight": "84 days"
+    },
+    {
+      "text": "At 90 days, 9 patients in each group had died (13%). The initial hospital stay lasted a median of 5 days in each group."
+    },
+    {
+      "text": "Major complications occurred in 1% of thoracentesis procedures."
+    }
+  ],
+  "relevance": "The trial found no significant improvement in days alive and out of hospital with routine upfront drainage. Patients with effusions occupying more than two-thirds of a hemithorax were excluded.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "thoracentesis",
+    "pleural effusion",
+    "acute heart failure",
+    "торакоцентез",
+    "плевральный выпот"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "ru": {
+    "translation_status": "published",
+    "short_title": "Торакоцентез при острой сердечной недостаточности",
+    "design": "Многоцентровое открытое рандомизированное исследование",
+    "overview": "В TAP-IT участвовали 135 пациентов, госпитализированных с острой сердечной недостаточностью, фракцией выброса левого желудочка ≤45% и плевральным выпотом. В группе раннего лечебного торакоцентеза в дополнение к стандартной терапии было 68 пациентов, в группе стандартной терапии было 67.",
+    "follow_up": "90 дней",
+    "primary_endpoint": "Число дней, проведённых живым вне стационара, в течение 90 дней после рандомизации.",
+    "findings": [
+      {
+        "text": "Медиана числа дней, проведённых живым вне стационара, составила 84 дня в группе торакоцентеза и 82 дня в группе стандартной терапии (p=0,42).",
+        "highlight": "84 дня"
+      },
+      {
+        "text": "За 90 дней в каждой группе умерли по 9 пациентов (13%). Медиана длительности исходной госпитализации в обеих группах составила 5 дней."
+      },
+      {
+        "text": "Серьёзные осложнения возникли при 1% процедур торакоцентеза."
+      }
+    ],
+    "relevance": "Ранний рутинный торакоцентез не привёл к статистически значимому увеличению числа дней жизни вне стационара. Пациенты с выпотом, занимавшим более двух третей гемиторакса, в исследование не включались."
+  }
+}

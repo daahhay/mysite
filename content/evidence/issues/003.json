@@ -1,0 +1,22 @@
+{
+  "id": "003",
+  "number": 3,
+  "title": "TAP-IT | Thoracentesis in acute heart failure",
+  "title_ru": "TAP-IT | Торакоцентез при острой сердечной недостаточности",
+  "start": "2026-12-23",
+  "end": "2026-12-23",
+  "date": "2026-12-23",
+  "intro": "Does draining a pleural effusion early help patients hospitalized with acute heart failure spend more days out of hospital? This issue revisits the randomized TAP-IT trial published in 2025.",
+  "intro_ru": "Помогает ли раннее дренирование плеврального выпота пациентам с острой сердечной недостаточностью провести больше дней вне стационара? В этом выпуске разбираем рандомизированное исследование TAP-IT, опубликованное в 2025 году.",
+  "sections": [
+    {
+      "title": "Heart failure",
+      "title_ru": "Сердечная недостаточность",
+      "publications": [
+        "tap-it"
+      ]
+    }
+  ],
+  "status": "published",
+  "demo": false
+}
