@@ -78,7 +78,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/29030346/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2022 ACC/AHA aortic disease guideline"
   },
   {
     "slug": "modified-sgarbossa",
@@ -143,7 +144,7 @@
         "url": "https://doi.org/10.1016/j.ahj.2015.09.005"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "shanghai-brugada",
@@ -253,7 +254,7 @@
         "url": "https://www.jacc.org/doi/full/10.1016/j.jacep.2018.02.009"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "tisdale",
@@ -405,7 +406,7 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4696749/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "egsys",
@@ -509,7 +510,7 @@
         "url": "https://doi.org/10.1136/hrt.2008.143123"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "boston-syncope",
@@ -649,7 +650,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/21421292/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "four-ts",
@@ -746,7 +747,7 @@
         "url": "https://onlinelibrary.wiley.com/doi/10.1111/bjh.19180"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "plasmic",
@@ -867,6 +868,6 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/29064619/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   }
 ]

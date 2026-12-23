@@ -326,7 +326,7 @@
         "url": "https://www.mdcalc.com/calc/10179/european-system-cardiac-operative-risk-evaluation-euroscore-ii"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "euromacs-rhf",
@@ -422,7 +422,7 @@
         "url": "https://www.mdcalc.com/calc/10477/euromacs-rhf-score"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "nrpe",
@@ -539,7 +539,7 @@
         "url": "https://www.mdcalc.com/calc/10618/natriuretic-response-prediction-equation-nrpe"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "sodium-correction-rate",
@@ -660,7 +660,7 @@
         "url": "https://www.mdcalc.com/calc/480/sodium-correction-rate-hyponatremia-hypernatremia"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "iabp-shock-ii",
@@ -773,7 +773,7 @@
         "url": "https://appcardio.com/iabp-shock-ii-risk-score-calculator/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "cardshock",
@@ -872,6 +872,6 @@
         "url": "https://appcardio.com/cardshock-risk-score-calculator/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   }
 ]

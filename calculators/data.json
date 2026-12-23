@@ -113,7 +113,9 @@
       }
     ],
     "note": "For adults with AF. Interpret alongside current guidelines, bleeding risk and clinical context. Female sex alone does not establish an indication for anticoagulation.",
-    "method": "Age 65–74 contributes 1 point, age ≥75 contributes 2. Previous stroke/TIA/systemic embolism contributes 2. Each other listed factor contributes 1. Maximum 9. Annual stroke rates vary across cohorts, so no fixed percentage is assigned here."
+    "method": "Age 65–74 contributes 1 point, age ≥75 contributes 2. Previous stroke/TIA/systemic embolism contributes 2. Each other listed factor contributes 1. Maximum 9. Annual stroke rates vary across cohorts, so no fixed percentage is assigned here.",
+    "reviewed": "2026-12-24",
+    "source_version": "2023 ACC/AHA/ACCP/HRS atrial fibrillation guideline (CHA₂DS₂-VASc)"
   },
   {
     "slug": "h2fpef",
@@ -199,7 +201,9 @@
       }
     ],
     "note": "Use in the evaluation of unexplained dyspnea with preserved ejection fraction. Intermediate scores require further evaluation.",
-    "method": "BMI >30 adds 2 points, AF adds 3. Age >60, ≥2 antihypertensive medicines, PASP >35 and E/e′ >9 each add 1. Scores 0–1 indicate low, 2–5 intermediate and 6–9 high likelihood."
+    "method": "BMI >30 adds 2 points, AF adds 3. Age >60, ≥2 antihypertensive medicines, PASP >35 and E/e′ >9 each add 1. Scores 0–1 indicate low, 2–5 intermediate and 6–9 high likelihood.",
+    "reviewed": "2026-12-24",
+    "source_version": "Reddy et al. 2018 original H₂FPEF score and probability nomogram"
   },
   {
     "slug": "hfa-peff",
@@ -375,7 +379,9 @@
       }
     ],
     "note": "Step 2 (resting score). Enter available measurements and leave unmeasured values blank. Missing data can underestimate the score. This calculator does not add exercise-testing points.",
-    "method": "Each domain contributes at most 2 points. Functional major criteria include age-adjusted low e′, E/e′ ≥15 or TR velocity >2.8. Morphology uses LAVI, LV mass and wall geometry. Biomarker thresholds depend on rhythm. The domain breakdown lists the criteria met. A score ≥5 supports HFpEF in the appropriate clinical setting; 2–4 prompts functional testing; 0–1 makes HFpEF unlikely only with adequate assessment."
+    "method": "Each domain contributes at most 2 points. Functional major criteria include age-adjusted low e′, E/e′ ≥15 or TR velocity >2.8. Morphology uses LAVI, LV mass and wall geometry. Biomarker thresholds depend on rhythm. The domain breakdown lists the criteria met. A score ≥5 supports HFpEF in the appropriate clinical setting; 2–4 prompts functional testing; 0–1 makes HFpEF unlikely only with adequate assessment.",
+    "reviewed": "2026-12-24",
+    "source_version": "2019 HFA-PEFF consensus, resting Step 2"
   },
   {
     "slug": "hfpef-aba",
@@ -426,7 +432,9 @@
       }
     ],
     "note": "Screening model for ambulatory adults with dyspnea. Echocardiography and evaluation for alternative causes remain necessary. The percentage is a model estimate, not a confirmed diagnosis.",
-    "method": "Log odds = −7.788751 + 0.062564 × age + 0.135149 × BMI + 2.040806 × AF (1 if present, otherwise 0). Probability = 100 / (1 + exp(−log odds))."
+    "method": "Log odds = −7.788751 + 0.062564 × age + 0.135149 × BMI + 2.040806 × AF (1 if present, otherwise 0). Probability = 100 / (1 + exp(−log odds)).",
+    "reviewed": "2026-12-24",
+    "source_version": "Reddy et al. 2024 ABA model, Extended Data Table 4"
   },
   {
     "slug": "revised-geneva",
@@ -552,7 +560,9 @@
       }
     ],
     "note": "For adults with suspected PE. This estimates pretest probability and must be used within a diagnostic pathway.",
-    "method": "Age >65 = 1; prior VTE = 3; recent surgery/fracture = 2; cancer = 2; unilateral pain = 3; hemoptysis = 2; deep venous tenderness with unilateral edema = 4. Heart rate 75–94 = 3, ≥95 = 5. Low 0–3, intermediate 4–10, high ≥11. PE unlikely 0–5, likely ≥6."
+    "method": "Age >65 = 1; prior VTE = 3; recent surgery/fracture = 2; cancer = 2; unilateral pain = 3; hemoptysis = 2; deep venous tenderness with unilateral edema = 4. Heart rate 75–94 = 3, ≥95 = 5. Low 0–3, intermediate 4–10, high ≥11. PE unlikely 0–5, likely ≥6.",
+    "reviewed": "2026-12-24",
+    "source_version": "2006 revised score, as reproduced in 2019 ESC/ERS guideline Table 5"
   },
   {
     "slug": "simplified-geneva",
@@ -678,7 +688,9 @@
       }
     ],
     "note": "For adults with suspected PE. This is the simplified revised Geneva version, with a maximum of 9 points.",
-    "method": "Each risk factor contributes 1 point. Heart rate 75–94 contributes 1, ≥95 contributes 2. Age threshold is >65. Low 0–1, intermediate 2–4, high ≥5. PE unlikely 0–2, likely ≥3."
+    "method": "Each risk factor contributes 1 point. Heart rate 75–94 contributes 1, ≥95 contributes 2. Age threshold is >65. Low 0–1, intermediate 2–4, high ≥5. PE unlikely 0–2, likely ≥3.",
+    "reviewed": "2026-12-24",
+    "source_version": "2008 simplified revised score, as reproduced in 2019 ESC/ERS guideline Table 5"
   },
   {
     "slug": "pesi",
@@ -829,7 +841,9 @@
       }
     ],
     "note": "For confirmed acute PE. Use hemodynamic status and the full clinical assessment when deciding disposition.",
-    "method": "Start with age in years. Add male sex 10, cancer 30, heart failure 10, lung disease 10, pulse ≥110 20, systolic BP <100 30, respiratory rate ≥30 20, temperature <36°C 20, altered mental status 60, oxygen saturation <90% 20. Classes I ≤65, II 66–85, III 86–105, IV 106–125, V ≥126."
+    "method": "Start with age in years. Add male sex 10, cancer 30, heart failure 10, lung disease 10, pulse ≥110 20, systolic BP <100 30, respiratory rate ≥30 20, temperature <36°C 20, altered mental status 60, oxygen saturation <90% 20. Classes I ≤65, II 66–85, III 86–105, IV 106–125, V ≥126.",
+    "reviewed": "2026-12-24",
+    "source_version": "Original 2005 PESI (11 variables)"
   },
   {
     "slug": "spesi",
@@ -915,7 +929,9 @@
       }
     ],
     "note": "For confirmed acute PE. A low score alone is insufficient to establish suitability for outpatient treatment.",
-    "method": "One point each for age >80, cancer, chronic cardiopulmonary disease, heart rate ≥110, systolic BP <100 and oxygen saturation <90%. Zero points indicates lower risk; ≥1 indicates elevated risk."
+    "method": "One point each for age >80, cancer, chronic cardiopulmonary disease, heart rate ≥110, systolic BP <100 and oxygen saturation <90%. Zero points indicates lower risk; ≥1 indicates elevated risk.",
+    "reviewed": "2026-12-24",
+    "source_version": "Simplified PESI as reproduced in 2026 AHA/ACC acute PE guideline"
   },
   {
     "slug": "coapt",
@@ -1083,14 +1099,17 @@
         "label": "COAPT trial eligibility · NCT01626079",
         "url": "https://clinicaltrials.gov/study/NCT01626079"
       }
-    ]
+    ],
+    "reviewed": "2026-12-24",
+    "source_version": "2022 Shah et al. COAPT model and grouped reference calculator rates"
   },
   {
     "slug": "intertak",
     "title": "InterTAK Diagnostic Score",
     "category": "Takotsubo syndrome",
     "summary": "Clinical and ECG score to help distinguish Takotsubo syndrome from acute coronary syndrome.",
-    "reviewed": "10 November 2026",
+    "reviewed": "2026-11-10",
+    "source_version": "2017 original diagnostic score and 2018 international consensus",
     "fields": [
       {
         "id": "female",
@@ -1308,7 +1327,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/23465250/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "grace",
@@ -1454,7 +1473,7 @@
         "url": "https://github.com/m-aljasem/PyCVDRisk/blob/v2/reference/grace2/source/grace_lookups.js#L508"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "qtc",
@@ -1555,7 +1574,7 @@
         "url": "https://www.acep.org/toxicology/newsroom/feb2021/qtc-so-many-formulae-but-which-one-to-use"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "duke-iscvid-2023",
@@ -1750,7 +1769,8 @@
         "url": "https://doi.org/10.1093/cid/ciad271"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2023 Duke-ISCVID criteria"
   },
   {
     "slug": "perc",
@@ -1893,7 +1913,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/18318689/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "years",
@@ -2008,7 +2028,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/30893534/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "hestia",
@@ -2179,7 +2199,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/21645235/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "cpes",
@@ -2284,7 +2304,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/38994599/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "sofa",
@@ -2446,7 +2466,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/8844239/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "Original 1996 SOFA"
   },
   {
     "slug": "sofa-2",
@@ -2719,7 +2740,8 @@
         "url": "https://doi.org/10.1001/jamanetworkopen.2025.45040"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2025 SOFA-2 criteria"
   },
   {
     "slug": "qsofa",
@@ -2782,7 +2804,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/26903335/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2016 Sepsis-3 consensus"
   },
   {
     "slug": "news",
@@ -2872,7 +2895,8 @@
         "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2012 NEWS"
   },
   {
     "slug": "news2",
@@ -2978,7 +3002,8 @@
         "url": "https://www.rcp.ac.uk/resources/national-early-warning-score-news-2/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2017 NEWS2"
   },
   {
     "slug": "mews",
@@ -3053,7 +3078,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/11588210/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "canadian-syncope",
@@ -3187,7 +3212,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/32202605/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "dutch-fh",
@@ -3307,7 +3332,8 @@
         "url": "https://doi.org/10.1093/eurheartj/ehab484"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "Dutch Lipid Clinic Network criteria, 2021 ESC prevention guideline Table 11"
   },
   {
     "slug": "doac",
@@ -3468,7 +3494,7 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10529708/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "hcm-risk-scd",
@@ -3569,7 +3595,8 @@
         "url": "https://doi.org/10.1093/eurheartj/ehad194"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "Original HCM Risk-SCD model and 2023 ESC cardiomyopathy guideline"
   },
   {
     "slug": "madrid-dcm",
@@ -3661,7 +3688,7 @@
         "url": "https://madriddcmscore.com/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "egfr",
@@ -3753,7 +3780,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/1244564/"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "Cockcroft-Gault and 2021 CKD-EPI creatinine equations"
   },
   {
     "slug": "stop-bang",
@@ -3886,6 +3914,6 @@
         "url": "https://www.stopbang.ca/osa/screening.php"
       }
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   }
 ]

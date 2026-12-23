@@ -1,4 +1,5 @@
 """Build the separate calculator directory and individual static documents."""
+from datetime import date
 import html
 import json
 import runpy
@@ -21,6 +22,26 @@ CALCULATOR_ASSETS = (
     'hf-prediction.mjs', 'lab-conversions.mjs', 'gi-bleeding.mjs', 'bedside-screening.mjs',
 )
 
+def validate_review_metadata(definition):
+    slug = definition['slug']
+    reviewed = definition.get('reviewed')
+    try:
+        if not isinstance(reviewed, str):
+            raise ValueError()
+        parsed = date.fromisoformat(reviewed)
+        if parsed.isoformat() != reviewed:
+            raise ValueError()
+    except ValueError:
+        raise ValueError(
+            f'Calculator {slug}: provide an explicit, valid reviewed date in YYYY-MM-DD format'
+        ) from None
+    if 'source_version' in definition:
+        version = definition['source_version']
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError(f'Calculator {slug}: source_version must be nonempty text')
+    return parsed
+
+
 def build_calculators(root, output, frame, posts=()):
     source = root / 'calculators'
     definitions = [
@@ -28,6 +49,7 @@ def build_calculators(root, output, frame, posts=()):
         for name in CALCULATOR_DEFINITIONS
         for definition in json.loads((source / name).read_text(encoding='utf-8'))
     ]
+    review_dates = {d['slug']: validate_review_metadata(d) for d in definitions}
     load_areas = runpy.run_path(str(root / 'scripts/calculator_areas.py'))['load_calculator_areas']
     areas_by_slug, folder_colors = load_areas(root, definitions)
     library = json.loads((source / 'library.json').read_text(encoding='utf-8'))
@@ -160,7 +182,13 @@ def build_calculators(root, output, frame, posts=()):
 <section class="calculator-heading"><h1>{esc(d["title"])}</h1><p>{esc(d["summary"])}</p></section>
 <p class="clinical-note">{esc(d["note"])}</p>'''
         refs=''.join(f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">{esc(r["label"])}</a></li>' for r in d['references'])
-        evidence=f'''<section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul><p class="muted">Reviewed {esc(d.get('reviewed', '4 November 2026'))}. Supports clinical reasoning; confirm findings and use current local guidance.</p></section>'''
+        reviewed = review_dates[d['slug']]
+        reviewed_text = f'{reviewed.day} {reviewed:%B %Y}'
+        source_version = (
+            f'<p class="muted">Source version: {esc(d["source_version"])}</p>'
+            if 'source_version' in d else ''
+        )
+        evidence=f'''<section class="calculator-evidence"><h2>How it works</h2><p>{esc(d["method"])}</p><h2>Sources</h2><ul>{refs}</ul>{source_version}<p class="muted">Reviewed <time datetime="{reviewed.isoformat()}">{reviewed_text}</time>. Supports clinical reasoning. Confirm findings and use current local guidance.</p></section>'''
         evidence += related_links(d['slug'])
         if external_url := d.get('external_url'):
             if not external_url.startswith('https://'):

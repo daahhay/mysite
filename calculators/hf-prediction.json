@@ -26,7 +26,7 @@
       {"label": "PUSH-AHF post hoc analysis of diuretic resistance", "url": "https://doi.org/10.1016/j.jchf.2026.103017"},
       {"label": "CV Risk Scores BAN-ADHF calculator", "url": "https://www.cvriskscores.com/banadhf/index.html"}
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "watch-dm",
@@ -58,7 +58,7 @@
       {"label": "Segar et al. Diabetes Care, 2019", "url": "https://doi.org/10.2337/dc19-0587"},
       {"label": "CV Risk Scores WATCH-DM calculator", "url": "https://www.cvriskscores.com/watchdm/index.html"}
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "hf-risk-prediction",
@@ -73,7 +73,7 @@
       {"label": "Segar et al. Development and validation of the 10-year models", "url": "https://pubmed.ncbi.nlm.nih.gov/33845593/"},
       {"label": "CV Risk Scores publications", "url": "https://www.cvriskscores.com/publications.html"}
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "hfpef-phenomap",
@@ -88,6 +88,6 @@
       {"label": "Segar et al. HFpEF phenomapping study", "url": "https://doi.org/10.1002/ejhf.1621"},
       {"label": "CV Risk Scores publications", "url": "https://www.cvriskscores.com/publications.html"}
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   }
 ]

@@ -19,7 +19,7 @@
       {"label":"Davis et al., air-medical validation cohort","url":"https://pubmed.ncbi.nlm.nih.gov/29331494/"},
       {"label":"Nausheen et al., definitions and direct/video laryngoscopy cohort","url":"https://doi.org/10.1186/s13049-019-0614-6"}
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "4at-delirium",
@@ -40,6 +40,6 @@
       {"label":"4AT attribution and licence terms","url":"https://www.the4at.com/attribution"},
       {"label":"Creative Commons Attribution 4.0 licence","url":"https://creativecommons.org/licenses/by/4.0/"}
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   }
 ]

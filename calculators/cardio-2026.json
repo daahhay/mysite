@@ -126,7 +126,8 @@
         "url": "https://doi.org/10.1093/eurheartj/ehab484"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "2021 SCORE2"
   },
   {
     "slug": "score2-diabetes",
@@ -302,7 +303,8 @@
         "url": "https://doi.org/10.1093/eurheartj/ehab484"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "2023 SCORE2-Diabetes"
   },
   {
     "slug": "score2-op",
@@ -447,7 +449,8 @@
         "url": "https://doi.org/10.1093/eurheartj/ehab484"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "2021 SCORE2-OP"
   },
   {
     "slug": "padua-criteria",
@@ -674,7 +677,7 @@
         "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8746198/"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "arvc-risk",
@@ -783,7 +786,7 @@
         "url": "https://doi.org/10.1093/eurheartj/ehac262"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "esc-rf-cl",
@@ -979,7 +982,8 @@
         "url": "https://doi.org/10.1016/j.jacc.2020.09.585"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "2024 ESC chronic coronary syndrome guideline Figure 4"
   },
   {
     "slug": "abcd-gene",
@@ -1062,7 +1066,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/32139218/"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "acs-high-risk",
@@ -1274,7 +1278,7 @@
         "url": "https://doi.org/10.1093/eurheartj/ehad191"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "delta-troponin",
@@ -1360,7 +1364,8 @@
         "url": "https://doi.org/10.1093/eurheartj/ehad191"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "2026 Fifth Universal Definition of Myocardial Infarction"
   },
   {
     "slug": "nt-probnp",
@@ -1420,6 +1425,6 @@
         "url": "https://doi.org/10.1093/eurheartj/ehab368"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   }
 ]

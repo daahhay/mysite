@@ -14,7 +14,7 @@
       {"label": "Tien et al., comparison of mean pressure formulas", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10200551/"},
       {"label": "MDCalc reference calculator", "url": "https://www.mdcalc.com/calc/74/mean-arterial-pressure-map"}
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "papi",
@@ -33,7 +33,7 @@
       {"label": "Morine et al., left ventricular assist device cohort", "url": "https://pubmed.ncbi.nlm.nih.gov/26564619/"},
       {"label": "MDCalc reference calculator", "url": "https://www.mdcalc.com/calc/10674/pulmonary-artery-pulsatility-index-papi"}
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "diastolic-shock-index",
@@ -51,6 +51,6 @@
       {"label": "Kim et al., Diastolic shock index and lactate in hypotensive adults with suspected infection", "url": "https://pubmed.ncbi.nlm.nih.gov/36164800/"},
       {"label": "MDCalc reference calculator", "url": "https://www.mdcalc.com/calc/10673/diastolic-shock-index-dsi"}
     ],
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   }
 ]

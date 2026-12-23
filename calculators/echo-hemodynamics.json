@@ -52,7 +52,8 @@
     ],
     "note": "Use comparable Doppler beats and check acoustic alignment and LVOT measurements. Assess stenosis severity using the full echocardiogram.",
     "method": "Convert LVOT diameter to centimeters. Aortic valve area is LVOT area × LVOT VTI ÷ aortic VTI. The dimensionless velocity index is LVOT VTI ÷ aortic VTI. Valve area and stroke volume are indexed when body surface area is supplied.",
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2017 EACVI/ASE aortic stenosis guideline"
   },
   {
     "slug": "lv-mass-geometry",
@@ -123,7 +124,8 @@
     ],
     "note": "The linear formula assumes fairly symmetric geometry. Asymmetric hypertrophy or distorted LV shape can make the estimate unreliable.",
     "method": "With dimensions in centimeters, LV mass is 0.8 × 1.04 × [(LVIDd + PWTd + IVSd)³ − LVIDd³] + 0.6. Relative wall thickness is 2 × PWTd ÷ LVIDd. LV mass index above 95 g/m² in women or 115 g/m² in men indicates elevated mass. Relative wall thickness above 0.42 indicates concentric geometry.",
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2015 ASE/EACVI chamber quantification"
   },
   {
     "slug": "lvot-stroke-volume-cardiac-output",
@@ -182,7 +184,7 @@
     ],
     "note": "LVOT diameter is squared, so a small measurement error has a large effect. Significant aortic regurgitation or shunt may make LVOT forward flow differ from effective systemic flow.",
     "method": "LVOT cross-sectional area is π × (diameter in cm ÷ 2)². Multiply by LVOT VTI for stroke volume. Multiply stroke volume by heart rate and divide by 1,000 for cardiac output in L/min. Indexed values divide by body surface area.",
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "fick-cardiac-output",
@@ -293,7 +295,7 @@
     ],
     "note": "For adults at rest. Assumed oxygen consumption can introduce substantial error, especially in critical illness or advanced heart failure. Saturations belong in percent.",
     "method": "Mosteller body surface area is √(height in cm × weight in kg ÷ 3,600). Assumed oxygen consumption is 125 mL/min/m² below age 70 and 110 mL/min/m² from age 70 onward. Output is oxygen consumption divided by 13.4 × hemoglobin in g/dL × (SaO₂ − SvO₂) as a fraction. The formula omits dissolved oxygen.",
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "cardiac-power-output",
@@ -328,7 +330,7 @@
     ],
     "note": "In cardiogenic shock, lower cardiac power is associated with higher mortality. Use it with the rest of the hemodynamic assessment.",
     "method": "Cardiac power in watts equals mean arterial pressure × cardiac output ÷ 451. This is the original SHOCK registry formulation without right atrial pressure correction.",
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04"
   },
   {
     "slug": "rv-lv-ratio-echo",
@@ -371,7 +373,8 @@
     ],
     "note": "Measure both diameters at end diastole in an appropriate apical four-chamber view. RV enlargement has several possible causes.",
     "method": "Divide end-diastolic RV basal diameter by end-diastolic LV basal diameter, using the same units for both.",
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2025 ASE right heart assessment guideline"
   },
   {
     "slug": "tapse-pasp-ratio",
@@ -414,7 +417,8 @@
     ],
     "note": "The ratio depends on reliable TAPSE and PASP measurements. Interpret in context of the disease population and loading conditions.",
     "method": "Divide TAPSE in millimeters by PASP in mmHg. PASP estimates based on tricuspid regurgitant velocity and right atrial pressure depend on the quality of both inputs.",
-    "reviewed": "4 December 2026"
+    "reviewed": "2026-12-04",
+    "source_version": "2025 ASE right heart assessment guideline"
   },
   {
     "slug": "echocardiography-hemodynamics",
@@ -617,7 +621,8 @@
     ],
     "note": "The IVC-based pressure estimate is intended for spontaneously breathing adults. Invasive measurements may be needed when echo estimates or clinical findings are discordant.",
     "method": "Flow is LVOT area × VTI and heart rate. MAP is (SBP + 2 × DBP) ÷ 3. CPO and CPI use MAP × CO or CI ÷ 451. SVR and SVRi use the difference between MAP and estimated RAP × 80 ÷ CO or CI. The 2025 ASE IVC thresholds give 3 mmHg for diameter ≤21 mm with ≥50% collapse, 15 mmHg for diameter >21 mm with <50% collapse, and 8 mmHg otherwise. Estimated wedge pressure is 1.24 × E/e′ (average) + 1.9. The illustrative cardiac output at CI 2.2 equals 2.2 × BSA.",
-    "reviewed": "4 December 2026",
+    "reviewed": "2026-12-04",
+    "source_version": "2025 ASE right heart assessment and LV diastolic function guidelines",
     "result_references": {
       "Blood pressure": "Normal office BP: <120/<80 mmHg",
       "Mean arterial pressure (MAP)": "Monitoring ref. 70-105 mmHg",

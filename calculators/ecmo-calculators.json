@@ -17,7 +17,7 @@
     "references": [
       {"label": "Gaies et al., original Vasoactive-Inotropic Score", "url": "https://pubmed.ncbi.nlm.nih.gov/19794327/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "save-score",
@@ -50,7 +50,7 @@
       {"label": "ELSO adult VA-ECMO guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/34339398/"},
       {"label": "Amin et al., Toronto validation study", "url": "https://pubmed.ncbi.nlm.nih.gov/33458635/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "encourage-score",
@@ -74,7 +74,7 @@
       {"label": "Muller et al., original ENCOURAGE score", "url": "https://pubmed.ncbi.nlm.nih.gov/26825953/"},
       {"label": "Semaan et al., validation and scoring table", "url": "https://pubmed.ncbi.nlm.nih.gov/33804450/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "ecmo-oxygen-delivery",
@@ -109,7 +109,7 @@
       {"label": "Schmidt et al., oxygenation determinants during VV-ECMO", "url": "https://pubmed.ncbi.nlm.nih.gov/23291732/"},
       {"label": "Mosteller body surface area formula", "url": "https://pubmed.ncbi.nlm.nih.gov/3657876/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "recirculation-fraction",
@@ -127,7 +127,7 @@
       {"label": "Abrams et al., Recirculation in VV-ECMO", "url": "https://pubmed.ncbi.nlm.nih.gov/25423117/"},
       {"label": "ELSO adult VV-ECMO guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "goal-ecmo-flow",
@@ -147,7 +147,7 @@
       {"label": "Reference indexed flow convention", "url": "https://ecmoflow.com/"},
       {"label": "ELSO adult VA-ECMO guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/34339398/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "vv-ecmo-criteria",
@@ -189,7 +189,7 @@
       {"label": "ELSO adult VV-ECMO guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/"},
       {"label": "2023 ESICM ARDS guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/37326646/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "vv-ecmo-weaning",
@@ -225,7 +225,7 @@
       {"label": "ELSO adult VV-ECMO guideline", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315725/"},
       {"label": "ARDS Network low-tidal-volume trial", "url": "https://pubmed.ncbi.nlm.nih.gov/10793162/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "va-ecmo-weaning",
@@ -249,7 +249,7 @@
       {"label": "ELSO clarification of VTI thresholds", "url": "https://pubmed.ncbi.nlm.nih.gov/35649227/"},
       {"label": "ELSO guideline erratum", "url": "https://pubmed.ncbi.nlm.nih.gov/35763786/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "ecpr-candidacy",
@@ -318,6 +318,6 @@
       {"label": "2025 AHA systems of care guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/41122886/"},
       {"label": "2025 ELSO accidental hypothermia guideline", "url": "https://pubmed.ncbi.nlm.nih.gov/41128452/"}
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   }
 ]

@@ -282,7 +282,8 @@
         "url": "https://drzad.com/calculators/post-arrest-neuroprognostication"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "2025 ERC-ESICM post-resuscitation guideline"
   },
   {
     "slug": "miracle2",
@@ -401,7 +402,7 @@
         "url": "https://drzad.com/calculators/miracle2-score"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "go-far",
@@ -616,7 +617,7 @@
         "url": "https://drzad.com/calculators/go-far-score"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "pe-risk-class",
@@ -954,7 +955,8 @@
         "url": "https://drzad.com/calculators/pe-risk-class"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05",
+    "source_version": "2019 ESC and 2026 AHA/ACC acute PE classifications"
   },
   {
     "slug": "abg-analyzer",
@@ -1101,7 +1103,7 @@
         "url": "https://www.mdcalc.com/calc/1741/arterial-blood-gas-abg-analyzer"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "winters-formula",
@@ -1158,7 +1160,7 @@
         "url": "https://www.mdcalc.com/calc/117/winters-formula-metabolic-acidosis-compensation"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "serum-anion-gap",
@@ -1244,7 +1246,7 @@
         "url": "https://www.mdcalc.com/calc/1669/anion-gap"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "gorlin-valve-area",
@@ -1340,7 +1342,7 @@
         "url": "https://calcengines.com/medical/haemodynamics/gorlin-valve-area-calculator/"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "scap",
@@ -1482,7 +1484,7 @@
         "url": "https://www.mdcalc.com/calc/10280/severe-community-acquired-pneumonia-scap-score"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   },
   {
     "slug": "sic",
@@ -1531,6 +1533,6 @@
         "url": "https://doi.org/10.1111/jth.14482"
       }
     ],
-    "reviewed": "5 December 2026"
+    "reviewed": "2026-12-05"
   }
 ]

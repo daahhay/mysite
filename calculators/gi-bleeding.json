@@ -53,7 +53,7 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/33929377/"
       }
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "rockall-complete",
@@ -170,7 +170,8 @@
         "url": "https://www.bmj.com/content/356/bmj.i6432"
       }
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13",
+    "source_version": "1996 original complete Rockall score"
   },
   {
     "slug": "rockall-pre-endoscopy",
@@ -257,7 +258,8 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/33929377/"
       }
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13",
+    "source_version": "1996 original pre-endoscopy Rockall score"
   },
   {
     "slug": "aims65",
@@ -362,7 +364,7 @@
         "url": "https://www.bmj.com/content/356/bmj.i6432"
       }
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   },
   {
     "slug": "glasgow-blatchford",
@@ -552,6 +554,6 @@
         "url": "https://www.esge.com/assets/downloads/pdfs/guidelines/2026_a-2863-8314.pdf"
       }
     ],
-    "reviewed": "13 December 2026"
+    "reviewed": "2026-12-13"
   }
 ]
