@@ -1,0 +1,54 @@
+{
+  "id": "ez-pave-combination",
+  "acronym": "eZ-PAVE",
+  "title": "Statin-Ezetimibe Combination Therapy versus Statin Monotherapy in Atherosclerotic Cardiovascular Disease: A Prespecified Secondary Analysis of the Randomized Ez-PAVE Trial",
+  "authors": [
+    "Lee SH, et al."
+  ],
+  "journal": "Circulation",
+  "date": "2026-11-07",
+  "doi": "10.1161/CIRCULATIONAHA.126.083811",
+  "pmid": "42998308",
+  "url": "https://doi.org/10.1161/CIRCULATIONAHA.126.083811",
+  "type": "trial",
+  "design": "Prespecified second randomization of Ez-PAVE",
+  "sample_size": 3048,
+  "overview": "In a treat-to-target LDL-C strategy for established ASCVD, the second randomization compared initiating statin plus ezetimibe with initiating statin alone.",
+  "findings": [
+    {
+      "text": "The composite endpoint occurred in 8.5% and 7.9% respectively (HR 1.07, 95% CI 0.83–1.37, p=0.596). LDL-C was lower during follow-up in the combination group."
+    }
+  ],
+  "relevance": "Within this goal-directed strategy, the initial combination did not demonstrate superior event reduction. The finding pertains to the randomized starting regimens.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "eZ-PAVE"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Предусмотренная протоколом вторая рандомизация Ez-PAVE",
+    "overview": "В рамках стратегии достижения целевого ХС ЛНП при АССЗ вторая рандомизация сравнивала начало лечения комбинацией статина и эзетимиба с назначением одного статина.",
+    "findings": [
+      {
+        "text": "Комбинированная конечная точка отмечена у 8,5% и 7,9% соответственно (ОР 1,07, 95% ДИ 0,83–1,37, p=0,596). В группе комбинации ХС ЛНП в ходе наблюдения был ниже."
+      }
+    ],
+    "relevance": "В рамках данной целевой стратегии преимущество начальной комбинации по снижению событий не доказано. Результат относится к рандомизированным начальным схемам."
+  }
+}

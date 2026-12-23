@@ -1,0 +1,54 @@
+{
+  "id": "attain-osa",
+  "acronym": "ATTAIN-OSA",
+  "title": "Orforglipron for Obstructive Sleep Apnea: Results From 2 Randomized Clinical Trials (ATTAIN-OSA)",
+  "authors": [
+    "ATTAIN-OSA investigators"
+  ],
+  "journal": "JAMA",
+  "date": "2026-11-09",
+  "doi": "10.1001/jama.2026.24080",
+  "pmid": "43002161",
+  "url": "https://doi.org/10.1001/jama.2026.24080",
+  "type": "trial",
+  "design": "Two phase 3 double-blind randomized placebo-controlled trials",
+  "sample_size": 712,
+  "overview": "Two parallel trials of oral orforglipron enrolled adults with overweight or obesity and moderate-to-severe OSA without diabetes, separately according to positive airway pressure (PAP) use.",
+  "findings": [
+    {
+      "text": "At 52 weeks, the between-arm improvement in apnea-hypopnea index was 13.2 events/hour without PAP and 12.0 events/hour with PAP, favoring orforglipron."
+    }
+  ],
+  "relevance": "The findings support potential pharmacologic improvement in sleep-disordered breathing in the trial population. Longer follow-up and cardiovascular event data remain important.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "oxygen-respiratory-support",
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "ATTAIN-OSA"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Два двойных слепых плацебо-контролируемых РКИ фазы 3",
+    "overview": "Два исследования перорального орфорглипрона включали взрослых с избыточной массой тела или ожирением и умеренным или тяжёлым СОАС без диабета, отдельно в зависимости от применения терапии положительным давлением (PAP).",
+    "findings": [
+      {
+        "text": "Через 52 недели межгрупповая разница изменения индекса апноэ-гипопноэ в пользу орфорглипрона составила 13,2 события/ч без PAP и 12,0 события/ч при PAP."
+      }
+    ],
+    "relevance": "Результаты свидетельствуют о потенциальном улучшении дыхания во сне при фармакотерапии в изученной популяции. Важны данные более длительного наблюдения и сердечно-сосудистых исходов."
+  }
+}

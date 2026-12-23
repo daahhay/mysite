@@ -1,0 +1,60 @@
+{
+  "id": "zeus",
+  "acronym": "ZEUS",
+  "title": "Interleukin-6 Inhibition with Ziltivekimab for Atherosclerotic Disease",
+  "authors": [
+    "Ridker PM, et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-07",
+  "doi": "10.1056/NEJMoa2612126",
+  "pmid": "43001751",
+  "url": "https://doi.org/10.1056/NEJMoa2612126",
+  "type": "trial",
+  "design": "Double-blind placebo-controlled randomized trial",
+  "sample_size": 6376,
+  "overview": "Monthly ziltivekimab was studied in patients who had established ASCVD, chronic kidney disease and hsCRP ≥2 mg/L.",
+  "findings": [
+    {
+      "text": "Over a median 33 months, three-point MACE occurred in 17.6% with ziltivekimab and 17.7% with placebo (HR 0.99, 95% CI 0.88–1.11, p=0.84)."
+    },
+    {
+      "text": "Inflammatory biomarkers decreased despite the neutral clinical outcome."
+    }
+  ],
+  "relevance": "The tested IL-6 inhibition regimen did not demonstrate cardiovascular event prevention in this high-risk population.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "ZEUS"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое плацебо-контролируемое РКИ",
+    "overview": "Зилтивекимаб изучали у пациентов с установленным АССЗ, хронической болезнью почек и вчСРБ ≥2 мг/л.",
+    "findings": [
+      {
+        "text": "За медиану наблюдения 33 месяца частота трёхкомпонентного MACE составила 17,6% и 17,7% соответственно (ОР 0,99, 95% ДИ 0,88–1,11, p=0,84)."
+      },
+      {
+        "text": "Уровни маркеров воспаления снизились при нейтральном клиническом результате."
+      }
+    ],
+    "relevance": "Изученная схема ингибирования ИЛ-6 не продемонстрировала профилактику сердечно-сосудистых событий в данной популяции высокого риска."
+  }
+}

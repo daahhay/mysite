@@ -1,0 +1,53 @@
+{
+  "id": "tydal-timi-78",
+  "acronym": "TYDAL-TIMI 78",
+  "title": "ANGPTL4 Inhibition in Adults with Elevated Triglyceride Levels",
+  "authors": [
+    "O’Donoghue ML, et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-09",
+  "doi": "10.1056/NEJMoa2612463",
+  "pmid": "43002172",
+  "url": "https://doi.org/10.1056/NEJMoa2612463",
+  "type": "trial",
+  "design": "Phase 2b double-blind randomized placebo-controlled trial (part A)",
+  "sample_size": 236,
+  "overview": "Participants with elevated triglycerides and remnant cholesterol received different doses of MAR001, a monoclonal antibody against ANGPTL4, or placebo.",
+  "findings": [
+    {
+      "text": "At 12 weeks, placebo-adjusted fasting triglyceride changes were −39.1, −40.5 and −45.3 percentage points with the 300, 450 and 900 mg regimens, respectively (p<0.001 for each)."
+    }
+  ],
+  "relevance": "The lipid response supports further development of ANGPTL4 inhibition. Cardiovascular outcome effects and longer-term safety require dedicated studies.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "TYDAL-TIMI 78"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое плацебо-контролируемое РКИ фазы 2b (часть A)",
+    "overview": "Пациенты с повышенными триглицеридами и остаточным холестерином получали различные дозы MAR001 (моноклональное антитело к ANGPTL4) либо плацебо.",
+    "findings": [
+      {
+        "text": "Через 12 недель изменение уровня триглицеридов натощак с поправкой на плацебо составило −39,1, −40,5 и −45,3 процентного пункта при дозах 300, 450 и 900 мг соответственно (p<0,001 для каждого сравнения)."
+      }
+    ],
+    "relevance": "Липидный эффект обосновывает дальнейшую разработку ингибиторов ANGPTL4. Влияние на сердечно-сосудистые исходы и долгосрочная безопасность требуют отдельных исследований."
+  }
+}

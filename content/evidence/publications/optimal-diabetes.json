@@ -1,0 +1,54 @@
+{
+  "id": "optimal-diabetes",
+  "acronym": "OPTIMAL-DIABETES",
+  "title": "Intensive Blood-Pressure Lowering in Patients with Type 2 Diabetes",
+  "authors": [
+    "Santo K, et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-07",
+  "doi": "10.1056/NEJMoa2612922",
+  "url": "https://doi.org/10.1056/NEJMoa2612922",
+  "type": "trial",
+  "design": "Multicenter open-label randomized trial",
+  "sample_size": 9476,
+  "overview": "Brazilian adults with type 2 diabetes, elevated BP and high cardiovascular risk were assigned SBP goals below 120 or below 140 mm Hg.",
+  "findings": [
+    {
+      "text": "During a median four years, composite cardiovascular events occurred in 6.0% with intensive therapy and 6.7% with standard therapy (HR 0.90, 95% CI 0.77–1.06, p=0.20)."
+    }
+  ],
+  "relevance": "This trial did not demonstrate superiority of the lower target in its high-risk diabetes population. Interpretation should incorporate other blood-pressure trials and treatment tolerability.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "arterial-hypertension",
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "OPTIMAL-DIABETES"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое открытое РКИ",
+    "overview": "У пациентов из Бразилии с СД 2 типа, повышенным АД и высоким сердечно-сосудистым риском сравнили цели САД <120 и <140 мм рт. ст.",
+    "findings": [
+      {
+        "text": "За медиану наблюдения четыре года комбинированный сердечно-сосудистый исход отмечен у 6,0% и 6,7% соответственно (ОР 0,90, 95% ДИ 0,77–1,06, p=0,20)."
+      }
+    ],
+    "relevance": "Преимущество более низкой цели САД в изученной популяции с СД высокого риска не доказано. При интерпретации учитываются другие исследования и переносимость терапии."
+  }
+}

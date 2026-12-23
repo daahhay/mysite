@@ -1,0 +1,53 @@
+{
+  "id": "provar-plus",
+  "acronym": "PROVAR+",
+  "title": "Identifying Structural Heart Disease and Prioritizing Echocardiography Through Artificial Intelligence-Enabled Tele-ECG: An External Validation of the PROVAR+ Study",
+  "authors": [
+    "Reges RBE, et al."
+  ],
+  "journal": "American Journal of Cardiology",
+  "date": "2026-11-09",
+  "doi": "10.1016/j.amjcard.2026.10.022",
+  "pmid": "43000096",
+  "url": "https://doi.org/10.1016/j.amjcard.2026.10.022",
+  "type": "observational",
+  "design": "Prospective external diagnostic validation",
+  "overview": "In a screening cohort from two Brazilian cities, an AI-enabled twelve-lead tele-ECG model was evaluated against echocardiography interpreted by cardiologists and a conventional clinical/ECG risk model.",
+  "findings": [
+    {
+      "text": "The AI-ECG model showed superior discrimination of structural heart disease compared with the conventional clinical/ECG model."
+    }
+  ],
+  "relevance": "AI-ECG could help prioritize scarce echocardiography appointments in screening programs. Diagnostic performance and clinical impact require assessment in each intended care setting.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiovascular-imaging",
+    "structural-heart-disease"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "PROVAR+"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Проспективная внешняя диагностическая валидация",
+    "overview": "В скрининговой когорте двух бразильских городов алгоритм ИИ для дистанционной 12-канальной ЭКГ оценивали относительно ЭхоКГ, интерпретированной кардиологами, и обычной модели клинических и ЭКГ-признаков.",
+    "findings": [
+      {
+        "text": "Модель ИИ-ЭКГ показала лучшую различительную способность для выявления структурных заболеваний сердца по сравнению с обычной клинико-ЭКГ-моделью."
+      }
+    ],
+    "relevance": "ИИ-ЭКГ может помочь приоритизировать направление на ЭхоКГ при ограниченной доступности метода. Диагностическую эффективность и клиническое влияние необходимо оценивать в каждой целевой системе оказания помощи."
+  }
+}

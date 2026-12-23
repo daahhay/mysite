@@ -1,0 +1,54 @@
+{
+  "id": "oceanic-stroke-framingham",
+  "acronym": "OCEANIC-STROKE",
+  "title": "Asundexian after non-cardioembolic stroke or TIA across Framingham risk categories",
+  "authors": [
+    "Sharma M (presenter)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (late-breaking conference report)",
+  "date": "2026-11-07",
+  "url": "https://sessions.hub.heart.org/late-breaking-science/article/22978115/reports-find-multiple-approaches-improve-outcomes-after-stroke",
+  "type": "observational",
+  "design": "Post hoc subgroup analysis of a randomized placebo-controlled trial",
+  "overview": "The investigators examined asundexian, an oral factor XIa inhibitor, against placebo in participants with recent non-cardioembolic ischemic stroke or high-risk TIA, stratified by non-laboratory Framingham risk score.",
+  "findings": [
+    {
+      "text": "The parent trial showed fewer ischemic strokes with asundexian. The subgroup analysis found no statistically significant interaction between baseline risk category and treatment effect for ischemic stroke or bleeding outcomes."
+    }
+  ],
+  "relevance": "The exploratory risk analysis suggests consistency across the studied risk strata, with interpretation anchored to the parent trial.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "anticoagulation",
+    "neurocritical-care"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "OCEANIC-STROKE"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Последующий анализ подгрупп плацебо-контролируемого РКИ",
+    "overview": "Оценивали эффект перорального ингибитора фактора XIa асундексиана после недавнего некардиоэмболического ишемического инсульта или ТИА высокого риска в подгруппах по безлабораторной шкале Фрамингема.",
+    "findings": [
+      {
+        "text": "В основном исследовании асундексиан снижал частоту ишемического инсульта. Взаимодействия исходной категории риска с эффектом терапии по инсультам и кровотечениям статистически значимо не выявлено."
+      }
+    ],
+    "relevance": "Поисковый анализ указывает на согласованность эффекта в изученных категориях риска. Интерпретация опирается на результаты основного исследования.",
+    "details": "Результаты представлены на конгрессе в ноябре 2026 года. Полнотекстовая рецензируемая статья с результатами не найдена в проверенных источниках."
+  },
+  "details": "Conference results reported November 2026. A full peer-reviewed results paper was not identified in the sources reviewed."
+}

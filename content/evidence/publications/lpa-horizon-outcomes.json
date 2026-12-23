@@ -1,0 +1,55 @@
+{
+  "id": "lpa-horizon-outcomes",
+  "acronym": "Lp(a) HORIZON Outcomes",
+  "title": "Extended Analyses of Pelacarsen and Cardiovascular Outcomes in Patients with High Lipoprotein(a)",
+  "authors": [
+    "Nissen SE, et al."
+  ],
+  "journal": "NEJM Evidence",
+  "date": "2026-11-07",
+  "doi": "10.1056/EVIDoa2600373",
+  "pmid": "42998055",
+  "url": "https://doi.org/10.1056/EVIDoa2600373",
+  "type": "observational",
+  "design": "Secondary and landmark analyses of a randomized trial",
+  "overview": "The analyses examined whether exposure, achieved Lp(a), change from baseline, total events or biomarker-defined subgroups identified a pelacarsen benefit.",
+  "findings": [
+    {
+      "text": "The additional analyses did not identify a reduction in the composite outcome. Among event-free participants at three months with Lp(a) reductions at least as large as the median, HR was 1.09 (95% CI 0.92–1.29)."
+    }
+  ],
+  "relevance": "These analyses reinforce the neutral parent trial result and do not provide evidence for an effective biomarker-selected subgroup.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "Lp(a) HORIZON Outcomes"
+  ],
+  "related_publications": [
+    "lpa-horizon"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Вторичный и landmark-анализ рандомизированного исследования",
+    "overview": "Анализ оценивал связь эффекта пелакарсена с экспозицией терапии, достигнутым Лп(а), динамикой Лп(а), всеми событиями и биомаркерными подгруппами.",
+    "findings": [
+      {
+        "text": "В дополнительных анализах снижения риска комбинированного исхода не выявлено. Среди участников без событий к третьему месяцу при снижении Лп(а) не менее медианы ОР составило 1,09 (95% ДИ 0,92–1,29)."
+      }
+    ],
+    "relevance": "Дополнительные анализы согласуются с нейтральным результатом основного исследования. Доказательств эффективности в биомаркерных подгруппах не получено."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "yoga-care-hf",
+  "acronym": "Yoga-CaRe HF",
+  "title": "Yoga-based cardiac rehabilitation in heart failure with reduced ejection fraction",
+  "authors": [
+    "Prabhakaran D, et al. (conference report)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (late-breaking conference report)",
+  "date": "2026-11-07",
+  "url": "https://newsroom.heart.org/news/yoga-based-cardiac-rehab-improved-quality-of-life-in-people-living-with-heart-failure",
+  "type": "trial",
+  "design": "Randomized controlled trial",
+  "overview": "A large randomized study in India assessed yoga-based rehabilitation, education and behavioral support against enhanced usual care in HFrEF.",
+  "findings": [
+    {
+      "text": "Quality of life, six-minute walking distance and health utility improved by three months. The composite of all-cause death, hospitalization or stroke was not significantly reduced."
+    }
+  ],
+  "relevance": "Yoga-based rehabilitation may support functional and patient-reported outcomes in HFrEF. Evidence of a reduction in major clinical events remains absent.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "Yoga-CaRe HF"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Рандомизированное контролируемое исследование",
+    "overview": "В крупном РКИ в Индии при СНнФВ сравнили программу реабилитации на основе йоги, обучение и поддержку изменения образа жизни с расширенным стандартным лечением.",
+    "findings": [
+      {
+        "text": "Через три месяца улучшились качество жизни, дистанция шестиминутной ходьбы и показатели полезности состояния здоровья. Статистически значимого снижения комбинированного исхода смерти, госпитализации или инсульта не выявлено."
+      }
+    ],
+    "relevance": "Реабилитация на основе йоги может улучшать функциональные показатели и оцениваемое пациентами качество жизни при СНнФВ. Снижение частоты крупных клинических событий не доказано.",
+    "details": "Результаты представлены на конгрессе в ноябре 2026 года. Полнотекстовая рецензируемая статья с результатами не найдена в проверенных источниках."
+  },
+  "details": "Conference results reported November 2026. A full peer-reviewed results paper was not identified in the sources reviewed."
+}

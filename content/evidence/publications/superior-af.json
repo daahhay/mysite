@@ -1,0 +1,54 @@
+{
+  "id": "superior-af",
+  "acronym": "SUPERIOR",
+  "title": "Sacubitril/valsartan versus valsartan after catheter ablation for atrial fibrillation in older patients with hypertension",
+  "authors": [
+    "SUPERIOR investigators"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (late-breaking conference report)",
+  "date": "2026-11-08",
+  "url": "https://professional.heart.org/en/-/media/PHD-Files/Meetings/Scientific-Sessions/2026/scinews/SUPERIOR-Final.pdf",
+  "type": "trial",
+  "design": "Multicenter open-label randomized trial",
+  "sample_size": 320,
+  "overview": "Older adults with AF and hypertension undergoing catheter ablation were randomized to sacubitril/valsartan or valsartan.",
+  "findings": [
+    {
+      "text": "At 12 months, documented atrial tachyarrhythmia recurrences were less frequent in the sacubitril/valsartan arm."
+    }
+  ],
+  "relevance": "The conference result warrants further assessment of the ARNI strategy after AF ablation, including absolute effects, tolerability and long-term outcomes.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "atrial-fibrillation",
+    "arterial-hypertension"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "SUPERIOR"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое открытое РКИ",
+    "overview": "У пожилых пациентов с ФП и АГ после катетерной аблации сравнили сакубитрил/валсартан с валсартаном.",
+    "findings": [
+      {
+        "text": "Через 12 месяцев документированные рецидивы предсердной тахиаритмии реже отмечались в группе сакубитрил/валсартана."
+      }
+    ],
+    "relevance": "Результаты конгресса обосновывают дальнейшее изучение стратегии применения АРНИ после аблации ФП, включая абсолютный эффект, переносимость и отдалённые исходы.",
+    "details": "Результаты представлены на конгрессе в ноябре 2026 года. Полнотекстовая рецензируемая статья с результатами не найдена в проверенных источниках."
+  },
+  "details": "Conference results reported November 2026. A full peer-reviewed results paper was not identified in the sources reviewed."
+}

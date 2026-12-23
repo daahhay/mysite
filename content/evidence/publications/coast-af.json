@@ -1,0 +1,58 @@
+{
+  "id": "coast-af",
+  "acronym": "COAST-AF Randomized",
+  "title": "Low-Voltage Area Ablation for Persistent Atrial Fibrillation: The COAST-AF Randomized Clinical Trial",
+  "authors": [
+    "Nery PB, et al."
+  ],
+  "journal": "JAMA",
+  "date": "2026-11-08",
+  "doi": "10.1001/jama.2026.24331",
+  "url": "https://doi.org/10.1001/jama.2026.24331",
+  "type": "trial",
+  "design": "Multicenter single-blind randomized trial",
+  "sample_size": 508,
+  "overview": "Patients with persistent AF underwent pulmonary vein isolation (PVI) with or without additional ablation of mapped low-voltage atrial areas.",
+  "findings": [
+    {
+      "text": "After a mean 21 months, atrial arrhythmia recurred in 49.4% with adjunctive ablation and 57.5% with PVI alone. The difference was not statistically significant overall."
+    },
+    {
+      "text": "The subgroup with mapped low-voltage areas suggested possible benefit."
+    }
+  ],
+  "relevance": "The overall trial leaves the benefit of routine adjunctive substrate ablation unestablished. Subgroup findings support investigation of individualized strategies.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "atrial-fibrillation"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "COAST-AF Randomized"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое одинарное слепое РКИ",
+    "overview": "У пациентов с персистирующей ФП сравнили изоляцию лёгочных вен (ИЛВ) с дополнительной аблацией участков низкого вольтажа и без неё.",
+    "findings": [
+      {
+        "text": "За средний период наблюдения 21 месяц рецидив предсердной аритмии наблюдался у 49,4% и 57,5% соответственно. В общей популяции разница статистически незначима."
+      },
+      {
+        "text": "В подгруппе с выявленными участками низкого вольтажа отмечен сигнал возможной пользы."
+      }
+    ],
+    "relevance": "Польза рутинной дополнительной субстратной аблации в общей популяции не установлена. Результаты подгрупп поддерживают дальнейшее изучение индивидуализированных стратегий."
+  }
+}

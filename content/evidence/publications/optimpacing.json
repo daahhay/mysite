@@ -1,0 +1,51 @@
+{
+  "id": "optimpacing",
+  "acronym": "OptimPacing",
+  "title": "Left Bundle-Branch Pacing versus Right Ventricular Pacing for Atrioventricular Block",
+  "authors": [
+    "Qian Z, et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-08",
+  "doi": "10.1056/NEJMoa2612972",
+  "url": "https://doi.org/10.1056/NEJMoa2612972",
+  "type": "trial",
+  "design": "International open-label randomized trial",
+  "overview": "Patients requiring cardiac pacing for atrioventricular block were randomized to left bundle branch pacing or conventional right ventricular pacing.",
+  "findings": [
+    {
+      "text": "During a median 35.1 months, 16 versus 35 primary endpoint events occurred. Estimated four-year incidence of death, HF hospitalization or pacing-induced cardiomyopathy was 8.5% versus 19.2% (HR 0.41, 95% CI 0.23–0.75, p=0.003)."
+    }
+  ],
+  "relevance": "The composite outcome favors left bundle branch pacing among the eligible patients studied. The trial was stopped early after a planned interim analysis.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "other-arrhythmias"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "OptimPacing"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Международное открытое РКИ",
+    "overview": "Пациентов с АВ-блокадой и показаниями к стимуляции рандомизировали для стимуляции области левой ножки пучка Гиса или правого желудочка.",
+    "findings": [
+      {
+        "text": "За медиану наблюдения 35,1 месяца зарегистрировано 16 и 35 событий соответственно. Расчётная четырёхлетняя частота смерти, госпитализации по поводу СН или стимуляционно-индуцированной кардиомиопатии составила 8,5% и 19,2% (ОР 0,41, 95% ДИ 0,23–0,75, p=0,003)."
+      }
+    ],
+    "relevance": "Комбинированный исход свидетельствует в пользу стимуляции области левой ножки у пациентов, соответствующих критериям включения. Исследование досрочно завершили после запланированного промежуточного анализа."
+  }
+}

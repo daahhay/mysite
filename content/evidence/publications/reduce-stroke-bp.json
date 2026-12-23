@@ -1,0 +1,55 @@
+{
+  "id": "reduce-stroke-bp",
+  "acronym": "REDUCE",
+  "title": "Spironolactone-based blood pressure management after stroke",
+  "authors": [
+    "Cohen JB (presenter)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (late-breaking conference report)",
+  "date": "2026-11-07",
+  "url": "https://professional.heart.org/en/-/media/PHD-Files/Meetings/Scientific-Sessions/2026/scinews/REDUCE-FINAL.pdf",
+  "type": "trial",
+  "design": "Multicenter open-label randomized trial",
+  "sample_size": 160,
+  "overview": "Stroke survivors with elevated blood pressure were assigned to a spironolactone-based treatment regimen or standard care.",
+  "findings": [
+    {
+      "text": "At three months, home systolic BP was 7.7 mm Hg lower with the spironolactone strategy. The separation persisted at six months, with comparable serious adverse event rates."
+    }
+  ],
+  "relevance": "The trial informs antihypertensive treatment strategies after stroke. Its primary endpoint was blood pressure, and clinical event prevention requires further study.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "arterial-hypertension",
+    "neurocritical-care"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "REDUCE"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое открытое РКИ",
+    "overview": "Пациенты после инсульта с повышенным АД получали схему на основе спиронолактона или стандартное лечение.",
+    "findings": [
+      {
+        "text": "Через три месяца домашнее САД было на 7,7 мм рт. ст. ниже в группе спиронолактона. Разница сохранялась через шесть месяцев, частота серьёзных нежелательных явлений была сопоставимой."
+      }
+    ],
+    "relevance": "Исследование дополняет данные о лечении АГ после инсульта. Первичной конечной точкой было АД. Влияние на клинические события требует дальнейшего изучения.",
+    "details": "Результаты представлены на конгрессе в ноябре 2026 года. Полнотекстовая рецензируемая статья с результатами не найдена в проверенных источниках."
+  },
+  "details": "Conference results reported November 2026. A full peer-reviewed results paper was not identified in the sources reviewed."
+}

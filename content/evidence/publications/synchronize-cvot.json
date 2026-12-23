@@ -1,0 +1,52 @@
+{
+  "id": "synchronize-cvot",
+  "acronym": "SYNCHRONIZE-CVOT",
+  "title": "Cardiovascular outcomes with survodutide in adults with obesity at increased cardiovascular risk (SYNCHRONIZE-CVOT)",
+  "authors": [
+    "Sattar N, et al."
+  ],
+  "journal": "The Lancet",
+  "date": "2026-11-09",
+  "doi": "10.1016/S0140-6736(26)02140-9",
+  "pmid": "43003106",
+  "url": "https://doi.org/10.1016/S0140-6736(26)02140-9",
+  "type": "trial",
+  "design": "Phase 3 double-blind randomized cardiovascular safety trial",
+  "overview": "Survodutide, a dual glucagon/GLP-1 receptor agonist, was compared with placebo in adults with obesity and cardiovascular disease, CKD or elevated cardiovascular risk.",
+  "findings": [
+    {
+      "text": "The five-component composite cardiovascular endpoint occurred in 3.7% with pooled survodutide versus 4.1% with placebo over a median 22 months (HR 0.89, 95% CI 0.67–1.18). Prespecified noninferiority was met."
+    }
+  ],
+  "relevance": "The study met its cardiovascular safety objective. Superiority for clinical cardiovascular events was not established.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "SYNCHRONIZE-CVOT"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Двойное слепое РКИ фазы 3 с оценкой сердечно-сосудистой безопасности",
+    "overview": "Сурводутид, двойной агонист рецепторов глюкагона и ГПП-1, сравнивали с плацебо у взрослых с ожирением, сердечно-сосудистыми заболеваниями, ХБП или повышенным сердечно-сосудистым риском.",
+    "findings": [
+      {
+        "text": "За медиану 22 месяца пятикомпонентная сердечно-сосудистая конечная точка отмечена у 3,7% в объединённой группе сурводутида и у 4,1% в группе плацебо (ОР 0,89, 95% ДИ 0,67–1,18). Достигнут заданный критерий не меньшей эффективности."
+      }
+    ],
+    "relevance": "Достигнута цель исследования по сердечно-сосудистой безопасности. Превосходство по клиническим сердечно-сосудистым событиям не доказано."
+  }
+}

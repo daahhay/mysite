@@ -1,0 +1,53 @@
+{
+  "id": "race-cars",
+  "acronym": "RACE-CARS",
+  "title": "Community and EMS Interventions to Improve Survival in Cardiac Arrest",
+  "authors": [
+    "Malta Hansen C, et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-08",
+  "doi": "10.1056/NEJMoa2612757",
+  "url": "https://doi.org/10.1056/NEJMoa2612757",
+  "type": "trial",
+  "design": "Registry-based cluster-randomized trial",
+  "sample_size": 22459,
+  "overview": "North Carolina communities were assigned to usual practice or a program combining emergency dispatcher training, community CPR instruction and enhanced early defibrillation.",
+  "findings": [
+    {
+      "text": "Survival to discharge with favorable neurologic function was 9.0% with the intervention and 9.4% with usual care (adjusted odds ratio 0.97, 95% CI 0.75–1.26)."
+    }
+  ],
+  "relevance": "The tested multifaceted implementation program did not increase favorable neurologic survival. Evaluating program delivery and existing baseline CPR practices may help explain the outcome.",
+  "specialties": [
+    "critical-care",
+    "cardiology"
+  ],
+  "topics": [
+    "resuscitation"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "RACE-CARS"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Кластерное РКИ на основе регистра",
+    "overview": "В округах Северной Каролины сравнили обычную практику и программу обучения диспетчеров, населения сердечно-лёгочной реанимации и улучшения ранней дефибрилляции.",
+    "findings": [
+      {
+        "text": "Выживание до выписки с благоприятным неврологическим исходом составило 9,0% и 9,4% соответственно (скорректированное отношение шансов 0,97, 95% ДИ 0,75–1,26)."
+      }
+    ],
+    "relevance": "Изученная комплексная программа не увеличила выживаемость с благоприятным неврологическим исходом. Анализ реализации программы и исходного уровня СЛР может помочь объяснить результат."
+  }
+}

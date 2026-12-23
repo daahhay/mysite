@@ -1,0 +1,53 @@
+{
+  "id": "ctx310-phase-1b",
+  "acronym": "CTX310",
+  "title": "CRISPR-Cas9 gene editing targeting ANGPTL3 for severe hypertriglyceridemia: phase 1b results",
+  "authors": [
+    "Sarraju A (presenter)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (late-breaking conference report)",
+  "date": "2026-11-09",
+  "url": "https://consultqd.clevelandclinic.org/crispr-cas9-gene-editing-therapy-slashes-triglycerides",
+  "type": "trial",
+  "design": "Early-phase clinical study (phase 1b)",
+  "sample_size": 10,
+  "overview": "The report described a single infusion of CTX310, an in vivo CRISPR-Cas9 therapy targeting hepatic ANGPTL3, in patients with severe hypertriglyceridemia.",
+  "findings": [
+    {
+      "text": "Mean triglyceride levels declined by 62.8% at 30 days in this ten-person cohort."
+    }
+  ],
+  "relevance": "A preliminary biological efficacy signal in a small cohort. Durability, irreversible editing risks and clinical event effects need larger and longer studies.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "CTX310"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Клиническое исследование ранней фазы 1b",
+    "overview": "Представлены данные об однократной инфузии CTX310, препарата для редактирования гена ANGPTL3 в печени методом CRISPR-Cas9 in vivo, при тяжёлой гипертриглицеридемии.",
+    "findings": [
+      {
+        "text": "В когорте из десяти пациентов среднее снижение триглицеридов через 30 дней составило 62,8%."
+      }
+    ],
+    "relevance": "Предварительный сигнал биологической эффективности в малой когорте. Длительность эффекта, риски необратимого редактирования и влияние на клинические события требуют более крупных и длительных исследований.",
+    "details": "Результаты представлены на конгрессе в ноябре 2026 года. Полнотекстовая рецензируемая статья с результатами не найдена в проверенных источниках."
+  },
+  "details": "Conference results reported November 2026. A full peer-reviewed results paper was not identified in the sources reviewed."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "lpa-horizon",
+  "acronym": "Lp(a) HORIZON",
+  "title": "Pelacarsen and Cardiovascular Outcomes in Patients with High Lipoprotein(a)",
+  "authors": [
+    "Lp(a) HORIZON Investigators"
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-07",
+  "doi": "10.1056/NEJMoa2610159",
+  "pmid": "43001734",
+  "url": "https://doi.org/10.1056/NEJMoa2610159",
+  "type": "trial",
+  "design": "Placebo-controlled randomized outcomes trial",
+  "sample_size": 8350,
+  "overview": "Patients with cardiovascular disease and Lp(a) ≥70 mg/dL were randomized to pelacarsen or placebo alongside established preventive treatment.",
+  "findings": [
+    {
+      "text": "Lp(a) fell by approximately 78% with pelacarsen, but over a median 4.7 years the primary composite cardiovascular endpoint was not significantly reduced."
+    },
+    {
+      "text": "In the subgroup with baseline Lp(a) ≥90 mg/dL, events occurred in 12.3% of both arms (HR 1.00, 95% CI 0.87–1.15)."
+    }
+  ],
+  "relevance": "For the intervention studied, substantial Lp(a) lowering did not translate into a proven reduction in cardiovascular morbidity or mortality.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "Lp(a) HORIZON"
+  ],
+  "related_publications": [
+    "lpa-horizon-outcomes"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Плацебо-контролируемое РКИ с оценкой клинических исходов",
+    "overview": "Пациентов с сердечно-сосудистыми заболеваниями и Лп(а) ≥70 мг/дл рандомизировали для терапии пелакарсеном или плацебо на фоне стандартной профилактики.",
+    "findings": [
+      {
+        "text": "Пелакарсен снизил Лп(а) примерно на 78%, однако за медиану наблюдения 4,7 года значимого снижения частоты первичной комбинированной конечной точки не получено."
+      },
+      {
+        "text": "В подгруппе с исходным Лп(а) ≥90 мг/дл события возникли у 12,3% в обеих группах (ОР 1,00, 95% ДИ 0,87–1,15)."
+      }
+    ],
+    "relevance": "При изученной терапии выраженное снижение Лп(а) не сопровождалось доказанным снижением сердечно-сосудистой заболеваемости и смертности."
+  }
+}

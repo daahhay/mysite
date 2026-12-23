@@ -1,0 +1,52 @@
+{
+  "id": "stream",
+  "acronym": "STREAM",
+  "title": "Discontinuing Statins in Older Adults without Cardiovascular Disease",
+  "authors": [
+    "Rodondi N, et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-07",
+  "doi": "10.1056/NEJMoa2606634",
+  "url": "https://doi.org/10.1056/NEJMoa2606634",
+  "type": "trial",
+  "design": "Open-label randomized noninferiority trial",
+  "overview": "Adults aged ≥70 years with at least two chronic conditions and no known cardiovascular disease were randomized to stop or continue primary prevention statins.",
+  "findings": [
+    {
+      "text": "At two years, stopping statins met the noninferiority criterion for the combined outcome of major cardiovascular events and all-cause mortality. Events were more frequent with discontinuation in longer follow-up."
+    }
+  ],
+  "relevance": "Informs individualized deprescribing decisions in older adults receiving statins for primary prevention. The longer-term findings merit caution.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "STREAM"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Открытое рандомизированное исследование не меньшей эффективности",
+    "overview": "У пациентов ≥70 лет с мультиморбидностью и без установленных сердечно-сосудистых заболеваний сравнили прекращение и продолжение терапии статинами для первичной профилактики.",
+    "findings": [
+      {
+        "text": "Через два года прекращение терапии соответствовало критерию не меньшей эффективности по комбинированному исходу сердечно-сосудистых событий и смерти от любых причин. При более длительном наблюдении события чаще отмечались после отмены."
+      }
+    ],
+    "relevance": "Результаты помогают индивидуализировать решения об отмене статинов при первичной профилактике у пожилых. Данные длительного наблюдения требуют осторожности."
+  }
+}

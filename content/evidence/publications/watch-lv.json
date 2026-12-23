@@ -1,0 +1,53 @@
+{
+  "id": "watch-lv",
+  "acronym": "WATCH-LV",
+  "title": "Smartwatch AI-ECG detection of left ventricular systolic dysfunction across manufacturers and serial home monitoring",
+  "authors": [
+    "Lee HS (presenter)"
+  ],
+  "journal": "AHA Scientific Sessions 2026 (late-breaking conference report)",
+  "date": "2026-11-09",
+  "url": "https://professional.heart.org/en/-/media/PHD-Files/Meetings/Scientific-Sessions/2026/scinews/SS26--Full-Summary-FINAL.pdf#page=2",
+  "type": "observational",
+  "design": "Cross-device validation and serial monitoring study",
+  "overview": "An AI algorithm applied to single-lead wearable ECG recordings was evaluated for detection of LV systolic dysfunction across different smartwatch manufacturers and serial recordings at home.",
+  "findings": [
+    {
+      "text": "Discrimination was broadly similar across Apple and Samsung devices, although results disagreed in some recordings. Requiring repeat positive recordings reduced false-positive classifications at the expense of some sensitivity."
+    }
+  ],
+  "relevance": "The potential role is screening or prioritization for further cardiac assessment. The approach requires validation and echocardiographic confirmation.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "cardiovascular-imaging",
+    "heart-failure"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "WATCH-LV"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Валидационное исследование разных устройств и серийной регистрации",
+    "overview": "Алгоритм ИИ для одноканальной ЭКГ с носимых устройств оценивали для выявления систолической дисфункции ЛЖ на часах разных производителей и при повторной регистрации дома.",
+    "findings": [
+      {
+        "text": "Различительная способность была в целом сопоставима на устройствах Apple и Samsung, однако часть результатов различалась. Требование повторных положительных записей уменьшало ложноположительную классификацию ценой некоторого снижения чувствительности."
+      }
+    ],
+    "relevance": "Потенциальная роль метода заключается в скрининге и отборе пациентов для дальнейшего обследования. Необходимы валидация и подтверждение с помощью ЭхоКГ.",
+    "details": "Результаты представлены на конгрессе в ноябре 2026 года. Полнотекстовая рецензируемая статья с результатами не найдена в проверенных источниках."
+  },
+  "details": "Conference results reported November 2026. A full peer-reviewed results paper was not identified in the sources reviewed."
+}

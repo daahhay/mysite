@@ -1,0 +1,54 @@
+{
+  "id": "optimal-stroke",
+  "acronym": "OPTIMAL-STROKE",
+  "title": "Intensive Blood-Pressure Control in Patients with Previous Ischemic Stroke",
+  "authors": [
+    "Sampaio Silva G, et al."
+  ],
+  "journal": "New England Journal of Medicine",
+  "date": "2026-11-07",
+  "doi": "10.1056/NEJMoa2612924",
+  "url": "https://doi.org/10.1056/NEJMoa2612924",
+  "type": "trial",
+  "design": "Multicenter open-label randomized trial",
+  "sample_size": 4368,
+  "overview": "Adults with prior ischemic stroke or TIA and elevated BP received treatment targeting SBP below 120 or below 140 mm Hg.",
+  "findings": [
+    {
+      "text": "Over a median 3.9 years, the composite cardiovascular endpoint occurred in 10.9% versus 13.5% with intensive and standard targets, respectively (HR 0.79, 95% CI 0.67–0.94, p=0.007)."
+    }
+  ],
+  "relevance": "Supports consideration of intensive SBP control in appropriately selected patients after ischemic stroke or TIA, with monitoring for treatment-related adverse effects.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "arterial-hypertension",
+    "neurocritical-care"
+  ],
+  "collections": [
+    "weekly-digest"
+  ],
+  "keywords": [
+    "AHA 2026",
+    "Scientific Sessions",
+    "OPTIMAL-STROKE"
+  ],
+  "related_publications": [],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-12-23",
+  "reviewed": "2026-12-23",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Многоцентровое открытое РКИ",
+    "overview": "У взрослых после ишемического инсульта или ТИА сравнили целевое САД <120 и <140 мм рт. ст.",
+    "findings": [
+      {
+        "text": "За медиану наблюдения 3,9 года комбинированная сердечно-сосудистая конечная точка отмечена у 10,9% и 13,5% соответственно (ОР 0,79, 95% ДИ 0,67–0,94, p=0,007)."
+      }
+    ],
+    "relevance": "Результаты поддерживают рассмотрение интенсивного контроля САД у подходящих пациентов после ишемического инсульта или ТИА с мониторингом нежелательных эффектов."
+  }
+}

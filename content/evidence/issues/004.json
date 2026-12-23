@@ -1,0 +1,72 @@
+{
+  "id": "004",
+  "number": 4,
+  "title": "Special issue | AHA Scientific Sessions 2026",
+  "title_ru": "Специальный выпуск | AHA Scientific Sessions 2026",
+  "start": "2026-11-06",
+  "end": "2026-11-09",
+  "date": "2026-11-09",
+  "intro": "Chicago, November 6–9, 2026. A special digest of the 21 Late-Breaking Science I–VI reports listed in the American Heart Association's conference summary. Each entry describes its study design, findings, clinical relevance and source. Primary trial results, secondary analyses and conference-only reports are identified individually. Later journal publications are linked when available.",
+  "intro_ru": "Чикаго, 6–9 ноября 2026 года. Специальный выпуск по 21 докладу секций Late-Breaking Science I–VI из сводки Американской кардиологической ассоциации. Для каждого исследования приведены дизайн, результаты, клиническое значение и источник. Отдельно обозначены основные результаты, вторичные анализы и доклады конгресса. При наличии указаны последующие журнальные публикации.",
+  "sections": [
+    {
+      "title": "I. Inflammation and lipoprotein(a)",
+      "title_ru": "I. Воспаление и липопротеин(а)",
+      "publications": [
+        "zeus",
+        "lpa-horizon",
+        "lpa-horizon-outcomes"
+      ]
+    },
+    {
+      "title": "II. Stroke prevention and blood pressure",
+      "title_ru": "II. Профилактика инсульта и артериальное давление",
+      "publications": [
+        "oceanic-stroke-framingham",
+        "reduce-stroke-bp",
+        "optimal-stroke"
+      ]
+    },
+    {
+      "title": "III. Prevention and heart failure rehabilitation",
+      "title_ru": "III. Профилактика и реабилитация при сердечной недостаточности",
+      "publications": [
+        "stream",
+        "optimal-diabetes",
+        "ez-pave-combination",
+        "yoga-care-hf"
+      ]
+    },
+    {
+      "title": "IV. Arrhythmia care and resuscitation",
+      "title_ru": "IV. Аритмии и реанимация",
+      "publications": [
+        "optimpacing",
+        "coast-af",
+        "superior-af",
+        "race-cars"
+      ]
+    },
+    {
+      "title": "V. Lipid and metabolic therapies",
+      "title_ru": "V. Липидная и метаболическая терапия",
+      "publications": [
+        "tydal-timi-78",
+        "ctx310-phase-1b",
+        "attain-osa",
+        "synchronize-cvot"
+      ]
+    },
+    {
+      "title": "VI. Artificial intelligence and cardiovascular diagnosis",
+      "title_ru": "VI. Искусственный интеллект и сердечно-сосудистая диагностика",
+      "publications": [
+        "ai-echo-insight",
+        "watch-lv",
+        "provar-plus"
+      ]
+    }
+  ],
+  "status": "published",
+  "demo": false
+}
