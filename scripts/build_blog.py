@@ -16,6 +16,8 @@ from urllib.parse import urlsplit, parse_qs, urlencode, unquote, quote
 ORIGIN = 'https://tamerlanerdniev.ru'
 ANCHOR_ID = re.compile(r'(?:section-[1-9][0-9]*|heading-[a-z0-9]+(?:-[a-z0-9]+)*)')
 ANCHOR_MARKER = re.compile(r'\[\[anchor:([^\]]+)\]\]')
+CONTENTS_HEADINGS = ('h1', 'h2', 'h3')
+ARTICLE_HEADINGS = (*CONTENTS_HEADINGS, 'h4')
 
 
 def esc(value):
@@ -47,6 +49,7 @@ class ArticleHTML(HTMLParser):
     def __init__(self, heading_ids=None):
         super().__init__(convert_charrefs=True)
         self.heading_ids = heading_ids
+        self.heading_tags = ARTICLE_HEADINGS if heading_ids is not None else CONTENTS_HEADINGS
         self.parts, self.stack, self.toc, self.words = [], [], [], []
         self.suppressed = []
         self.heading = None
@@ -78,7 +81,7 @@ class ArticleHTML(HTMLParser):
             if not url:
                 return
             rendered = f' src="{esc(url)}" alt="{esc(attrs.get("alt"))}" loading="lazy" decoding="async"'
-        elif tag in ('h1', 'h2', 'h3'):
+        elif tag in self.heading_tags:
             heading_id = self.heading_ids[len(self.toc)] if self.heading_ids is not None else f'section-{len(self.toc) + 1}'
             self.toc.append([heading_id, '', int(tag[1])])
             self.heading = len(self.toc) - 1
@@ -106,7 +109,7 @@ class ArticleHTML(HTMLParser):
             self.parts.append(f'</{current}>')
             if current == 'table':
                 self.parts.append('</div>')
-            if current in ('h1', 'h2', 'h3'):
+            if current in self.heading_tags:
                 self.heading = None
             if current == tag:
                 break
@@ -154,17 +157,17 @@ class HeadingScanner(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in ArticleHTML.blocked:
             self.suppressed.append(tag)
-        elif not self.suppressed and tag in ('h1', 'h2', 'h3'):
+        elif not self.suppressed and tag in ARTICLE_HEADINGS:
             line, column = self.getpos()
             start = self.offsets[line - 1] + column + len(self.get_starttag_text())
-            self.current = {'offset': start, 'text': '', 'markers': [], 'body': ''}
+            self.current = {'offset': start, 'text': '', 'markers': [], 'body': '', 'level': int(tag[1])}
             self.headings.append(self.current)
 
     def handle_endtag(self, tag):
         if self.suppressed:
             if tag == self.suppressed[-1]:
                 self.suppressed.pop()
-        elif tag in ('h1', 'h2', 'h3'):
+        elif tag in ARTICLE_HEADINGS:
             self.current = None
 
     def handle_data(self, data):
@@ -207,7 +210,7 @@ def stamp_article_anchors(post, legacy=False, previous=(), used=None, history=No
     section_titles = []
     for section in post.get('sections') or []:
         if section.get('title'):
-            heading = {'text': str(section['title']), 'anchor': section.get('anchor') or '',
+            heading = {'text': str(section['title']), 'anchor': section.get('anchor') or '', 'level': 2,
                        'body': re.sub(r'<[^>]+>', '', str(section.get('body') or ''))}
             headings.append(heading)
             section_titles.append((section, heading))
@@ -256,11 +259,14 @@ def stamp_article_anchors(post, legacy=False, previous=(), used=None, history=No
     recover(lambda heading: heading_key(heading['text']))
     recover(body_key)
 
-    for number, heading in enumerate(headings, 1):
+    legacy_number = 0
+    for heading in headings:
+        in_contents = heading['level'] <= 3
+        legacy_number += in_contents
         if heading['anchor']:
             continue
-        if legacy:
-            anchor = f'section-{number}'
+        if legacy and in_contents:
+            anchor = f'section-{legacy_number}'
             if anchor in reserved:
                 raise ValueError(f'Permanent heading anchor conflict: {anchor}')
         else:
@@ -765,7 +771,7 @@ def article_page(post, newer=None, older=None, preview=False, translation=None, 
         cover = f'<figure class="article-cover"><img src="{esc(safe_url(post["cover"], media=True))}" alt="{esc(post.get("cover_alt"))}">' + (f'<figcaption>{esc(post["cover_caption"])}</figcaption>' if post.get('cover_caption') else '') + '</figure>'
     actions = attachment_links(post["attachments"], is_ru)
     title += cover + '</div>' + (f'<div class="article-actions">{actions}</div>' if actions else '')
-    toc_links = ''.join(f'<li class="toc-level-{level}"><a href="#{anchor}">{esc(label)}</a></li>' for anchor, label, level in post['toc'] if label.strip())
+    toc_links = ''.join(f'<li class="toc-level-{level}"><a href="#{anchor}">{esc(label)}</a></li>' for anchor, label, level in post['toc'] if level <= 3 and label.strip())
     takeaways = ''
     if post.get('takeaways'):
         label = 'Основные выводы' if is_ru else 'Key takeaways'

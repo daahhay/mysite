@@ -31,6 +31,67 @@
     return view;
   }
 
+  const canonical = new URL(document.querySelector('link[rel="canonical"]')?.href || location.href);
+  canonical.search = canonical.hash = '';
+  const status = document.createElement('div');
+  status.className = 'reader-copy-status';
+  status.setAttribute('role', 'status');
+  document.body.append(status);
+  const manual = document.createElement('input');
+  manual.className = 'reader-copy-manual';
+  manual.type = 'url';
+  manual.readOnly = true;
+  manual.setAttribute('aria-label', russian ? 'Постоянная ссылка' : 'Permanent link');
+  let statusTimer;
+  let copyAttempt = 0;
+
+  function copyMessage(message, duration) {
+    clearTimeout(statusTimer);
+    status.textContent = message;
+    statusTimer = setTimeout(() => { status.textContent = ''; }, duration);
+  }
+
+  const sectionHeadings = [...article.querySelectorAll('h1, h2, h3, h4')];
+  for (const [index, heading] of [top, ...sectionHeadings].entries()) {
+    const isTitle = heading === top;
+    const fragment = heading.id || heading.parentElement.closest('section[id]')?.id;
+    const label = heading.textContent.trim();
+    if ((!isTitle && !fragment) || !label) continue;
+    const url = new URL(canonical);
+    if (!isTitle) url.hash = fragment;
+
+    // Keep the icon's control label separate from the heading's accessible name.
+    const headingText = document.createElement('span');
+    headingText.id = 'reader-heading-text-' + index;
+    headingText.append(...heading.childNodes);
+    heading.append(headingText);
+    heading.setAttribute('aria-labelledby', headingText.id);
+    const copy = button(heading, '', 'reader-copy-link');
+    copy.title = russian ? 'Скопировать ссылку' : 'Copy link';
+    copy.setAttribute('aria-label', isTitle
+      ? (russian ? 'Скопировать ссылку на статью' : 'Copy article link')
+      : (russian ? 'Скопировать ссылку на раздел: ' : 'Copy link to section: ') + label);
+    copy.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" '
+      + 'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M10 13.5a4 4 0 0 0 5.7 0l3.8-3.8a4 4 0 1 0-5.7-5.7l-2 2"/>'
+      + '<path d="M14 10.5a4 4 0 0 0-5.7 0l-3.8 3.8a4 4 0 0 0 5.7 5.7l2-2"/></svg>';
+    copy.addEventListener('click', async () => {
+      const attempt = ++copyAttempt;
+      manual.remove();
+      try {
+        await navigator.clipboard.writeText(url.href);
+        if (attempt === copyAttempt) copyMessage(russian ? 'Ссылка скопирована' : 'Link copied', 2400);
+      } catch {
+        if (attempt !== copyAttempt) return;
+        manual.value = url.href;
+        heading.after(manual);
+        manual.focus({preventScroll: true});
+        manual.select();
+        copyMessage(russian ? 'Скопируйте выделенную ссылку' : 'Copy the selected link', 5000);
+      }
+    });
+  }
+
   const links = Array.from(contents?.querySelectorAll('ol a') || [], link => ({
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);

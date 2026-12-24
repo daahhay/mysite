@@ -261,6 +261,18 @@ class BlogTests(unittest.TestCase):
         recreated = save('<h2>New heading</h2><p>New text.</p>' + first_body)
         self.assertNotEqual(recreated['Original heading'], original)
 
+    def test_fourth_level_heading_gets_anchor_without_renumbering_existing_links(self):
+        post = self.write_post(body='<h2>First</h2><h4>Detail</h4><p>Text</p><h3>Second</h3>')
+        anchors = blog.stamp_article_anchors(post, legacy=True)
+        self.assertEqual([anchors[0], anchors[2]], ['section-1', 'section-2'])
+        self.assertRegex(anchors[1], r'^heading-[a-f0-9]{16}$')
+        self.write_post(**post)
+        page = blog.article_page(blog.load_posts(self.root)[0])
+        self.assertIn(f'<h4 id="{anchors[1]}">Detail</h4>', page)
+        self.assertNotIn(f'href="#{anchors[1]}"', page)
+        self.assertIn('<h3 id="section-2">Second</h3>', page)
+        self.assertNotIn('[[anchor:', page)
+
     def test_duplicate_permanent_anchor_prevents_misdirected_links(self):
         self.write_post(body='<h2>[[anchor:section-1]]Original</h2>'
                              '<h2>[[anchor:section-1]]Copied</h2>')

@@ -37,6 +37,32 @@ test('blog article switches between its English and Russian versions', async ({p
   await expect(page.locator('.article-toc h2')).toHaveText('Contents');
 });
 
+test('heading buttons copy the published article and section URLs', async ({page}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {async writeText(value) { window.copiedHeadingLink = value; }},
+    });
+  });
+  await page.goto(articlePath + '?ref=test#section-1');
+  const status = page.locator('.reader-copy-status');
+  const heading = page.getByRole('heading', {name: headingName, exact: true});
+  const sectionButton = heading.getByRole('button', {name: 'Copy link to section: ' + headingName});
+  await sectionButton.focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Link copied');
+  expect(await page.evaluate(() => window.copiedHeadingLink))
+    .toBe('https://tamerlanerdniev.ru' + articlePath + '#section-25');
+  expect(new URL(page.url()).hash).toBe('#section-1');
+
+  await page.getByRole('button', {name: 'Copy link to section: Fixture detail'}).click();
+  expect(await page.evaluate(() => window.copiedHeadingLink))
+    .toBe('https://tamerlanerdniev.ru' + articlePath + '#heading-fixture-detail');
+
+  await page.getByRole('button', {name: 'Copy article link', exact: true}).click();
+  expect(await page.evaluate(() => window.copiedHeadingLink))
+    .toBe('https://tamerlanerdniev.ru' + articlePath);
+});
+
 test('long desktop contents scroll independently and jump to a heading', async ({page}) => {
   await page.goto(articlePath);
   const contents = page.getByRole('complementary', {name: 'Contents'});
@@ -99,6 +125,22 @@ test.describe('mobile article and drug pages', () => {
     await dialog.getByRole('button', {name: 'Close', exact: true}).tap();
     await expect(dialog).toBeHidden();
     await expect.poll(() => new URL(page.url()).hash).toBe(anchor);
+  });
+
+  test('mobile section copy offers a selectable Russian link when clipboard access fails', async ({page}) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {async writeText() { throw new Error('Clipboard unavailable'); }},
+      });
+    });
+    await page.goto(articleRuPath);
+    await page.getByRole('button', {name: 'Скопировать ссылку на раздел: Заголовок'}).tap();
+    const field = page.getByRole('textbox', {name: 'Постоянная ссылка'});
+    const url = 'https://tamerlanerdniev.ru' + articleRuPath + '#section-1';
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue(url);
+    expect(await field.evaluate(input => input.value.slice(input.selectionStart, input.selectionEnd))).toBe(url);
+    await expect(page.locator('.reader-copy-status')).toHaveText('Скопируйте выделенную ссылку');
   });
 
   test('mobile drug dose calculator updates amounts and volumes, validates inputs and clears values', async ({page}) => {

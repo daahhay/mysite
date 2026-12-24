@@ -110,6 +110,49 @@
 .article-body h2 { font-size: 2rem; font-weight: 530; }
 .article-body h3 { font-size: 1.58rem; font-weight: 520; }
 .article-body h4 { font-size: 1.24rem; font-weight: 600; margin: 28px 0 12px; }
+.reader-copy-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 34px;
+  height: 34px;
+  margin-inline-start: .28em;
+  padding: 6px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.reader-copy-link svg { width: 18px; height: 18px; }
+.reader-copy-link:hover, .reader-copy-link:focus-visible { color: var(--ink); background: var(--sage); }
+.reader-copy-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.reader-copy-status {
+  position: fixed;
+  inset: auto max(16px, env(safe-area-inset-right)) max(76px, calc(60px + env(safe-area-inset-bottom))) auto;
+  z-index: 20;
+  font: 500 .9rem/1.35 var(--sans);
+}
+.reader-copy-status:not(:empty) {
+  padding: 9px 13px;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 8px;
+}
+.reader-copy-manual {
+  width: min(100%, 38rem);
+  margin-block: 0 16px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: 400 .9rem/1.4 var(--sans);
+}
+@media (pointer: coarse) {
+  .reader-copy-link { width: 40px; height: 40px; }
+}
 .article-body :is(hr) { border: 0; border-top: 1px solid var(--line); margin-block: 34px; }
 .article-body pre { background: var(--sage); border-radius: 8px; }
 .article-body figure img { filter: none; }
@@ -270,7 +313,8 @@ body:has(.reader-menu[open], .reader-figure[open]) { overflow: hidden; }
   .reader-menu .article-toc .toc-level-2 a { font-size: .9rem; }
 }
 @media print {
-  .reader-controls, .reader-progress, .reader-menu, .reader-figure, .reading-links { display: none !important; }
+  .reader-controls, .reader-progress, .reader-menu, .reader-figure, .reading-links,
+  .reader-copy-link, .reader-copy-status, .reader-copy-manual { display: none !important; }
   .article-opening, .reading-layout { display: block; }
   .reading-layout .article-body { font-size: 12pt; }
   .article-body .table-wrap { overflow: visible; }
