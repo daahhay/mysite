@@ -240,6 +240,51 @@
 .result-panel .result-metric { align-items: baseline; }
 .result-metric strong { text-align: right; }
 .result-metric-group h3 { margin: 20px 0 2px; font: 600 .9375rem/1.35 var(--sans); }
+.mcrs-chart {
+  --low-curve: #28654d;
+  --medium-curve: #326684;
+  --high-curve: #a74433;
+  margin: 18px 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px 12px;
+  background: var(--surface);
+}
+.mcrs-chart svg { display: block; width: 100%; }
+.mcrs-chart text { font: 13px var(--sans); fill: var(--text); }
+.mcrs-gridline { stroke: var(--line); }
+.mcrs-axis { stroke: var(--muted); }
+.mcrs-chart [data-risk-group="Low"] { --curve-color: var(--low-curve); }
+.mcrs-chart [data-risk-group="Medium"] { --curve-color: var(--medium-curve); }
+.mcrs-chart [data-risk-group="High"] { --curve-color: var(--high-curve); }
+.mcrs-curve { stroke: var(--curve-color); stroke-width: 1.8; }
+.mcrs-curve[data-risk-group="Medium"] { stroke-dasharray: 6 3; }
+.mcrs-curve[data-risk-group="High"] { stroke-dasharray: 2 3; stroke-linecap: round; }
+.mcrs-curve[data-selected="true"] { stroke-width: 3.6; }
+.mcrs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px 12px;
+  margin: 3px 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: .8125rem;
+}
+.mcrs-legend li { display: flex; align-items: center; gap: 5px; }
+.mcrs-legend [data-selected="true"] { font-weight: 700; }
+.mcrs-legend li::before {
+  content: "";
+  width: 15px;
+  border-top: 2px solid var(--curve-color);
+}
+.mcrs-legend [data-risk-group="Medium"]::before { border-top-style: dashed; }
+.mcrs-legend [data-risk-group="High"]::before { border-top-style: dotted; }
+.mcrs-legend [data-selected="true"]::before { border-top-width: 4px; }
+.mcrs-chart figcaption { color: var(--muted); text-align: center; font-size: .75rem; }
+@media (prefers-color-scheme: dark) {
+  .mcrs-chart { --low-curve: #89caa6; --medium-curve: #93c2e5; --high-curve: #f2957d; }
+}
 #copy-result { margin-top: 18px; display: inline-flex; gap: 8px; font-size: .875rem; border-radius: 7px; }
 #copy-result .tool-icon { width: 17px; height: 17px; }
 .copy-status { font-size: .8125rem; padding-left: 10px; }

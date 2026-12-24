@@ -5,7 +5,7 @@ import { ecgSyncope } from './ecg-syncope.mjs';
 import { riskModels, validateRiskModel } from './risk-models.mjs?v=iabp-lab-units-1';
 import { clinicalTools2026, validateClinicalTools2026 } from './clinical-tools-2026.mjs';
 import { acute2026, validateAcute2026 } from './acute-2026.mjs';
-import { cardio2026, validateCardio2026 } from './cardio-2026.mjs';
+import { cardio2026, validateCardio2026 } from './cardio-2026.mjs?v=mcrs-curves-1';
 import { ecmoCalculators, validateEcmoCalculator } from './ecmo-calculators.mjs';
 
 import { hfPrediction, validateHfPrediction } from './hf-prediction.mjs';

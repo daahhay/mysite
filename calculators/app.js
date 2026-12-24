@@ -1,4 +1,5 @@
-import {calculate, fieldApplies, validate} from './engine.mjs?v=clinical-calculators-2026-12';
+import {calculate, fieldApplies, validate} from './engine.mjs?v=mcrs-curves-1';
+import {renderMcrsCurves} from './mcrs-curves.mjs';
 
 const normalize = text => text.normalize('NFKD').toLowerCase()
   .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ');
@@ -386,6 +387,7 @@ if (form) {
       if (reference) add(label, 'small', reference, 'echo-reference');
       add(line, 'strong', metric.value);
     }
+    if (answer.mcrsRiskGroup) renderMcrsCurves(result, answer.mcrsRiskGroup);
     if (answer.outcomes) {
       add(result,'p','Baseline score group: '+answer.scoreGroup,'field-help');
       const comparison = add(result,'div','','outcome-comparison');

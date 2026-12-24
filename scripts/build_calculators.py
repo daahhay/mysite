@@ -16,7 +16,7 @@ CALCULATOR_ASSETS = (
     'app.js', 'engine.mjs', 'clinical-scores.mjs', 'calculators.css',
     'echo-hemodynamics.mjs', 'pressure-hemodynamics.mjs', 'ecg-syncope.mjs',
     'risk-models.mjs', 'clinical-tools-2026.mjs', 'acute-2026.mjs',
-    'cardio-2026.mjs', 'ecmo-calculators.mjs', 'pv-loop.mjs', 'pv-loop-ui.js', 'pv-loop-chart.mjs',
+    'cardio-2026.mjs', 'mcrs-curves.mjs', 'ecmo-calculators.mjs', 'pv-loop.mjs', 'pv-loop-ui.js', 'pv-loop-chart.mjs',
     'pv-mechanics.mjs', 'pv-simulation.mjs', 'pv-exports.mjs', 'pv-analysis.css',
     'echo-mobile-results.js', 'echo-mobile-results.css',
     'hf-prediction.mjs', 'lab-conversions.mjs', 'gi-bleeding.mjs', 'bedside-screening.mjs',

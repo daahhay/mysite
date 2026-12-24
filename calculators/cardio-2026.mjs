@@ -311,8 +311,8 @@ function mcrs(values) {
   const {range, recurrence, interval} = mcrsRiskGroups[risk];
   const evaNote = values.eva === 2 ? ' Unknown EVA status contributed 0 points, as in the published model.' : '';
   return {
-    score, unit: 'points', category: risk + ' recurrence risk',
-    detail: 'Figure 5 risk group (' + range + ' points). The five-year estimate is for this registry group. The score requires external validation.' + evaNote,
+    score, unit: 'points', category: risk + ' recurrence risk', mcrsRiskGroup: risk,
+    detail: 'This group covers ' + range + ' points. The five-year estimate is for this registry group. The score requires external validation.' + evaNote,
     rows,
     metrics: [
       metric('Estimated 5-year SCAD recurrence', recurrence),

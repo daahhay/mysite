@@ -92,6 +92,38 @@ test('calculate, copy, edit and reset a calculator result', async ({page}) => {
   await expect(page.locator('.copy-status')).toBeEmpty();
 });
 
+test('MCRS highlights the selected curve and keeps the published estimate visible on mobile', async ({page}) => {
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto('/calculators/mcrs/');
+  const result = page.locator('#calculator-result');
+  const chart = result.getByRole('img', {name: /SCAD recurrence-free survival/});
+  const calculate = page.getByRole('button', {name: 'Calculate result'});
+  const check = (name, value) => page.locator(`input[name="${name}"][value="${value}"]`).check();
+  for (const field of ['ctd', 'eva', 'hyperlipidemia', 'lad', 'cabg']) await check(field, 0);
+
+  const scenarios = [
+    {group: 'Medium', ctd: 0, cabg: 0, estimate: '13.6%', interval: '10.1% to 16.9%'},
+    {group: 'Low', ctd: 0, cabg: 1, estimate: '6.4%', interval: '3.1% to 9.7%'},
+    {group: 'High', ctd: 1, cabg: 0, estimate: '26.5%', interval: '20.3% to 32.3%'}
+  ];
+  for (const {group, ctd, cabg, estimate, interval} of scenarios) {
+    await check('ctd', ctd);
+    await check('cabg', cabg);
+    await calculate.click();
+    await expect(chart).toBeVisible();
+    await expect(chart).toHaveAccessibleName(new RegExp(group + ' risk highlighted'));
+    await expect(chart.locator('.mcrs-curve')).toHaveCount(3);
+    const highlighted = chart.locator('.mcrs-curve[data-selected="true"]');
+    await expect(highlighted).toHaveCount(1);
+    await expect(highlighted).toHaveAttribute('data-risk-group', group);
+    await expect(result.getByText(estimate, {exact: true})).toBeVisible();
+    await expect(result.getByText(interval, {exact: true})).toBeVisible();
+    await expect(result).not.toContainText('Figure 5');
+  }
+  await page.getByRole('button', {name: 'Reset', exact: true}).click();
+  await expect(chart).toHaveCount(0);
+});
+
 test.describe('mobile echocardiography results', () => {
   test.use({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
 
