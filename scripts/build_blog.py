@@ -9,10 +9,13 @@ import math
 from pathlib import Path
 import re
 import shutil
+import subprocess
 from datetime import date
 from urllib.parse import urlsplit, parse_qs, urlencode, unquote, quote
 
 ORIGIN = 'https://tamerlanerdniev.ru'
+ANCHOR_ID = re.compile(r'(?:section-[1-9][0-9]*|heading-[a-z0-9]+(?:-[a-z0-9]+)*)')
+ANCHOR_MARKER = re.compile(r'\[\[anchor:([^\]]+)\]\]')
 
 
 def esc(value):
@@ -41,8 +44,9 @@ class ArticleHTML(HTMLParser):
     void = {'br', 'img', 'hr'}
     blocked = {'script', 'style', 'iframe', 'object', 'svg', 'math', 'template'}
 
-    def __init__(self):
+    def __init__(self, heading_ids=None):
         super().__init__(convert_charrefs=True)
+        self.heading_ids = heading_ids
         self.parts, self.stack, self.toc, self.words = [], [], [], []
         self.suppressed = []
         self.heading = None
@@ -75,7 +79,7 @@ class ArticleHTML(HTMLParser):
                 return
             rendered = f' src="{esc(url)}" alt="{esc(attrs.get("alt"))}" loading="lazy" decoding="async"'
         elif tag in ('h1', 'h2', 'h3'):
-            heading_id = f'section-{len(self.toc) + 1}'
+            heading_id = self.heading_ids[len(self.toc)] if self.heading_ids is not None else f'section-{len(self.toc) + 1}'
             self.toc.append([heading_id, '', int(tag[1])])
             self.heading = len(self.toc) - 1
             rendered = f' id="{heading_id}"'
@@ -110,6 +114,8 @@ class ArticleHTML(HTMLParser):
     def handle_data(self, data):
         if self.suppressed:
             return
+        if self.heading_ids is not None and self.heading is not None:
+            data = ANCHOR_MARKER.sub('', data)
         # The hosted editor preserves plain-text color runs on subsequent edits.
         pattern = r'\[color=(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3})\](.*?)\[/color\]'
         start = 0
@@ -128,6 +134,200 @@ class ArticleHTML(HTMLParser):
         while self.stack:
             self.handle_endtag(self.stack[-1])
         return ''.join(self.parts)
+
+
+class HeadingScanner(HTMLParser):
+    """Locate headings without rewriting the surrounding CMS HTML."""
+
+    def __init__(self, source):
+        super().__init__(convert_charrefs=True)
+        self.source = source
+        self.offsets = [0]
+        for line in source.splitlines(keepends=True):
+            self.offsets.append(self.offsets[-1] + len(line))
+        self.headings = []
+        self.current = None
+        self.suppressed = []
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ArticleHTML.blocked:
+            self.suppressed.append(tag)
+        elif not self.suppressed and tag in ('h1', 'h2', 'h3'):
+            line, column = self.getpos()
+            start = self.offsets[line - 1] + column + len(self.get_starttag_text())
+            self.current = {'offset': start, 'text': '', 'markers': [], 'body': ''}
+            self.headings.append(self.current)
+
+    def handle_endtag(self, tag):
+        if self.suppressed:
+            if tag == self.suppressed[-1]:
+                self.suppressed.pop()
+        elif tag in ('h1', 'h2', 'h3'):
+            self.current = None
+
+    def handle_data(self, data):
+        if self.suppressed:
+            return
+        if self.current is not None:
+            self.current['text'] += data
+            self.current['markers'].extend(ANCHOR_MARKER.findall(data))
+        elif self.headings:
+            self.headings[-1]['body'] += data
+
+
+def heading_key(value):
+    return ' '.join(ANCHOR_MARKER.sub('', value).casefold().split())
+
+
+def stamp_article_anchors(post, legacy=False, previous=(), used=None, history=None, records=False):
+    """Persist an ID in each heading, and preserve the original ordinal at migration.
+
+    Markers are plain CMS-preserved text. The renderer removes them from the
+    visible heading and uses their immutable value as the HTML id.
+    """
+    fields = []
+    headings = []
+
+    def scan(container, key):
+        source = str(container.get(key) or '')
+        found = HeadingScanner(source).headings
+        for heading in found:
+            markers = ANCHOR_MARKER.findall(heading['text'])
+            if markers != heading['markers']:
+                raise ValueError('Keep each permanent heading marker together when editing')
+            if len(markers) > 1:
+                raise ValueError('A heading contains multiple permanent anchor markers')
+            heading['anchor'] = markers[0] if markers else ''
+        fields.append((container, key, source, found))
+        headings.extend(found)
+
+    scan(post, 'body')
+    section_titles = []
+    for section in post.get('sections') or []:
+        if section.get('title'):
+            heading = {'text': str(section['title']), 'anchor': section.get('anchor') or '',
+                       'body': re.sub(r'<[^>]+>', '', str(section.get('body') or ''))}
+            headings.append(heading)
+            section_titles.append((section, heading))
+        scan(section, 'body')
+
+    reserved = set()
+    for heading in headings:
+        anchor = heading['anchor']
+        if not anchor:
+            continue
+        if not isinstance(anchor, str) or not ANCHOR_ID.fullmatch(anchor):
+            raise ValueError(f'Invalid permanent heading anchor: {anchor}')
+        if anchor in reserved:
+            raise ValueError(f'Duplicate permanent heading anchor {anchor}. Remove the marker from the copied heading.')
+        reserved.add(anchor)
+
+    if history and any(not heading['anchor'] for heading in headings):
+        previous, used = history()
+    if used is None:
+        used = set()
+
+    # Match unmarked headings against the last published revision. Uniqueness
+    # prevents a copied heading from silently stealing another section's link.
+    def recover(key, match_equal=False):
+        current = {}
+        old = {}
+        for heading in headings:
+            if not heading['anchor'] and (value := key(heading)):
+                current.setdefault(value, []).append(heading)
+        for heading in previous:
+            if heading['anchor'] not in reserved and (value := key(heading)):
+                old.setdefault(value, []).append(heading)
+        for value, matches in current.items():
+            candidates = old.get(value, [])
+            if len(matches) == len(candidates) and (len(matches) == 1 or match_equal):
+                for match, candidate in zip(matches, candidates):
+                    match['anchor'] = candidate['anchor']
+                    match['new'] = True
+                    reserved.add(candidate['anchor'])
+
+    def body_key(heading):
+        value = heading_key(heading.get('body', ''))
+        return value if len(value) >= 20 else ''
+
+    recover(lambda heading: (heading_key(heading['text']), heading_key(heading.get('body', ''))), match_equal=True)
+    recover(lambda heading: heading_key(heading['text']))
+    recover(body_key)
+
+    for number, heading in enumerate(headings, 1):
+        if heading['anchor']:
+            continue
+        if legacy:
+            anchor = f'section-{number}'
+            if anchor in reserved:
+                raise ValueError(f'Permanent heading anchor conflict: {anchor}')
+        else:
+            seed = '|'.join((str(post.get('slug', '')), heading_key(heading['text']), body_key(heading)))
+            counter = 0
+            while True:
+                digest = hashlib.sha256(f'{seed}|{counter}'.encode()).hexdigest()[:16]
+                anchor = f'heading-{digest}'
+                if anchor not in reserved and anchor not in used:
+                    break
+                counter += 1
+        heading['anchor'] = anchor
+        heading['new'] = True
+        reserved.add(anchor)
+    used.update(reserved)
+
+    for container, key, source, found in fields:
+        for heading in reversed(found):
+            if heading.get('new'):
+                offset = heading['offset']
+                source = source[:offset] + f'[[anchor:{heading["anchor"]}]]' + source[offset:]
+        if source != str(container.get(key) or ''):
+            container[key] = source
+
+    for section, heading in section_titles:
+        section['anchor'] = heading['anchor']
+    return headings if records else [heading['anchor'] for heading in headings]
+
+
+def article_anchor_history(root, file, slug):
+    """Replay the published versions of an article using read-only Git history."""
+    if not (root / '.git').exists():
+        return [], set()
+    relative = file.relative_to(root).as_posix()
+    def git(*args):
+        return subprocess.check_output(['git', '-C', str(root), *args], text=True, encoding='utf-8')
+    versions = []
+    for revision in git('log', '--first-parent', '--reverse', '--diff-filter=AM', '--format=%H', '--', relative).splitlines():
+        try:
+            original = json.loads(git('show', f'{revision}:{relative}'))
+        except ValueError:
+            # Ignore historical non-JSON drafts, but never ignore a Git failure.
+            continue
+        if not isinstance(original, dict) or original.get('published') is not True:
+            continue
+        if original.get('slug') == slug:
+            versions.append(original)
+        else:
+            translation = original.get('translation') or {}
+            language = 'ru' if original.get('language', 'en') == 'en' else 'en'
+            translated_slug = translation.get('slug') or original.get('slug', '') + '-' + language
+            if translation.get('published') is True and translated_slug == slug:
+                versions.append(dict(translation, slug=slug))
+
+    # The migration explicitly recorded each old numbered link against the
+    # article published at that time. Earlier editorial drafts predate that map.
+    for index, version in enumerate(versions):
+        if re.search(r'\[\[anchor:section-[1-9][0-9]*\]\]', json.dumps(version)) or any(
+            str(section.get('anchor', '')).startswith('section-') for section in (version.get('sections') or [])
+        ):
+            versions = versions[index:]
+            break
+
+    previous, used = [], set()
+    for version in versions:
+        previous = stamp_article_anchors(version, previous=previous, used=used, records=True)
+    return previous, used
 
 
 def introduction(value):
@@ -327,11 +527,13 @@ def load_posts(root, include_drafts=False):
                     raise ValueError(f'{field} must be a list')
             if post.get('cover') and not safe_url(post['cover'], media=True):
                 raise ValueError('Cover image must be an HTTPS URL or a path beginning with /')
-            parser = ArticleHTML()
+            parser = ArticleHTML(heading_ids=stamp_article_anchors(
+                post, history=lambda: article_anchor_history(root, file, slug),
+            ))
             parser.feed(str(post.get('body') or ''))
             for section in post['sections']:
                 if section.get('title'):
-                    parser.feed(f'<h2>{esc(section["title"])}</h2>')
+                    parser.feed(f'<h2>[[anchor:{section["anchor"]}]]{esc(section["title"])}</h2>')
                 parser.feed(str(section.get('body') or ''))
                 video = section.get('video_url') or section.get('video_file')
                 if video:
@@ -393,11 +595,13 @@ def display_date(post):
 def card(post, translation=None, group=None, hidden=False):
     url, title = post_url(post), esc(post['title'])
     category = esc(post.get('category') or 'Notes')
-    image = (f'<img src="{esc(safe_url(post["cover"], media=True))}" alt="{esc(post.get("cover_alt"))}" loading="lazy" width="800" height="450">' if post.get('cover') else f'<div class="cover-type" aria-hidden="true"><span>{category.upper()}</span><strong>te.</strong></div>')
-    return f'''<article class="post-card" data-language="{post['language']}" data-group="{esc(group or post['slug'])}" {"hidden" if hidden else ""} data-topics="{esc(json.dumps(post['topics'], ensure_ascii=False))}" data-tags="{esc(json.dumps(post['tags'], ensure_ascii=False))}"><a class="post-cover" href="{url}" aria-label="{title}">{image}</a>
+    image = (f'<img src="{esc(safe_url(post["cover"], media=True))}" alt="{esc(post.get("cover_alt"))}" loading="lazy" width="800" height="450">' if post.get('cover') else f'<div class="cover-type" aria-hidden="true"><span>{category.upper()}</span> <strong>te.</strong></div>')
+    cover_label = (title + ('. ' + esc(post.get('cover_alt')) if post.get('cover_alt') else '')
+                   if post.get('cover') else f'{category.upper()} te. {title}')
+    return f'''<article class="post-card" data-language="{post['language']}" data-group="{esc(group or post['slug'])}" {"hidden" if hidden else ""} data-topics="{esc(json.dumps(post['topics'], ensure_ascii=False))}" data-tags="{esc(json.dumps(post['tags'], ensure_ascii=False))}"><a class="post-cover" href="{url}" aria-label="{cover_label}">{image}</a>
 <div class="card-copy"><div class="post-meta"><span class="topic">{category}</span><time datetime="{post['date']}">{display_date(post)}</time><span>{post['minutes']} min read</span></div>
 <h2 lang="{post['language']}"><a href="{url}">{title}</a></h2><div class="introduction" lang="{post['language']}">{editorial_intro(post)}</div>
-<div class="card-actions"><a class="read-link" href="{url}" aria-label="Read {title}">Read article</a>{language_switcher(post, translation)}</div></div></article>'''
+<div class="card-actions"><a class="read-link" href="{url}" aria-label="Read article: {title}">Read article</a>{language_switcher(post, translation)}</div></div></article>'''
 
 
 def index_page(posts):

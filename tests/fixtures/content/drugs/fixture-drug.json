@@ -1,0 +1,22 @@
+{
+  "title": "Fixture drug",
+  "slug": "fixture-drug",
+  "published": true,
+  "language": "en",
+  "categories": [
+    "Test fixtures"
+  ],
+  "overview": "<p>Software fixture. The sample values are purely arithmetic.</p>",
+  "calculator_regimens": [
+    {
+      "label": "Arithmetic example",
+      "dose_min": 1,
+      "dose_max": 2,
+      "dose_unit": "mg",
+      "per_kg": true,
+      "time": "dose",
+      "concentration": 10,
+      "concentration_unit": "mg"
+    }
+  ]
+}

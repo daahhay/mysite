@@ -42,3 +42,9 @@ Check publishing at https://github.com/daahhay/mysite/actions. If publishing fai
 - The deployment uploads only `_site`, not draft documents, tests, editor configuration or build scripts.
 - Root CV pages, portrait and publications are preserved. The blog remains at `/blog/`, unlinked from both CV menus. Its logo is not a link to the main website. Blog pages request search-engine exclusion with `noindex` and are omitted from the sitemap; this is an unlisted public blog, not access control. Each article may be written in English or Russian. Articles are not automatically translated.
 - Hosting remains GitHub Pages using the existing domain configuration; no DNS change is needed.
+
+## Permanent heading links
+
+Existing section links (including `#section-47`) keep their original destinations. New headings receive unique permanent links when first published. In Pages CMS, keep the automatic `[[anchor:...]]` marker with its heading when renaming, reordering or editing it. The published heading never displays the marker. When copying a heading to create a different section, remove the copied marker so the new heading receives a fresh link. Additional sections have an automatically assigned **Permanent section link** field; keep its value when editing the section.
+
+Publishing assigns missing anchors using the saved article history in GitHub. The builder retains links for unchanged headings, and also recognizes renamed headings when their section text matches. Historical anchors are reserved so a different heading cannot reuse a deleted link. If changing both a heading and its section text completely, preserve the current link by adding its anchor marker in Source first (for example, insert `[[anchor:heading-abc123]]` at the beginning of a heading whose link ends in `#heading-abc123`). Each language version is tracked separately.

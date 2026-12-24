@@ -1,0 +1,9 @@
+{
+  "id": "cardiology",
+  "title": "Cardiology",
+  "title_ru": "Кардиология",
+  "description": "Test fixture",
+  "description_ru": "Тестовая запись",
+  "kind": "trials",
+  "order": 10
+}

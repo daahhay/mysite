@@ -1,0 +1,10 @@
+{
+  "id": "lipid-management-prevention",
+  "title": "Prevention",
+  "title_ru": "Профилактика",
+  "collections": [
+    "cardiology"
+  ],
+  "order": 10,
+  "tone": "blue"
+}

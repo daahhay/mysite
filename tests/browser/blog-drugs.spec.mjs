@@ -1,9 +1,9 @@
 import {expect, test} from '@playwright/test';
 
-const articlePath = '/blog/rhf-hfsa/';
-const articleRuPath = '/blog/rhf-hfsa-ru/';
-const dosePath = '/drugs/propofol/';
-const headingName = '6.2. PAPi: A useful marker in acute deterioration';
+const articlePath = '/blog/fixture-article/';
+const articleRuPath = '/blog/fixture-article-ru/';
+const dosePath = '/drugs/fixture-drug/';
+const headingName = 'Section 25: Fixture heading';
 
 // Avoid scroll animation timing when checking the final heading and contents position.
 test.use({reducedMotion: 'reduce'});
@@ -16,14 +16,14 @@ test('blog article switches between its English and Russian versions', async ({p
   const russian = languages.getByRole('link', {name: 'RU'});
 
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(title).toHaveText('Right Heart Failure: 2026 HFSA Scientific Statement');
+  await expect(title).toHaveText('English fixture article');
   await expect(english).toHaveAttribute('aria-current', 'page');
   await expect(russian).toHaveAttribute('href', articleRuPath);
   await russian.click();
 
   await expect(page).toHaveURL(new RegExp(articleRuPath + '$'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(title).toHaveText('Правожелудочковая сердечная недостаточность: научный консенсус HFSA (2026)');
+  await expect(title).toHaveText('Русская тестовая статья');
   await expect(russian).toHaveAttribute('aria-current', 'page');
   await expect(english).not.toHaveAttribute('aria-current', 'page');
   await expect(english).toHaveAttribute('href', articlePath);
@@ -32,7 +32,7 @@ test('blog article switches between its English and Russian versions', async ({p
 
   await expect(page).toHaveURL(new RegExp(articlePath + '$'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(title).toHaveText('Right Heart Failure: 2026 HFSA Scientific Statement');
+  await expect(title).toHaveText('English fixture article');
   await expect(english).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.article-toc h2')).toHaveText('Contents');
 });
@@ -181,27 +181,6 @@ test.describe('mobile article and drug pages', () => {
   });
 
   test('mobile drug preset protects configured values and allows return to manual calculation', async ({page}) => {
-    // Use a synthetic preset on the generated page so editing or removing
-    // clinical regimens in the CMS cannot cause arithmetic test failures.
-    await page.route('**/drugs/propofol/', async route => {
-      const response = await route.fetch();
-      const html = await response.text();
-      const preset = {
-        label: 'Arithmetic example',
-        dose_min: 1,
-        dose_max: 2,
-        dose_unit: 'mg',
-        per_kg: true,
-        time: 'dose',
-        concentration: 10,
-        concentration_unit: 'mg',
-      };
-      const escaped = JSON.stringify([preset]).replaceAll('"', '&quot;');
-      await route.fulfill({
-        response,
-        body: html.replace(/data-regimens="[^"]*"/, 'data-regimens="' + escaped + '"'),
-      });
-    });
     await page.goto(dosePath);
     const calculator = page.locator('.dose-calculator');
     const regimen = calculator.getByRole('combobox', {name: 'Regimen', exact: true});

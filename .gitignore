@@ -5,3 +5,4 @@ _preview/
 node_modules/
 playwright-report/
 test-results/
+_test_site/

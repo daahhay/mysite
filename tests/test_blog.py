@@ -2,6 +2,7 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 
 SPEC = importlib.util.spec_from_file_location('blog', Path(__file__).resolve().parents[1] / 'scripts/build_blog.py')
@@ -22,7 +23,7 @@ class BlogTests(unittest.TestCase):
         self.out = Path(self.temp.name) / 'output'
 
     def write_post(self, name='one', **overrides):
-        post = dict(title='A clinical note', slug=name, published=True, date='2026-10-31', excerpt='A short introduction', category='Cardiology', body='<h2>Overview</h2><p>A paragraph with an <a href="https://example.org/">external link</a>.</p><img src="/media/blog/figure.png" alt="Figure">', sections=[], references=[])
+        post = dict(title='A clinical note', slug=name, published=True, date='2026-10-31', excerpt='A short introduction', category='Cardiology', body='<h2>[[anchor:section-1]]Overview</h2><p>A paragraph with an <a href="https://example.org/">external link</a>.</p><img src="/media/blog/figure.png" alt="Figure">', sections=[], references=[])
         post.update(overrides)
         (self.root / 'content/blog' / (name + '.json')).write_text(json.dumps(post))
         return post
@@ -193,7 +194,7 @@ class BlogTests(unittest.TestCase):
             blog.load_posts(self.root)
 
     def test_escapes_metadata_and_embeds_multiple_sections(self):
-        self.write_post(title='<script>bad()</script>', sections=[{'title': 'A video', 'video_url': 'https://youtu.be/abcdefghijk', 'video_caption': '<script>unsafe</script>'}, {'title': 'Another section', 'body': '<p>More text</p>'}])
+        self.write_post(title='<script>bad()</script>', sections=[{'title': 'A video', 'anchor': 'section-2', 'video_url': 'https://youtu.be/abcdefghijk', 'video_caption': '<script>unsafe</script>'}, {'title': 'Another section', 'anchor': 'section-3', 'body': '<p>More text</p>'}])
         blog.build(self.root, self.out)
         page = (self.out / 'blog/one/index.html').read_text()
         self.assertNotIn('<script>bad', page)
@@ -210,10 +211,70 @@ class BlogTests(unittest.TestCase):
         self.assertIn('playsinline src="/media/blog/clip.mp4"', page)
 
     def test_heading_one_is_preserved_and_linked_in_contents(self):
-        self.write_post(body='<h1>Major <em>heading</em></h1><p>Text</p><h2>Smaller heading</h2>')
+        self.write_post(body='<h1>[[anchor:section-1]]Major <em>heading</em></h1><p>Text</p><h2>[[anchor:section-2]]Smaller heading</h2>')
         post = blog.load_posts(self.root)[0]
         self.assertIn('<h1 id="section-1">Major <em>heading</em></h1>', post['body_html'])
         self.assertEqual(post['toc'], [['section-1', 'Major heading', 1], ['section-2', 'Smaller heading', 2]])
+
+
+    def test_permanent_heading_anchors_survive_insertion_rename_and_reordering(self):
+        post = self.write_post(body='<h2>First</h2><p>Text</p><h3>Second</h3>',
+                               sections=[{'title': 'Third', 'body': '<h3>Nested</h3>'}])
+        self.assertEqual(blog.stamp_article_anchors(post, legacy=True),
+                         ['section-1', 'section-2', 'section-3', 'section-4'])
+        post['body'] = '<h2>Inserted</h2>' + post['body'].replace('Second', 'Renamed')
+        post['sections'].insert(0, {'title': 'New extra section'})
+        first = blog.stamp_article_anchors(post)
+        self.assertEqual(first[1:3], ['section-1', 'section-2'])
+        self.assertEqual(first[-2:], ['section-3', 'section-4'])
+        self.assertEqual(first, blog.stamp_article_anchors(post))
+        self.assertEqual(len(set(first)), len(first))
+        self.write_post(**post)
+        page = blog.article_page(blog.load_posts(self.root)[0])
+        self.assertIn('<h3 id="section-2">Renamed</h3>', page)
+        self.assertIn('href="#section-2">Renamed</a>', page)
+        self.assertIn('<h2 id="section-3">Third</h2>', page)
+        self.assertNotIn('[[anchor:', page)
+        self.assertIn(f'id="{first[0]}"', page)
+
+    def test_read_only_git_history_keeps_new_links_after_edits(self):
+        def git(*args):
+            subprocess.run(['git', '-C', str(self.root), *args], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        def save(body):
+            self.write_post(body=body)
+            git('add', 'content/blog/one.json')
+            git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.org',
+                'commit', '-m', 'Edit fixture')
+            return {label: anchor for anchor, label, _ in blog.load_posts(self.root)[0]['toc']}
+
+        git('init')
+        first_body = '<h2>Original heading</h2><p>This unchanged paragraph identifies the section.</p>'
+        first = save(first_body)
+        original = first['Original heading']
+        changed = save('<h2>New heading</h2><p>New text.</p>' + first_body.replace('Original heading', 'Renamed heading'))
+        self.assertEqual(changed['Renamed heading'], original)
+        self.assertNotEqual(changed['New heading'], original)
+        self.assertEqual(changed, {label: anchor for anchor, label, _ in blog.load_posts(self.root)[0]['toc']})
+        self.assertNotIn('[[anchor:', (self.root / 'content/blog/one.json').read_text())
+        save('<h2>New heading</h2><p>New text.</p>')
+        recreated = save('<h2>New heading</h2><p>New text.</p>' + first_body)
+        self.assertNotEqual(recreated['Original heading'], original)
+
+    def test_duplicate_permanent_anchor_prevents_misdirected_links(self):
+        self.write_post(body='<h2>[[anchor:section-1]]Original</h2>'
+                             '<h2>[[anchor:section-1]]Copied</h2>')
+        with self.assertRaisesRegex(ValueError, 'Duplicate permanent heading anchor'):
+            blog.load_posts(self.root)
+
+    def test_translated_heading_links_have_independent_ids(self):
+        self.write_post(body='<h2>[[anchor:section-1]]English</h2>',
+                        translation={'published': True, 'title': 'Русский текст',
+                                     'excerpt': 'Введение',
+                                     'body': '<h2>[[anchor:section-1]]Русский</h2>'})
+        posts = {post['slug']: post for post in blog.load_posts(self.root)}
+        self.assertEqual(posts['one']['toc'], [['section-1', 'English', 2]])
+        self.assertEqual(posts['one-ru']['toc'], [['section-1', 'Русский', 2]])
 
     def test_article_reading_aids_and_localized_takeaways(self):
         self.write_post(
@@ -245,7 +306,7 @@ class BlogTests(unittest.TestCase):
             self.assertIn('/blog/reading.css', page)
 
     def test_colored_words_and_three_level_contents(self):
-        self.write_post(body='<h1>First</h1><h2>Second</h2><h3>[color=#357]Third[/color]</h3><p>Before [color=#305E9C]blue &amp; safe[/color] after.</p><span style="color:#abc;background:url(evil)">More</span>')
+        self.write_post(body='<h1>[[anchor:section-1]]First</h1><h2>[[anchor:section-2]]Second</h2><h3>[[anchor:section-3]][color=#357]Third[/color]</h3><p>Before [color=#305E9C]blue &amp; safe[/color] after.</p><span style="color:#abc;background:url(evil)">More</span>')
         post = blog.load_posts(self.root)[0]
         page = blog.article_page(post)
         self.assertEqual([entry[2] for entry in post['toc']], [1, 2, 3])

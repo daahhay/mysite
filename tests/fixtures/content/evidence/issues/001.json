@@ -1,0 +1,23 @@
+{
+  "id": "001",
+  "number": 1,
+  "title": "Fixture weekly digest",
+  "title_ru": "Тестовый дайджест",
+  "start": "2026-01-01",
+  "end": "2026-01-07",
+  "date": "2026-01-07",
+  "intro": "Fixture only",
+  "intro_ru": "Тестовый выпуск",
+  "sections": [
+    {
+      "title": "Fixture reports",
+      "title_ru": "Тестовые доклады",
+      "publications": [
+        "fixture-report",
+        "fixture-other"
+      ]
+    }
+  ],
+  "status": "published",
+  "demo": false
+}

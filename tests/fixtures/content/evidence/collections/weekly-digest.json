@@ -1,0 +1,9 @@
+{
+  "id": "weekly-digest",
+  "title": "Weekly digest",
+  "title_ru": "Еженедельный дайджест",
+  "description": "Test fixture",
+  "description_ru": "Тестовая запись",
+  "kind": "digest",
+  "order": 10
+}

@@ -1,8 +1,8 @@
 import {expect, test} from '@playwright/test';
 
-const digestPath = '/evidence/weekly-digest/004/';
-const zeusDoi = '10.1056/NEJMoa2612126';
-const zeusPath = '/evidence/publications/zeus/';
+const digestPath = '/evidence/weekly-digest/001/';
+const fixtureDoi = '10.0000/fixture-report';
+const fixturePath = '/evidence/publications/fixture-report/';
 
 test('calculator search shows direct matches and restores the preferred view', async ({page}) => {
   await page.goto('/calculators/');
@@ -143,11 +143,11 @@ test('evidence search, facets, empty results and filter reset', async ({page}) =
   await expect(count).toHaveText(/Matches · \d+/);
   const initialCount = await count.textContent();
 
-  await search.fill(zeusDoi);
+  await search.fill(fixtureDoi);
   await expect(count).toHaveText('Matches · 1');
   await expect(publication).toHaveCount(1);
-  await expect(publication.locator('.evidence-title')).toHaveAttribute('href', zeusPath);
-  await expect(page).toHaveURL(/q=10.1056%2FNEJMoa2612126/);
+  await expect(publication.locator('.evidence-title')).toHaveAttribute('href', fixturePath);
+  await expect(page).toHaveURL(/q=10.0000%2Ffixture-report/);
 
   await topic.selectOption('heart-failure');
   await expect(count).toHaveText('Matches · 0');
@@ -167,19 +167,19 @@ test('evidence search, facets, empty results and filter reset', async ({page}) =
 test('evidence language switching preserves filters and opens the translated publication', async ({page}) => {
   await page.goto(digestPath);
   const library = page.locator('[data-evidence-library]');
-  await library.locator('input[name="q"]').fill(zeusDoi);
+  await library.locator('input[name="q"]').fill(fixtureDoi);
   await library.locator('select[name="topic"]').selectOption('lipid-management-prevention');
   await expect(library.locator('[data-evidence-count]')).toHaveText('Matches · 1');
   await page.locator('[data-evidence-language][hreflang="ru"]').click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(library.locator('input[name="q"]')).toHaveValue(zeusDoi);
+  await expect(library.locator('input[name="q"]')).toHaveValue(fixtureDoi);
   await expect(library.locator('select[name="topic"]')).toHaveValue('lipid-management-prevention');
   await expect(library.locator('.evidence-publication')).toHaveCount(1);
   await library.locator('.evidence-title').click();
-  await expect(page).toHaveURL(/\/evidence\/ru\/publications\/zeus\/$/);
-  await expect(page.getByText('Зилтивекимаб изучали', {exact: false})).toBeVisible();
+  await expect(page).toHaveURL(/\/evidence\/ru\/publications\/fixture-report\/$/);
+  await expect(page.getByText('Русский тестовый обзор.', {exact: false})).toBeVisible();
   await page.locator('[data-evidence-language][hreflang="en"]').click();
-  await expect(page).toHaveURL(/\/evidence\/publications\/zeus\/$/);
+  await expect(page).toHaveURL(/\/evidence\/publications\/fixture-report\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.getByText('Monthly ziltivekimab was studied', {exact: false})).toBeVisible();
+  await expect(page.getByText('English fixture overview.', {exact: false})).toBeVisible();
 });

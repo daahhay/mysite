@@ -1,0 +1,49 @@
+{
+  "id": "fixture-report",
+  "title": "Fixture report",
+  "authors": [
+    "Fixture author"
+  ],
+  "journal": "Fixture journal",
+  "date": "2026-01-01",
+  "doi": "10.0000/fixture-report",
+  "url": "https://example.org/",
+  "type": "trial",
+  "design": "Test-only study design",
+  "overview": "English fixture overview.",
+  "findings": [
+    {
+      "text": "Synthetic test finding."
+    }
+  ],
+  "relevance": "Software fixture only.",
+  "specialties": [
+    "cardiology"
+  ],
+  "topics": [
+    "lipid-management-prevention"
+  ],
+  "collections": [
+    "weekly-digest",
+    "cardiology"
+  ],
+  "keywords": [
+    "fixture"
+  ],
+  "status": "published",
+  "verification": "verified",
+  "added": "2026-01-01",
+  "reviewed": "2026-01-01",
+  "demo": false,
+  "ru": {
+    "translation_status": "published",
+    "design": "Тестовый дизайн",
+    "overview": "Русский тестовый обзор.",
+    "findings": [
+      {
+        "text": "Тестовый результат."
+      }
+    ],
+    "relevance": "Только для проверки интерфейса."
+  }
+}
