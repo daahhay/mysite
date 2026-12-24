@@ -291,6 +291,13 @@ function paduaCriteria(values) {
   };
 }
 
+// Figure 5 reports five-year Kaplan–Meier estimates for the three registry groups.
+const mcrsRiskGroups = {
+  Low: {range: '-3 to -1', recurrence: '6.4%', interval: '3.1% to 9.7%'},
+  Medium: {range: '0 to 1', recurrence: '13.6%', interval: '10.1% to 16.9%'},
+  High: {range: '2 to 5', recurrence: '26.5%', interval: '20.3% to 32.3%'}
+};
+
 function mcrs(values) {
   const rows = [
     row('Heritable connective tissue disorder', values.ctd ? 2 : 0),
@@ -300,12 +307,17 @@ function mcrs(values) {
     row('CABG at first SCAD', values.cabg ? -2 : 0)
   ];
   const score = total(rows);
-  const [risk, range] = score < 0 ? ['Low', '-3 to -1'] : score < 2 ? ['Medium', '0 to 1'] : ['High', '2 to 5'];
+  const risk = score < 0 ? 'Low' : score < 2 ? 'Medium' : 'High';
+  const {range, recurrence, interval} = mcrsRiskGroups[risk];
   const evaNote = values.eva === 2 ? ' Unknown EVA status contributed 0 points, as in the published model.' : '';
   return {
     score, unit: 'points', category: risk + ' recurrence risk',
-    detail: 'Figure 5 risk group (' + range + ' points). Exploratory registry score pending external validation.' + evaNote,
-    rows
+    detail: 'Figure 5 risk group (' + range + ' points). The five-year estimate is for this registry group. The score requires external validation.' + evaNote,
+    rows,
+    metrics: [
+      metric('Estimated 5-year SCAD recurrence', recurrence),
+      metric('95% confidence interval', interval)
+    ]
   };
 }
 

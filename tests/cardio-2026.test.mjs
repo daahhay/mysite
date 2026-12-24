@@ -20,12 +20,19 @@ const mcrsCases = [
   [{ctd: 1, eva: 1, hyperlipidemia: 1, lad: 1, cabg: 1}, 2, 'High'],
   [{eva: 2, hyperlipidemia: 1}, 1, 'Medium']
 ];
+const mcrsFiveYearEstimates = {
+  Low: ['6.4%', '3.1% to 9.7%'],
+  Medium: ['13.6%', '10.1% to 16.9%'],
+  High: ['26.5%', '20.3% to 32.3%']
+};
 for (const [changes, points, group] of mcrsCases) {
   const input = {...mcrsBaseline, ...changes};
   assert.equal(validate(mcrsDefinition, input), '');
   const result = calculate('mcrs', input);
   assert.equal(result.score, points);
   assert.equal(result.category, group + ' recurrence risk');
+  assert.deepEqual(result.metrics.map(({label}) => label), ['Estimated 5-year SCAD recurrence', '95% confidence interval']);
+  assert.deepEqual(result.metrics.map(({value}) => value), mcrsFiveYearEstimates[group]);
 }
 assert.match(calculate('mcrs', {...mcrsBaseline, eva: 2}).detail, /Unknown EVA status contributed 0 points/);
 assert.match(validate(mcrsDefinition, {...mcrsBaseline, eva: undefined}), /Complete/);

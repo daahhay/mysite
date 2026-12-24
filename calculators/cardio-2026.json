@@ -1483,11 +1483,15 @@
       }
     ],
     "note": "The score was developed in a registry of 1,042 patients with confirmed SCAD. The study counted a distinct dissection confirmed by coronary imaging during a new acute coronary syndrome. The model showed modest discrimination (C-statistic 0.611) and requires external validation before clinical use.",
-    "method": "Add 2 points each for heritable connective tissue disorder and EVA, and 1 for diagnosed hyperlipidemia. Subtract 1 for LAD involvement and 2 for CABG at the first event. Figure 5 defines low risk as -3 to -1, medium risk as 0 to 1, and high risk as 2 to 5.",
+    "method": "Add 2 points each for heritable connective tissue disorder and EVA, and 1 for diagnosed hyperlipidemia. Subtract 1 for LAD involvement and 2 for CABG at the first event. Figure 5 defines low risk as -3 to -1, medium risk as 0 to 1, and high risk as 2 to 5. The result uses the published five-year Kaplan–Meier estimate and confidence interval for the selected group. See the curves in Figure 5 for recurrence-free follow-up over time.",
     "references": [
       {
-        "label": "Tweet et al. European Heart Journal, 2026. See Figure 5.",
+        "label": "Tweet et al. European Heart Journal, 2026",
         "url": "https://doi.org/10.1093/eurheartj/ehag914"
+      },
+      {
+        "label": "Figure 5. Risk groups and five-year recurrence estimates",
+        "url": "https://academic.oup.com/view-large/figure/596259429/ehag914f5.jpg"
       }
     ],
     "reviewed": "2026-12-24",
