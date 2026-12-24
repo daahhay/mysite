@@ -1426,5 +1426,71 @@
       }
     ],
     "reviewed": "2026-12-05"
+  },
+  {
+    "slug": "mcrs",
+    "title": "Mayo Clinic Recurrent SCAD Risk Score (MCRS)",
+    "category": "Acute coronary syndrome",
+    "summary": "Classify recurrence risk after a first spontaneous coronary artery dissection (SCAD) using the Mayo Clinic registry score.",
+    "fields": [
+      {
+        "id": "ctd",
+        "label": "Heritable connective tissue disorder",
+        "type": "radio",
+        "help": "The study counted diagnoses supported by clinical genetic testing, such as Marfan or Loeys-Dietz syndrome.",
+        "options": [
+          {"label": "No", "value": 0},
+          {"label": "Yes", "value": 1}
+        ]
+      },
+      {
+        "id": "eva",
+        "label": "Extracoronary vascular abnormality (EVA)",
+        "type": "radio",
+        "help": "Includes fibromuscular dysplasia, dissection outside the coronary arteries, arterial aneurysm or ectasia. The published model assigns zero points to unknown EVA status.",
+        "options": [
+          {"label": "No", "value": 0},
+          {"label": "Yes", "value": 1},
+          {"label": "Unknown", "value": 2}
+        ]
+      },
+      {
+        "id": "hyperlipidemia",
+        "label": "Diagnosed hyperlipidemia",
+        "type": "radio",
+        "options": [
+          {"label": "No", "value": 0},
+          {"label": "Yes", "value": 1}
+        ]
+      },
+      {
+        "id": "lad",
+        "label": "Left anterior descending (LAD) artery involvement at first SCAD",
+        "type": "radio",
+        "options": [
+          {"label": "No", "value": 0},
+          {"label": "Yes", "value": 1}
+        ]
+      },
+      {
+        "id": "cabg",
+        "label": "Coronary artery bypass grafting (CABG) at first SCAD",
+        "type": "radio",
+        "options": [
+          {"label": "No", "value": 0},
+          {"label": "Yes", "value": 1}
+        ]
+      }
+    ],
+    "note": "The score was developed in a registry of 1,042 patients with confirmed SCAD. The study counted a distinct dissection confirmed by coronary imaging during a new acute coronary syndrome. The model showed modest discrimination (C-statistic 0.611) and requires external validation before clinical use.",
+    "method": "Add 2 points each for heritable connective tissue disorder and EVA, and 1 for diagnosed hyperlipidemia. Subtract 1 for LAD involvement and 2 for CABG at the first event. Figure 5 defines low risk as -3 to -1, medium risk as 0 to 1, and high risk as 2 to 5.",
+    "references": [
+      {
+        "label": "Tweet et al. European Heart Journal, 2026. See Figure 5.",
+        "url": "https://doi.org/10.1093/eurheartj/ehag914"
+      }
+    ],
+    "reviewed": "2026-12-24",
+    "source_version": "December 2026 Mayo Clinic recurrent SCAD risk score, Figure 5"
   }
 ]

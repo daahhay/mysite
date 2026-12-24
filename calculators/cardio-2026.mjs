@@ -291,6 +291,24 @@ function paduaCriteria(values) {
   };
 }
 
+function mcrs(values) {
+  const rows = [
+    row('Heritable connective tissue disorder', values.ctd ? 2 : 0),
+    row('Extracoronary vascular abnormality', values.eva === 1 ? 2 : 0),
+    row('Diagnosed hyperlipidemia', values.hyperlipidemia ? 1 : 0),
+    row('LAD involvement at first SCAD', values.lad ? -1 : 0),
+    row('CABG at first SCAD', values.cabg ? -2 : 0)
+  ];
+  const score = total(rows);
+  const [risk, range] = score < 0 ? ['Low', '-3 to -1'] : score < 2 ? ['Medium', '0 to 1'] : ['High', '2 to 5'];
+  const evaNote = values.eva === 2 ? ' Unknown EVA status contributed 0 points, as in the published model.' : '';
+  return {
+    score, unit: 'points', category: risk + ' recurrence risk',
+    detail: 'Figure 5 risk group (' + range + ' points). Exploratory registry score pending external validation.' + evaNote,
+    rows
+  };
+}
+
 export const cardio2026 = {
   score2,
   'score2-diabetes': score2Diabetes,
@@ -301,7 +319,8 @@ export const cardio2026 = {
   'abcd-gene': abcdGene,
   'acs-high-risk': acsHighRisk,
   'delta-troponin': deltaTroponin,
-  'nt-probnp': ntProbnp
+  'nt-probnp': ntProbnp,
+  mcrs
 };
 
 export function validateCardio2026(slug, values) {

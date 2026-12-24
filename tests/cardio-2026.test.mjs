@@ -1,9 +1,35 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {cardio2026, validateCardio2026} from '../calculators/cardio-2026.mjs';
+import {calculate, validate} from '../calculators/engine.mjs';
 
 const definitions = JSON.parse(readFileSync(new URL('../calculators/cardio-2026.json', import.meta.url)));
 assert.deepEqual(definitions.map(({slug}) => slug).sort(), Object.keys(cardio2026).sort());
+
+const mcrsDefinition = definitions.find(({slug}) => slug === 'mcrs');
+const mcrsBaseline = {ctd: 0, eva: 0, hyperlipidemia: 0, lad: 0, cabg: 0};
+const mcrsCases = [
+  [{lad: 1, cabg: 1}, -3, 'Low'],
+  [{cabg: 1}, -2, 'Low'],
+  [{lad: 1}, -1, 'Low'],
+  [{}, 0, 'Medium'],
+  [{hyperlipidemia: 1}, 1, 'Medium'],
+  [{ctd: 1}, 2, 'High'],
+  [{eva: 1}, 2, 'High'],
+  [{ctd: 1, eva: 1, hyperlipidemia: 1}, 5, 'High'],
+  [{ctd: 1, eva: 1, hyperlipidemia: 1, lad: 1, cabg: 1}, 2, 'High'],
+  [{eva: 2, hyperlipidemia: 1}, 1, 'Medium']
+];
+for (const [changes, points, group] of mcrsCases) {
+  const input = {...mcrsBaseline, ...changes};
+  assert.equal(validate(mcrsDefinition, input), '');
+  const result = calculate('mcrs', input);
+  assert.equal(result.score, points);
+  assert.equal(result.category, group + ' recurrence risk');
+}
+assert.match(calculate('mcrs', {...mcrsBaseline, eva: 2}).detail, /Unknown EVA status contributed 0 points/);
+assert.match(validate(mcrsDefinition, {...mcrsBaseline, eva: undefined}), /Complete/);
+assert.match(validate(mcrsDefinition, {...mcrsBaseline, eva: 3}), /Choose/);
 
 // Published SCORE2 and SCORE2-Diabetes worked examples.
 const conventional = {age: 50, female: 0, smoking: 1, sbp: 140, tc: 5.5, hdl: 1.3, chol_unit: 0, region: 0};
